@@ -27,10 +27,35 @@ const USER_ID = "00000000-0000-4000-8000-000000000001";
 const PERIOD_ID = "00000000-0000-4000-8000-000000000101";
 
 /**
+ * Sahte client'ların deg360 rpc çağrıları (US 3.2.3: log_access_denied). Her sahte client kurulurken sıfırlanır;
+ * `error` verilirse rpc bu hatayı döndürür.
+ */
+const rpc = { calls: [] as [string, unknown][], error: null as { message: string } | null };
+
+function resetRpc() {
+  rpc.calls = [];
+  rpc.error = null;
+}
+
+async function recordRpc(fn: string, args: unknown) {
+  rpc.calls.push([fn, args]);
+  return { data: null, error: rpc.error };
+}
+
+/** Reddin beklenen kaydı: deg360.log_access_denied(p_resource, p_detail). */
+function deniedLog(resource: string, reason: "forbidden" | "no_role", periodId: string | null = PERIOD_ID) {
+  return [
+    "log_access_denied",
+    { p_resource: resource, p_detail: periodId ? { reason, period_id: periodId } : { reason } },
+  ];
+}
+
+/**
  * Sahte client: sonuç tablolarındaki okumaları ve update çağrısını kaydeder.
  * `computed`: satırı olan sonuç tabloları (yoksa sonuç hesaplanmamış sayılır).
  */
 function fakeClient(row: { id: string } | null, computed: string[] = ["period_results"]) {
+  resetRpc();
   const calls = {
     resultReads: [] as { table: string; eq: [string, unknown] }[],
     schemas: [] as string[],
@@ -52,6 +77,7 @@ function fakeClient(row: { id: string } | null, computed: string[] = ["period_re
   const schema = vi.fn((name: string) => {
     calls.schemas.push(name);
     return {
+      rpc: recordRpc,
       from: (table: string) => {
         calls.tables.push(table);
         return {
@@ -87,8 +113,8 @@ describe("approveResultsAction Supabase/auth wiring", () => {
     vi.clearAllMocks();
   });
 
-  it("checks periods:update with the server client and writes nothing when denied", async () => {
-    const { client, schema } = fakeClient(null);
+  it("checks periods:update with the server client, writes nothing and logs the denial (US 3.2.3 AC3)", async () => {
+    const { client, calls } = fakeClient(null);
     mocks.createClient.mockResolvedValue(client);
     mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
 
@@ -97,8 +123,46 @@ describe("approveResultsAction Supabase/auth wiring", () => {
     expect(result).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
     expect(mocks.createClient).toHaveBeenCalledTimes(1);
     expect(mocks.requirePermission).toHaveBeenCalledWith("periods", "update", { supabase: client });
-    expect(schema).not.toHaveBeenCalled();
+    expect(calls.tables).toEqual([]);
+    expect(calls.schemas).toEqual(["deg360"]);
+    expect(rpc.calls).toEqual([deniedLog("approve_results", "forbidden")]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("logs a no-role denial with its reason, and does not log a signed-out request", async () => {
+    const { client } = fakeClient(null);
+    mocks.createClient.mockResolvedValue(client);
+
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.noRole });
+    expect(await approveResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.noRole });
+    expect(rpc.calls).toEqual([deniedLog("approve_results", "no_role")]);
+
+    resetRpc();
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.notSignedIn });
+    expect(await approveResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.notSignedIn });
+    expect(rpc.calls).toEqual([]);
+  });
+
+  it("keeps the denial when writing the log fails, and logs the error to the server", async () => {
+    const { client } = fakeClient(null);
+    mocks.createClient.mockResolvedValue(client);
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
+    rpc.error = { message: "audit down" };
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    expect(await approveResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
+    expect(rpc.calls).toHaveLength(1);
+    expect(consoleError).toHaveBeenCalledWith("[approveResultsAction]", expect.any(Error));
+    consoleError.mockRestore();
+  });
+
+  it("logs a denied request with an invalid id without the id", async () => {
+    const { client } = fakeClient(null);
+    mocks.createClient.mockResolvedValue(client);
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
+
+    expect(await approveResultsAction("../baska-donem")).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
+    expect(rpc.calls).toEqual([deniedLog("approve_results", "forbidden", null)]);
   });
 
   it("updates only a closed, pending period with approved_by and approved_at, then revalidates", async () => {
@@ -127,6 +191,8 @@ describe("approveResultsAction Supabase/auth wiring", () => {
     expect(calls.selects).toEqual(["id"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    // Yetkili kullanıcıda red kaydı yok.
+    expect(rpc.calls).toEqual([]);
   });
 
   it("accepts results saved before period_results existed (participant_results only)", async () => {
@@ -165,6 +231,8 @@ describe("approveResultsAction Supabase/auth wiring", () => {
     expect(result).toEqual({ ok: false, message: RESULT_MESSAGES.approveNotAllowed });
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    // Yetkili kullanıcıda red kaydı yok.
+    expect(rpc.calls).toEqual([]);
   });
 
   it("does not revalidate for an invalid id", async () => {
@@ -188,6 +256,7 @@ function fakePublishClient(options: {
   notifiedReadError?: { message: string } | null;
   insertError?: { message: string } | null;
 }) {
+  resetRpc();
   const calls = {
     tables: [] as string[],
     payloads: [] as Record<string, unknown>[],
@@ -232,6 +301,7 @@ function fakePublishClient(options: {
     },
   };
   const schema = vi.fn(() => ({
+    rpc: recordRpc,
     from: (table: string) => {
       calls.tables.push(table);
       return {
@@ -261,13 +331,15 @@ describe("publishResultsAction Supabase/auth wiring", () => {
   });
 
   it("checks periods:update with the server client and writes nothing when denied", async () => {
-    const { client, schema } = fakePublishClient({ row: null });
+    const { client, calls } = fakePublishClient({ row: null });
     mocks.createClient.mockResolvedValue(client);
     mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
 
     expect(await publishResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
     expect(mocks.requirePermission).toHaveBeenCalledWith("periods", "update", { supabase: client });
-    expect(schema).not.toHaveBeenCalled();
+    expect(calls.tables).toEqual([]);
+    expect(calls.inserted).toEqual([]);
+    expect(rpc.calls).toEqual([deniedLog("publish_results", "forbidden")]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
@@ -305,6 +377,8 @@ describe("publishResultsAction Supabase/auth wiring", () => {
     ]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    // Yetkili kullanıcıda red kaydı yok.
+    expect(rpc.calls).toEqual([]);
   });
 
   it("inserts notifications only for participants who do not have one yet", async () => {
@@ -391,6 +465,7 @@ describe("publishResultsAction Supabase/auth wiring", () => {
 
 /** Yayından kaldırma için sahte client: periods update'ini ve diğer tablolara erişimi kaydeder. */
 function fakeUnpublishClient(row: { id: string } | null) {
+  resetRpc();
   const calls = {
     schemas: [] as string[],
     tables: [] as string[],
@@ -411,6 +486,7 @@ function fakeUnpublishClient(row: { id: string } | null) {
   const schema = vi.fn((name: string) => {
     calls.schemas.push(name);
     return {
+      rpc: recordRpc,
       from: (table: string) => {
         calls.tables.push(table);
         return {
@@ -431,13 +507,15 @@ describe("unpublishResultsAction Supabase/auth wiring", () => {
   });
 
   it("checks periods:update with the server client and writes nothing when denied", async () => {
-    const { client, schema } = fakeUnpublishClient(null);
+    const { client, calls } = fakeUnpublishClient(null);
     mocks.createClient.mockResolvedValue(client);
     mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
 
     expect(await unpublishResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
     expect(mocks.requirePermission).toHaveBeenCalledWith("periods", "update", { supabase: client });
-    expect(schema).not.toHaveBeenCalled();
+    expect(calls.tables).toEqual([]);
+    expect(calls.payloads).toEqual([]);
+    expect(rpc.calls).toEqual([deniedLog("unpublish_results", "forbidden")]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
@@ -460,6 +538,8 @@ describe("unpublishResultsAction Supabase/auth wiring", () => {
     expect(calls.selects).toEqual(["id"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    // Yetkili kullanıcıda red kaydı yok.
+    expect(rpc.calls).toEqual([]);
   });
 
   it("refuses when the period is not published and refreshes the stale page", async () => {
@@ -473,6 +553,8 @@ describe("unpublishResultsAction Supabase/auth wiring", () => {
     });
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    // Yetkili kullanıcıda red kaydı yok.
+    expect(rpc.calls).toEqual([]);
   });
 
   it("does not revalidate for an invalid id", async () => {

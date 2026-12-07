@@ -15,7 +15,7 @@ import { approveResults, type ApproveResultsDeps } from "./approve-results";
 import { type ComputeResultsDeps, computeResults, type ComputeSummary } from "./compute-results";
 import { RESULT_MESSAGES } from "./messages";
 import { publishResults, type PublishResultsDeps, type PublishSummary } from "./publish-results";
-import { check, lazyClient, logTo, sessionDeps } from "./supabase-deps";
+import { check, lazyClient, logAccessDeniedWith, logTo, sessionDeps } from "./supabase-deps";
 import { unpublishResults, type UnpublishResultsDeps } from "./unpublish-results";
 
 export async function computeResultsAction(periodId: string): Promise<ActionResult<ComputeSummary>> {
@@ -87,6 +87,7 @@ function unpublishResultsDeps(): UnpublishResultsDeps {
       );
     },
 
+    logAccessDenied: logAccessDeniedWith(supabase),
     logError: logTo("unpublishResultsAction"),
   };
 }
@@ -148,6 +149,7 @@ function publishResultsDeps(): PublishResultsDeps {
       );
     },
 
+    logAccessDenied: logAccessDeniedWith(supabase),
     logError: logTo("publishResultsAction"),
   };
 }
@@ -185,6 +187,7 @@ function approveResultsDeps(): ApproveResultsDeps {
       );
     },
 
+    logAccessDenied: logAccessDeniedWith(supabase),
     logError: logTo("approveResultsAction"),
   };
 }
@@ -256,6 +259,7 @@ function computeResultsDeps(): ComputeResultsDeps {
       );
     },
 
+    logAccessDenied: logAccessDeniedWith(supabase),
     logError: logTo("computeResultsAction"),
   };
 }

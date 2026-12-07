@@ -5,6 +5,8 @@ import type { ActionResult } from "@/lib/action-result";
 import { AUTH_MESSAGES, type Role } from "@/lib/auth/roles";
 import type { Database } from "@/types/database";
 
+import { type AccessDeniedDeps, periodIdForLog, recordAccessDenied } from "./access-denied";
+
 export type DbPeriodStatus = Database["deg360"]["Enums"]["period_status"];
 export type DbAssignmentStatus = Database["deg360"]["Enums"]["assignment_status"];
 
@@ -100,7 +102,7 @@ export type LoadOverallCompletionDeps = {
   fetchPeriodCompletionSnapshot?: (
     periodId: string,
   ) => Promise<PeriodCompletionSnapshot>;
-};
+} & AccessDeniedDeps;
 
 /**
  * Computes assigned, completed, remaining counts and percentage (AC1, AC2, AC4).
@@ -311,10 +313,17 @@ export async function loadOverallCompletion(
     if (current.status === "signed-out") {
       return { ok: false, message: AUTH_MESSAGES.notSignedIn };
     }
+    // Program ekibi ekranı: reddedilen erişim kayda geçer (US 3.2.3 AC2, AC3); kayıt hatası reddi değiştirmez.
     if (current.status === "no-role") {
+      await recordAccessDenied(deps, { resource: "completion_page", reason: "no_role", periodId: null });
       return { ok: false, message: AUTH_MESSAGES.noRole };
     }
     if (current.user.role !== "program_ekibi") {
+      await recordAccessDenied(deps, {
+        resource: "completion_page",
+        reason: "forbidden",
+        periodId: periodIdForLog(requestedPeriodId),
+      });
       return { ok: false, message: AUTH_MESSAGES.forbidden };
     }
 
