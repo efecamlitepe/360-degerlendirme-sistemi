@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import type { ActionResult } from "@/lib/action-result";
 
+import { type AccessDeniedDeps, periodIdForLog, recordAccessDenied } from "./access-denied";
 import type { OverallScoreResult } from "./calculate-overall-score";
 import { RELATIONS, type Relation } from "./calculate-results";
 import { RESULT_MESSAGES } from "./messages";
@@ -91,7 +92,7 @@ export type SprintResult = {
   unscoredCount: number;
 };
 
-export interface LoadResultsDeps {
+export interface LoadResultsDeps extends AccessDeniedDeps {
   getUserId(): Promise<string | null>;
   /** ortak.has_permission('degerlendirme', 'participant_results', 'read'). */
   canReadResults(): Promise<boolean>;
@@ -185,7 +186,11 @@ export async function loadResults(
 ): Promise<ActionResult<ResultsPageData>> {
   try {
     if (!(await deps.getUserId())) return { ok: false, message: RESULT_MESSAGES.notSignedIn };
-    if (!(await deps.canReadResults())) return { ok: false, message: RESULT_MESSAGES.forbidden };
+    if (!(await deps.canReadResults())) {
+      // Program ekibi ekranı: reddedilen erişim kayda geçer (US 3.2.3 AC2, AC3).
+      await recordAccessDenied(deps, { resource: "results_page", reason: "forbidden", periodId: periodIdForLog(periodId) });
+      return { ok: false, message: RESULT_MESSAGES.forbidden };
+    }
 
     const id = periodIdSchema.safeParse(periodId);
     if (!id.success) return { ok: false, message: RESULT_MESSAGES.periodNotFound };

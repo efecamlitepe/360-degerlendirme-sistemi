@@ -174,3 +174,56 @@ describe("getOverallCompletion", () => {
     expect(assignmentQuery?.calls).toContainEqual(["is", "removed_at", null]);
   });
 });
+
+describe("getOverallCompletion access denial log (US 3.2.3 AC3)", () => {
+  const PERIOD_ID = "5eed3000-0000-4000-8000-0000000000a1";
+
+  function fakeRpcClient(error: { message: string } | null = null) {
+    const schemas: string[] = [];
+    const rpc = vi.fn<(fn: string, args: unknown) => Promise<{ data: null; error: typeof error }>>(async () => ({
+      data: null,
+      error,
+    }));
+    const from = vi.fn();
+    const client = {
+      schema: (name: string) => {
+        schemas.push(name);
+        return { rpc, from };
+      },
+    } as unknown as ServerClient;
+    return { client, schemas, rpc, from };
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.connection.mockResolvedValue(undefined);
+  });
+
+  it("calls deg360.log_access_denied for a participant and reads no data", async () => {
+    const { client, schemas, rpc, from } = fakeRpcClient();
+    mocks.createClient.mockResolvedValue(client);
+    mocks.getCurrentUser.mockResolvedValue({ status: "ok", user: { id: "u1", role: "katilimci" } });
+
+    expect(await getOverallCompletion(PERIOD_ID)).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(schemas).toEqual(["deg360"]);
+    expect(rpc).toHaveBeenCalledExactlyOnceWith("log_access_denied", {
+      p_resource: "completion_page",
+      p_detail: { reason: "forbidden", period_id: PERIOD_ID },
+    });
+    expect(from).not.toHaveBeenCalled();
+  });
+
+  it("keeps the denial when the log write fails", async () => {
+    const { client, rpc } = fakeRpcClient({ message: "audit down" });
+    mocks.createClient.mockResolvedValue(client);
+    mocks.getCurrentUser.mockResolvedValue({ status: "no-role", id: "u1" });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const result = await getOverallCompletion();
+
+    expect(result.ok).toBe(false);
+    expect(rpc).toHaveBeenCalledWith("log_access_denied", { p_resource: "completion_page", p_detail: { reason: "no_role" } });
+    expect(consoleError).toHaveBeenCalledWith("[getOverallCompletion]", expect.any(Error));
+    consoleError.mockRestore();
+  });
+});

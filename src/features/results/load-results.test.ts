@@ -71,6 +71,7 @@ function makeDeps(overrides: Partial<LoadResultsDeps> = {}) {
       { id: "m1", name: "Cem", surname: "Arslan" },
       { id: "m2", name: "Deniz", surname: "Yıldız" },
     ]),
+    logAccessDenied: vi.fn(async () => {}),
     logError: vi.fn(),
     ...overrides,
   } satisfies LoadResultsDeps;
@@ -366,6 +367,45 @@ describe("loadResults", () => {
     const deps = makeDeps({ listComments: vi.fn(async () => Promise.reject(error)) });
 
     expect(await loadResults(PERIOD_ID, deps)).toEqual({ ok: false, message: RESULT_MESSAGES.loadFailed });
+    expect(deps.logError).toHaveBeenCalledWith(error);
+  });
+});
+
+describe("loadResults access denial log (US 3.2.3 AC2, AC3)", () => {
+  it("logs a person without results permission opening the page, with the requested period", async () => {
+    const denied = makeDeps({ canReadResults: vi.fn(async () => false) });
+    expect(await loadResults(PERIOD_ID, denied)).toEqual({ ok: false, message: RESULT_MESSAGES.forbidden });
+    expect(denied.logAccessDenied).toHaveBeenCalledExactlyOnceWith({
+      resource: "results_page",
+      reason: "forbidden",
+      periodId: PERIOD_ID,
+    });
+  });
+
+  it("does not put an address value that is not a uuid into the log", async () => {
+    const denied = makeDeps({ canReadResults: vi.fn(async () => false) });
+    await loadResults("<script>", denied);
+    expect(denied.logAccessDenied).toHaveBeenCalledWith({ resource: "results_page", reason: "forbidden", periodId: null });
+  });
+
+  it("does not log a signed-out or an authorized request", async () => {
+    const signedOut = makeDeps({ getUserId: vi.fn(async () => null) });
+    await loadResults(PERIOD_ID, signedOut);
+    expect(signedOut.logAccessDenied).not.toHaveBeenCalled();
+
+    const allowed = makeDeps();
+    expect((await loadResults(PERIOD_ID, allowed)).ok).toBe(true);
+    expect(allowed.logAccessDenied).not.toHaveBeenCalled();
+  });
+
+  it("still shows 'no permission' when writing the log fails", async () => {
+    const error = new Error("audit down");
+    const deps = makeDeps({
+      canReadResults: vi.fn(async () => false),
+      logAccessDenied: vi.fn(async () => Promise.reject(error)),
+    });
+
+    expect(await loadResults(PERIOD_ID, deps)).toEqual({ ok: false, message: RESULT_MESSAGES.forbidden });
     expect(deps.logError).toHaveBeenCalledWith(error);
   });
 });
