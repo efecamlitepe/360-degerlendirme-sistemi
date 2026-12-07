@@ -16,6 +16,7 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
     authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: true, userId: "user-1" })),
     publishPeriodResults: vi.fn<Deps["publishPeriodResults"]>(async (periodId) => ({ id: periodId })),
     listParticipantIds: vi.fn<Deps["listParticipantIds"]>(async () => ["p1", "p2", "p1"]),
+    listNotifiedUserIds: vi.fn<Deps["listNotifiedUserIds"]>(async () => []),
     insertResultsPublishedNotifications: vi.fn<Deps["insertResultsPublishedNotifications"]>(async () => {}),
     logError: vi.fn<Deps["logError"]>(),
     ...overrides,
@@ -39,6 +40,7 @@ describe("publishResults", () => {
     const deps = fakeDeps({
       publishPeriodResults: vi.fn<Deps["publishPeriodResults"]>(async (id) => (order.push("publish"), { id })),
       listParticipantIds: vi.fn<Deps["listParticipantIds"]>(async () => (order.push("list"), ["p1"])),
+      listNotifiedUserIds: vi.fn<Deps["listNotifiedUserIds"]>(async () => (order.push("notified"), [])),
       insertResultsPublishedNotifications: vi.fn<Deps["insertResultsPublishedNotifications"]>(async () => {
         order.push("notify");
       }),
@@ -46,7 +48,7 @@ describe("publishResults", () => {
 
     await publishResults(PERIOD_ID, deps);
 
-    expect(order).toEqual(["publish", "list", "notify"]);
+    expect(order).toEqual(["publish", "list", "notified", "notify"]);
   });
 
   it("does not insert anything when the period has no participants", async () => {
@@ -56,7 +58,36 @@ describe("publishResults", () => {
       ok: true,
       data: { id: PERIOD_ID, notifiedCount: 0, warning: null },
     });
+    expect(deps.listNotifiedUserIds).not.toHaveBeenCalled();
     expect(deps.insertResultsPublishedNotifications).not.toHaveBeenCalled();
+  });
+
+  it("skips participants who already have a results_published notification for this period", async () => {
+    const deps = fakeDeps({
+      listParticipantIds: vi.fn<Deps["listParticipantIds"]>(async () => ["p1", "p2", "p3", "p2"]),
+      listNotifiedUserIds: vi.fn<Deps["listNotifiedUserIds"]>(async () => ["p2", "p2", "other"]),
+    });
+
+    expect(await publishResults(PERIOD_ID, deps)).toEqual({
+      ok: true,
+      data: { id: PERIOD_ID, notifiedCount: 2, warning: null },
+    });
+    expect(deps.listNotifiedUserIds).toHaveBeenCalledWith(PERIOD_ID);
+    expect(deps.insertResultsPublishedNotifications).toHaveBeenCalledTimes(1);
+    expect(deps.insertResultsPublishedNotifications).toHaveBeenCalledWith(PERIOD_ID, ["p1", "p3"]);
+  });
+
+  it("inserts nothing and counts zero when every participant was already notified", async () => {
+    const deps = fakeDeps({
+      listNotifiedUserIds: vi.fn<Deps["listNotifiedUserIds"]>(async () => ["p2", "p1"]),
+    });
+
+    expect(await publishResults(PERIOD_ID, deps)).toEqual({
+      ok: true,
+      data: { id: PERIOD_ID, notifiedCount: 0, warning: null },
+    });
+    expect(deps.insertResultsPublishedNotifications).not.toHaveBeenCalled();
+    expect(deps.logError).not.toHaveBeenCalled();
   });
 
   it.each([AUTH_MESSAGES.notSignedIn, AUTH_MESSAGES.noRole, AUTH_MESSAGES.forbidden])(
@@ -107,7 +138,7 @@ describe("publishResults", () => {
     expect(deps.insertResultsPublishedNotifications).not.toHaveBeenCalled();
   });
 
-  it.each(["listParticipantIds", "insertResultsPublishedNotifications"] as const)(
+  it.each(["listParticipantIds", "listNotifiedUserIds", "insertResultsPublishedNotifications"] as const)(
     "keeps the publication when notifying fails at %s, logs it and warns",
     async (failing) => {
       const error = new Error("notify down");
@@ -120,4 +151,14 @@ describe("publishResults", () => {
       expect(deps.logError).toHaveBeenCalledWith(error);
     },
   );
+
+  it("does not insert when reading existing notifications fails (no blind duplicates)", async () => {
+    const deps = fakeDeps({
+      listNotifiedUserIds: vi.fn<Deps["listNotifiedUserIds"]>(async () => Promise.reject(new Error("read down"))),
+    });
+
+    await publishResults(PERIOD_ID, deps);
+
+    expect(deps.insertResultsPublishedNotifications).not.toHaveBeenCalled();
+  });
 });

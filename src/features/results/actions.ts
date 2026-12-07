@@ -86,6 +86,18 @@ function publishResultsDeps(): PublishResultsDeps {
       return (rows ?? []).map((row) => row.ratee_id);
     },
 
+    async listNotifiedUserIds(periodId) {
+      // Program ekibi notifications:read izniyle ("notifications: read izni" RLS) herkesin bildirimini okur.
+      const rows = check(
+        await (await deg360())
+          .from("notifications")
+          .select("user_id")
+          .eq("period_id", periodId)
+          .eq("kind", "results_published"),
+      );
+      return (rows ?? []).map((row) => row.user_id);
+    },
+
     async insertResultsPublishedNotifications(periodId, userIds) {
       check(
         await (await deg360())
