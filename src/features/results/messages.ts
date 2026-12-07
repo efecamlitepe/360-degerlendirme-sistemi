@@ -5,6 +5,7 @@ export const RESULT_MESSAGES = {
   forbidden: "Bu işlem için yetkiniz yok.",
   periodNotFound: "Dönem bulunamadı.",
   periodNotClosed: "Sonuçlar dönem kapandıktan sonra hesaplanır.",
+  notPublished: "Bu dönemin sonuçları henüz yayımlanmadı.",
   resultsLocked: "Onaylanmış ya da yayımlanmış dönemin sonuçları yeniden hesaplanamaz.",
   noTypeWeights:
     "Dönemin değerlendirme türü ağırlıkları tanımlanmamış. Genel puan için önce ağırlıkları girin.",
