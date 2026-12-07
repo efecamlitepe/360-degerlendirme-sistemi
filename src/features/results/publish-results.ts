@@ -2,6 +2,7 @@
 // Yayın tek sorguda yazılır (`status = 'closed' and result_status = 'approved'`), böylece iki kişi aynı anda
 // yayımlasa bile yalnızca biri başarılı olur ve bildirimler bir kez gider (AC1, AC3).
 // Bildirim yayından sonra yazılır; bildirim hatası yayını geri almaz, kullanıcıya uyarı olarak döner.
+// Bildirim gönderimi idempotenttir: bu dönem için `results_published` bildirimi zaten olan kişiye ikincisi eklenmez.
 import { z } from "zod";
 
 import type { PeriodAuthorization } from "@/features/period/period-access";
@@ -11,7 +12,10 @@ import { RESULT_MESSAGES } from "./messages";
 
 export type PublishSummary = {
   id: string;
-  /** Bildirim alan katılımcı sayısı; bildirimler gönderilemediyse null. */
+  /**
+   * Bu çağrıda yeni bildirim eklenen katılımcı sayısı; bu dönem için bildirimi zaten olanlar sayılmaz.
+   * Bildirimler gönderilemediyse null.
+   */
   notifiedCount: number | null;
   /** Yayın oldu ama bildirim gitmediyse kullanıcıya gösterilecek uyarı. */
   warning: string | null;
@@ -27,6 +31,8 @@ export interface PublishResultsDeps {
   publishPeriodResults(periodId: string): Promise<{ id: string } | null>;
   /** Dönemde değerlendirilen katılımcılar: kaldırılmamış atamaların ratee_id'si (tekrar edebilir). */
   listParticipantIds(periodId: string): Promise<string[]>;
+  /** Bu dönem için kind = 'results_published' bildirimi zaten olan kullanıcılar (tekrar edebilir). */
+  listNotifiedUserIds(periodId: string): Promise<string[]>;
   /** deg360.notifications'a kind = 'results_published' satırları ekler. */
   insertResultsPublishedNotifications(periodId: string, userIds: string[]): Promise<void>;
   /** Teknik ayrıntı yalnızca sunucu günlüğüne yazılır; kullanıcıya gösterilmez. */
@@ -59,10 +65,13 @@ export async function publishResults(
   }
 
   // 4. Katılımcılara bildirim (AC3). Yayın yapıldı; buradaki hata yayını geri almaz.
+  // Yalnızca bu dönem için henüz `results_published` bildirimi olmayanlara eklenir; aynı kişiye ikinci bildirim gitmez.
   try {
-    const userIds = [...new Set(await deps.listParticipantIds(published.id))];
-    if (userIds.length > 0) await deps.insertResultsPublishedNotifications(published.id, userIds);
-    return { ok: true, data: { id: published.id, notifiedCount: userIds.length, warning: null } };
+    const participantIds = new Set(await deps.listParticipantIds(published.id));
+    const alreadyNotified = new Set(participantIds.size > 0 ? await deps.listNotifiedUserIds(published.id) : []);
+    const missing = [...participantIds].filter((userId) => !alreadyNotified.has(userId));
+    if (missing.length > 0) await deps.insertResultsPublishedNotifications(published.id, missing);
+    return { ok: true, data: { id: published.id, notifiedCount: missing.length, warning: null } };
   } catch (error) {
     deps.logError?.(error);
     return {
