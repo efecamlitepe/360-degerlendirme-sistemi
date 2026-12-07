@@ -156,6 +156,18 @@ describe("loadResults", () => {
     expect(serialized).not.toContain("member-secret");
   });
 
+  it("keeps below-threshold peer scores visible to the authorized program team (US 3.2.2 AC2)", async () => {
+    const data = await load({
+      listParticipantResults: vi.fn(async (): Promise<unknown> => [
+        result({ rater_type: "teammate", avg_score: 4.5, rater_count: 2, hidden_by_threshold: true }),
+      ]),
+    });
+
+    const ayse = data.participants.find((p) => p.id === "p1")!;
+    const peerCell = ayse.competencies[0].relations.find((r) => r.relation === "teammate")!;
+    expect(peerCell).toEqual({ relation: "teammate", score: 4.5, raterCount: 2, raters: [] });
+  });
+
   it("shows the overall score, or what is missing instead of zero (AC7, AC8)", async () => {
     const data = await load();
     const [ayse, burak] = [data.participants.find((p) => p.id === "p1")!, data.participants.find((p) => p.id === "p2")!];
