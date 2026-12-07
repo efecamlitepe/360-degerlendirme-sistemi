@@ -59,6 +59,10 @@ export type ResultsPageData = {
   canApprove: boolean;
   /** Sonuç onaylandıysa kim ve ne zaman onayladı (US 3.1.5 AC3); onaylanmadıysa null. */
   approval: ResultsApproval | null;
+  /** "Sonuçları yayımla" butonu: periods.update izni var, dönem kapalı, sonuç onaylı (US 3.1.6 AC1). */
+  canPublish: boolean;
+  /** Yayın zamanı (US 3.1.6 AC3); yayımlanmadıysa null. */
+  publishedAt: string | null;
   /** Hesaplama butonu: yetki var, dönem kapalı, sonuç onaylanmamış. */
   canCompute: boolean;
   /** Dönem kapanmadıysa ya da sonuç onaylandıysa butonun yerine yazılan açıklama. */
@@ -90,7 +94,7 @@ export interface LoadResultsDeps {
   canReadResults(): Promise<boolean>;
   /** ortak.has_permission('degerlendirme', 'participant_results', 'create'). */
   canWriteResults(): Promise<boolean>;
-  /** ortak.has_permission('degerlendirme', 'periods', 'update'): sonucu onaylama izni (US 3.1.5). */
+  /** ortak.has_permission('degerlendirme', 'periods', 'update'): sonucu onaylama ve yayımlama izni (US 3.1.5, 3.1.6). */
   canApproveResults(): Promise<boolean>;
   getPeriod(periodId: string): Promise<unknown>;
   listParticipantResults(periodId: string): Promise<unknown>;
@@ -116,6 +120,7 @@ const periodSchema = z.object({
   result_status: z.enum(["pending", "approved", "published"]),
   approved_by: z.string().nullish(),
   approved_at: z.string().nullish(),
+  published_at: z.string().nullish(),
 });
 
 const relationSchema = z.enum(RELATIONS);
@@ -319,6 +324,8 @@ export async function loadResults(
         period: { id: period.id, title: period.title },
         canCompute: canWrite && computeBlockedReason === null,
         canApprove: canApprove && period.status === "closed" && period.result_status === "pending",
+        canPublish: canApprove && period.status === "closed" && period.result_status === "approved",
+        publishedAt: period.result_status === "published" ? (period.published_at ?? null) : null,
         approval:
           period.result_status !== "pending" && period.approved_at
             ? {

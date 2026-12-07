@@ -13,6 +13,7 @@ import { requirePermission } from "@/lib/auth/guard";
 import { approveResults, type ApproveResultsDeps } from "./approve-results";
 import { type ComputeResultsDeps, computeResults, type ComputeSummary } from "./compute-results";
 import { RESULT_MESSAGES } from "./messages";
+import { publishResults, type PublishResultsDeps, type PublishSummary } from "./publish-results";
 import { check, lazyClient, logTo, sessionDeps } from "./supabase-deps";
 
 export async function computeResultsAction(periodId: string): Promise<ActionResult<ComputeSummary>> {
@@ -34,6 +35,67 @@ export async function approveResultsAction(periodId: unknown): Promise<ActionRes
     revalidatePath("/donemler");
   }
   return result;
+}
+
+// Program ekibi onaylanmış dönem sonuçlarını yayımlar ve katılımcılara bildirir (US 3.1.6).
+export async function publishResultsAction(periodId: unknown): Promise<ActionResult<PublishSummary>> {
+  const result = await publishResults(periodId, publishResultsDeps());
+  // Başarıda durum "Yayımlandı" olur; dönem başka biri tarafından değiştirildiyse de ekran yenilenir.
+  const periodChanged = !result.ok && result.message === RESULT_MESSAGES.publishNotAllowed;
+  if ((result.ok || periodChanged) && typeof periodId === "string") {
+    revalidatePath(`/donemler/${periodId}/sonuclar`);
+    revalidatePath("/donemler");
+  }
+  return result;
+}
+
+function publishResultsDeps(): PublishResultsDeps {
+  const supabase = lazyClient();
+  const deg360 = async () => (await supabase()).schema("deg360");
+
+  return {
+    async authorize() {
+      return toPeriodAuthorization(await requirePermission("periods", "update", { supabase: await supabase() }));
+    },
+
+    async publishPeriodResults(periodId) {
+      // Tek sorgu: koşul sağlanmıyorsa hiçbir satır değişmez ve null döner (AC1, AC3).
+      return check(
+        await (await deg360())
+          .from("periods")
+          .update({ result_status: "published", published_at: new Date().toISOString() })
+          .eq("id", periodId)
+          .eq("status", "closed")
+          .eq("result_status", "approved")
+          .select("id")
+          .maybeSingle(),
+      );
+    },
+
+    async listParticipantIds(periodId) {
+      // Değerlendirilen katılımcılar: katılımcıyı değerlendiren ilişkiler (load-results ile aynı).
+      // member_to_* ilişkilerinde değerlendirilen mentor ya da program ekibidir; onlar bildirim almaz.
+      const rows = check(
+        await (await deg360())
+          .from("assignments")
+          .select("ratee_id")
+          .eq("period_id", periodId)
+          .is("removed_at", null)
+          .in("rater_type", ["self", "teammate", "mentor", "program_team"]),
+      );
+      return (rows ?? []).map((row) => row.ratee_id);
+    },
+
+    async insertResultsPublishedNotifications(periodId, userIds) {
+      check(
+        await (await deg360())
+          .from("notifications")
+          .insert(userIds.map((userId) => ({ user_id: userId, period_id: periodId, kind: "results_published" as const }))),
+      );
+    },
+
+    logError: logTo("publishResultsAction"),
+  };
 }
 
 function approveResultsDeps(): ApproveResultsDeps {
