@@ -1,4 +1,4 @@
-// Program ekibi sonuç ekranı (US 3.1.2, T3.1.2-2; onay US 3.1.5). Yalnızca gösterir; veri load-results.ts'den gelir.
+// Program ekibi sonuç ekranı (US 3.1.2, T3.1.2-2; onay US 3.1.5; yayın US 3.1.6). Yalnızca gösterir; veri load-results.ts'den gelir.
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -7,6 +7,7 @@ import { SYSTEM_MESSAGES } from "@/lib/system-messages";
 import { ApproveResultsButton } from "./approve-results-button";
 import { formatScore, RELATIONS } from "./calculate-results";
 import { ComputeResultsButton } from "./compute-results-button";
+import { PublishResultsButton } from "./publish-results-button";
 import {
   EVALUATION_TYPE_LABELS,
   type ParticipantView,
@@ -35,12 +36,19 @@ export function ResultsView({ data }: { data: ResultsPageData }) {
           {hasResults ? `Son hesaplama: ${formatDateTime(data.computedAt!)}` : "Sonuçlar henüz hesaplanmadı."}
         </p>
         {data.approval && <ApprovalNote approval={data.approval} />}
+        {data.publishedAt && (
+          <p className="text-sm text-[var(--status-success-fg)]">✓ Yayımlandı — {formatDate(data.publishedAt)}</p>
+        )}
         {(data.canCompute || data.canApprove) && (
           <div className="flex flex-wrap items-start gap-3">
             {data.canCompute && <ComputeResultsButton periodId={data.period.id} hasResults={hasResults} />}
             {/* Hesaplanmamış sonuç onaylanmaz: buton sonuç varken görünür. */}
             {data.canApprove && hasResults && <ApproveResultsButton periodId={data.period.id} />}
           </div>
+        )}
+        {/* Yayından sonra da yerinde kalır: bildirim sonucu mesajı kaybolmasın. */}
+        {(data.canPublish || data.publishedAt) && (
+          <PublishResultsButton periodId={data.period.id} canPublish={data.canPublish} />
         )}
         {data.computeBlockedReason && (
           <p className="text-sm text-[var(--status-info-fg)]">ⓘ {data.computeBlockedReason}</p>

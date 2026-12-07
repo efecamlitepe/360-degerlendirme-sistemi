@@ -26,7 +26,7 @@ export async function getResultsPageData(periodId: string): Promise<ActionResult
       return check(
         await (await deg360())
           .from("periods")
-          .select("id, title, status, result_status, approved_by, approved_at")
+          .select("id, title, status, result_status, approved_by, approved_at, published_at")
           .eq("id", id)
           .maybeSingle(),
       );
