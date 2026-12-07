@@ -14,6 +14,7 @@ import {
   type OverallCompletionData,
   type RawPeriodRow,
 } from "./completion";
+import { logAccessDeniedWith, logTo } from "./supabase-deps";
 
 type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>;
 
@@ -27,6 +28,10 @@ export async function getOverallCompletion(
   const getSupabase = () => (clientPromise ??= createClient());
 
   return loadOverallCompletion(requestedPeriodId, {
+    // US 3.2.3 AC3: reddedilen erişim deg360.log_access_denied ile kayda geçer.
+    logAccessDenied: logAccessDeniedWith(getSupabase),
+    logError: logTo("getOverallCompletion"),
+
     async getCurrentUser() {
       const supabase = await getSupabase();
       return getCurrentUser(supabase);

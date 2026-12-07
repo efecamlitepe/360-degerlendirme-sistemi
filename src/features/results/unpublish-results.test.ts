@@ -15,6 +15,7 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
   return {
     authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: true, userId: "user-1" })),
     unpublishPeriodResults: vi.fn<Deps["unpublishPeriodResults"]>(async (periodId) => ({ id: periodId })),
+    logAccessDenied: vi.fn<Deps["logAccessDenied"]>(async () => {}),
     logError: vi.fn<Deps["logError"]>(),
     ...overrides,
   };
@@ -73,6 +74,45 @@ describe("unpublishResults", () => {
     });
 
     expect(await unpublishResults(PERIOD_ID, deps)).toEqual({ ok: false, message: RESULT_MESSAGES.unexpected });
+    expect(deps.logError).toHaveBeenCalledWith(error);
+  });
+});
+
+describe("unpublishResults access denial log (US 3.2.3 AC3)", () => {
+  it("logs a denied request with its reason and period, but not an authorized one", async () => {
+    const denied = fakeDeps({
+      authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: false, message: AUTH_MESSAGES.forbidden })),
+    });
+    await unpublishResults(PERIOD_ID, denied);
+    expect(denied.logAccessDenied).toHaveBeenCalledExactlyOnceWith({
+      resource: "unpublish_results",
+      reason: "forbidden",
+      periodId: PERIOD_ID,
+    });
+
+    const allowed = fakeDeps();
+    await unpublishResults(PERIOD_ID, allowed);
+    expect(allowed.logAccessDenied).not.toHaveBeenCalled();
+  });
+
+  it("does not log a signed-out request (the log needs a signed-in user)", async () => {
+    const deps = fakeDeps({
+      authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: false, message: AUTH_MESSAGES.notSignedIn })),
+    });
+
+    expect(await unpublishResults(PERIOD_ID, deps)).toEqual({ ok: false, message: AUTH_MESSAGES.notSignedIn });
+    expect(deps.logAccessDenied).not.toHaveBeenCalled();
+  });
+
+  it("returns the same denial when writing the log fails, and logs the error", async () => {
+    const error = new Error("audit down");
+    const deps = fakeDeps({
+      authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: false, message: AUTH_MESSAGES.noRole })),
+      logAccessDenied: vi.fn<Deps["logAccessDenied"]>(async () => Promise.reject(error)),
+    });
+
+    expect(await unpublishResults(PERIOD_ID, deps)).toEqual({ ok: false, message: AUTH_MESSAGES.noRole });
+    expect(deps.logAccessDenied).toHaveBeenCalledWith({ resource: "unpublish_results", reason: "no_role", periodId: PERIOD_ID });
     expect(deps.logError).toHaveBeenCalledWith(error);
   });
 });
