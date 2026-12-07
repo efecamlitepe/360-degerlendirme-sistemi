@@ -8,6 +8,7 @@ import type { ActionResult } from "@/lib/action-result";
 import type { OverallScoreResult } from "./calculate-overall-score";
 import { RELATIONS, type Relation } from "./calculate-results";
 import { RESULT_MESSAGES } from "./messages";
+import { isIdentifiedRaterType, stripAnonymousRaterId } from "./rater-identity";
 
 export const RELATION_LABELS: Record<Relation, string> = {
   self: "Öz",
@@ -206,8 +207,14 @@ export async function loadResults(
     const userIds = [
       ...new Set([
         ...participantIds,
-        ...results.flatMap((r) => (r.rater_id ? [r.rater_id] : [])),
-        ...comments.flatMap((c) => (c.rater_id ? [c.rater_id] : [])),
+        ...results.flatMap((r) => {
+          const raterId = stripAnonymousRaterId(r.rater_type, r.rater_id);
+          return raterId ? [raterId] : [];
+        }),
+        ...comments.flatMap((c) => {
+          const raterId = stripAnonymousRaterId(c.rater_type, c.rater_id);
+          return raterId ? [raterId] : [];
+        }),
       ]),
     ];
 
@@ -246,10 +253,15 @@ export async function loadResults(
             const rows = ownResults.filter((r) => r.competency_id === competencyId);
             const relations = RELATIONS.map((relation): RelationCell => {
               const combined = rows.find((r) => r.rater_type === relation && !r.rater_id);
-              const raters = rows
-                .filter((r) => r.rater_type === relation && r.rater_id)
-                .map((r) => ({ raterId: r.rater_id as string, name: nameOf(r.rater_id as string), score: r.avg_score }))
-                .toSorted((a, b) => a.name.localeCompare(b.name, "tr"));
+              const raters = isIdentifiedRaterType(relation)
+                ? rows
+                    .flatMap((r) => {
+                      if (r.rater_type !== relation) return [];
+                      const raterId = stripAnonymousRaterId(relation, r.rater_id);
+                      return raterId ? [{ raterId, name: nameOf(raterId), score: r.avg_score }] : [];
+                    })
+                    .toSorted((a, b) => a.name.localeCompare(b.name, "tr"))
+                : [];
               return {
                 relation,
                 score: combined?.avg_score ?? null,
@@ -258,18 +270,29 @@ export async function loadResults(
               };
             });
 
-            const competencyComments = comments
-              .filter((c) => c.participant_id === participantId && c.competency_id === competencyId)
-              .flatMap((c): CommentView[] => {
-                const relation = relationSchema.safeParse(c.rater_type);
-                if (!relation.success) return []; // member_to_* katılımcıyı değerlendirmez
-                return [{ relation: relation.data, raterName: c.rater_id ? nameOf(c.rater_id) : null, texts: c.texts }];
-              })
-              .toSorted(
-                (a, b) =>
-                  RELATIONS.indexOf(a.relation) - RELATIONS.indexOf(b.relation) ||
-                  (a.raterName ?? "").localeCompare(b.raterName ?? "", "tr"),
-              );
+            const commentGroups = new Map<string, CommentView>();
+            for (const c of comments) {
+              if (c.participant_id !== participantId || c.competency_id !== competencyId) continue;
+              const relation = relationSchema.safeParse(c.rater_type);
+              if (!relation.success) continue; // member_to_* katılımcıyı değerlendirmez
+              const identifiedId = stripAnonymousRaterId(relation.data, c.rater_id);
+              const groupKey = `${relation.data}\u0000${identifiedId ?? ""}`;
+              const existing = commentGroups.get(groupKey);
+              if (existing) {
+                existing.texts.push(...c.texts);
+              } else {
+                commentGroups.set(groupKey, {
+                  relation: relation.data,
+                  raterName: identifiedId ? nameOf(identifiedId) : null,
+                  texts: [...c.texts],
+                });
+              }
+            }
+            const competencyComments = [...commentGroups.values()].toSorted(
+              (a, b) =>
+                RELATIONS.indexOf(a.relation) - RELATIONS.indexOf(b.relation) ||
+                (a.raterName ?? "").localeCompare(b.raterName ?? "", "tr"),
+            );
 
             return {
               id: competencyId,

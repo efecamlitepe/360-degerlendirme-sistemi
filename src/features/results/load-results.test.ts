@@ -109,6 +109,52 @@ describe("loadResults", () => {
     ]);
   });
 
+  it("never exposes rater identities on teammate, self, or member_to_* rows even if rater_id is present (AC1, AC2, AC4)", async () => {
+    const deps = makeDeps({
+      listParticipantResults: vi.fn(async (): Promise<unknown> => [
+        result({ rater_type: "teammate", rater_id: "peer-secret", avg_score: 2, rater_count: 1 }),
+        result({ rater_type: "teammate", rater_id: null, avg_score: 4, rater_count: 3 }),
+        result({ rater_type: "self", rater_id: "self-secret", avg_score: 1, rater_count: 1 }),
+        result({ rater_type: "self", rater_id: null, avg_score: 5, rater_count: 1 }),
+        result({ rater_type: "member_to_mentor", rater_id: "member-secret-1", avg_score: 2, rater_count: 1 }),
+        result({ rater_type: "member_to_program_team", rater_id: "member-secret-2", avg_score: 3, rater_count: 1 }),
+        result({ rater_type: "mentor", rater_id: null, avg_score: 4, rater_count: 1 }),
+        result({ rater_type: "mentor", rater_id: "m1", avg_score: 4, rater_count: 1 }),
+      ]),
+      listComments: vi.fn(async (): Promise<unknown> => [
+        { participant_id: "p1", competency_id: "c1", rater_type: "self", texts: ["Öz 1"], rater_id: "self-secret" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "self", texts: ["Öz 2"], rater_id: "p1" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "teammate", texts: ["Alfa"], rater_id: "peer-secret-1" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "teammate", texts: ["Zebra"], rater_id: "peer-secret-2" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "member_to_mentor", texts: ["Mentora"], rater_id: "member-secret-1" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "member_to_program_team", texts: ["Ekibe"], rater_id: "member-secret-2" },
+        { participant_id: "p1", competency_id: "c1", rater_type: "mentor", texts: ["Mentor yorumu"], rater_id: "m1" },
+      ]),
+    });
+    const res = await loadResults(PERIOD_ID, deps);
+    if (!res.ok) throw new Error(res.message);
+
+    const ayse = res.data.participants.find((p) => p.id === "p1")!;
+    const selfCell = ayse.competencies[0].relations.find((r) => r.relation === "self")!;
+    const peerCell = ayse.competencies[0].relations.find((r) => r.relation === "teammate")!;
+    const mentorCell = ayse.competencies[0].relations.find((r) => r.relation === "mentor")!;
+
+    expect(selfCell).toEqual({ relation: "self", score: 5, raterCount: 1, raters: [] });
+    expect(peerCell).toEqual({ relation: "teammate", score: 4, raterCount: 3, raters: [] });
+    expect(mentorCell.raters).toEqual([{ raterId: "m1", name: "Cem Arslan", score: 4 }]);
+    expect(ayse.competencies[0].comments).toEqual([
+      { relation: "self", raterName: null, texts: ["Öz 1", "Öz 2"] },
+      { relation: "teammate", raterName: null, texts: ["Alfa", "Zebra"] },
+      { relation: "mentor", raterName: "Cem Arslan", texts: ["Mentor yorumu"] },
+    ]);
+    expect(deps.listUsers).toHaveBeenCalledWith(["p1", "p2", "m1"]);
+
+    const serialized = JSON.stringify(res.data);
+    expect(serialized).not.toContain("peer-secret");
+    expect(serialized).not.toContain("self-secret");
+    expect(serialized).not.toContain("member-secret");
+  });
+
   it("shows the overall score, or what is missing instead of zero (AC7, AC8)", async () => {
     const data = await load();
     const [ayse, burak] = [data.participants.find((p) => p.id === "p1")!, data.participants.find((p) => p.id === "p2")!];
