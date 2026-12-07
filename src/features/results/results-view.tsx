@@ -1,4 +1,4 @@
-// Program ekibi sonuç ekranı (US 3.1.2, T3.1.2-2; onay US 3.1.5; yayın US 3.1.6). Yalnızca gösterir; veri load-results.ts'den gelir.
+// Program ekibi sonuç ekranı (US 3.1.2, T3.1.2-2; onay US 3.1.5; yayın US 3.1.6; yayından kaldırma US 3.1.7). Yalnızca gösterir; veri load-results.ts'den gelir.
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -8,6 +8,7 @@ import { ApproveResultsButton } from "./approve-results-button";
 import { formatScore, RELATIONS } from "./calculate-results";
 import { ComputeResultsButton } from "./compute-results-button";
 import { PublishResultsButton } from "./publish-results-button";
+import { UnpublishResultsButton } from "./unpublish-results-button";
 import {
   EVALUATION_TYPE_LABELS,
   type ParticipantView,
@@ -50,6 +51,8 @@ export function ResultsView({ data }: { data: ResultsPageData }) {
         {(data.canPublish || data.publishedAt) && (
           <PublishResultsButton periodId={data.period.id} canPublish={data.canPublish} />
         )}
+        {/* Her zaman yerinde: buton yalnızca yayımlanmış dönemde görünür, kaldırma mesajı ekran yenilendikten sonra da kalır. */}
+        <UnpublishResultsButton periodId={data.period.id} canUnpublish={data.canUnpublish} />
         {data.computeBlockedReason && (
           <p className="text-sm text-[var(--status-info-fg)]">ⓘ {data.computeBlockedReason}</p>
         )}

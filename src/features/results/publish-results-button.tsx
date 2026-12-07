@@ -3,6 +3,7 @@
 // "Sonuçları yayımla" butonu ve onay penceresi (US 3.1.6 AC2). Sunucu dönemin hâlâ onaylı olduğunu
 // yeniden denetler (AC1); başarıda ekran revalidatePath ile yenilenir ve "Yayımlandı" bilgisi görünür (AC3).
 // Yayından sonra buton kaybolur ama bileşen ekranda kalır: sonuç mesajı (ör. bildirim uyarısı) silinmesin diye.
+// Sonuçlar yayından kaldırılıp buton yeniden görünürse eski mesaj gösterilmez (US 3.1.7).
 import { useState, useTransition } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -91,7 +92,7 @@ export function PublishResultsButton({ periodId, canPublish }: { periodId: strin
           </DialogPopup>
         </Dialog>
       )}
-      {outcome && (
+      {outcome && !canPublish && (
         <p
           role="status"
           className={

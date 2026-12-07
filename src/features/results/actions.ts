@@ -1,6 +1,7 @@
 "use server";
 
-// Sonuç Server Action'ları (US 3.1.2, US 3.1.5). İnce tutulur: kurallar compute-results.ts ve approve-results.ts'de,
+// Sonuç Server Action'ları (US 3.1.2, US 3.1.5, US 3.1.6, US 3.1.7). İnce tutulur: kurallar compute-results.ts,
+// approve-results.ts, publish-results.ts ve unpublish-results.ts'de,
 // bu dosya onları Supabase'e bağlar.
 import "server-only";
 
@@ -15,6 +16,7 @@ import { type ComputeResultsDeps, computeResults, type ComputeSummary } from "./
 import { RESULT_MESSAGES } from "./messages";
 import { publishResults, type PublishResultsDeps, type PublishSummary } from "./publish-results";
 import { check, lazyClient, logTo, sessionDeps } from "./supabase-deps";
+import { unpublishResults, type UnpublishResultsDeps } from "./unpublish-results";
 
 export async function computeResultsAction(periodId: string): Promise<ActionResult<ComputeSummary>> {
   const result = await computeResults(periodId, computeResultsDeps());
@@ -47,6 +49,46 @@ export async function publishResultsAction(periodId: unknown): Promise<ActionRes
     revalidatePath("/donemler");
   }
   return result;
+}
+
+// Program ekibi yayımlanmış dönem sonuçlarını yayından kaldırır (US 3.1.7). Bildirim gönderilmez.
+export async function unpublishResultsAction(periodId: unknown): Promise<ActionResult<{ id: string }>> {
+  const result = await unpublishResults(periodId, unpublishResultsDeps());
+  // Başarıda durum "Onaylandı"ya döner; dönem başka biri tarafından değiştirildiyse de ekran yenilenir.
+  const periodChanged = !result.ok && result.message === RESULT_MESSAGES.unpublishNotAllowed;
+  if ((result.ok || periodChanged) && typeof periodId === "string") {
+    revalidatePath(`/donemler/${periodId}/sonuclar`);
+    revalidatePath("/donemler");
+  }
+  return result;
+}
+
+function unpublishResultsDeps(): UnpublishResultsDeps {
+  const supabase = lazyClient();
+
+  return {
+    async authorize() {
+      return toPeriodAuthorization(await requirePermission("periods", "update", { supabase: await supabase() }));
+    },
+
+    async unpublishPeriodResults(periodId) {
+      // Tek sorgu: koşul sağlanmıyorsa hiçbir satır değişmez ve null döner (AC1).
+      // approved_by ve approved_at yazılmaz, böylece onay bilgisi korunur (AC4).
+      return check(
+        await (await supabase())
+          .schema("deg360")
+          .from("periods")
+          .update({ result_status: "approved", published_at: null })
+          .eq("id", periodId)
+          .eq("status", "closed")
+          .eq("result_status", "published")
+          .select("id")
+          .maybeSingle(),
+      );
+    },
+
+    logError: logTo("unpublishResultsAction"),
+  };
 }
 
 function publishResultsDeps(): PublishResultsDeps {
