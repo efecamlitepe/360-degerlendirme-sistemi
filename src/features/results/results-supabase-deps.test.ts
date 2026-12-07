@@ -1,4 +1,4 @@
-// approveResultsAction'ın Supabase ve yetki bağlantısı (US 3.1.5); period-supabase-deps.test.ts düzeninde.
+// Sonuç Server Action'larının Supabase ve yetki bağlantısı (US 3.1.5, 3.1.6, 3.1.7); period-supabase-deps.test.ts düzeninde.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthResult, ServerClient } from "@/lib/auth/guard";
@@ -20,7 +20,7 @@ vi.mock("@/lib/auth/guard", () => ({ requirePermission: mocks.requirePermission 
 vi.mock("@/lib/supabase/server", () => ({ createClient: mocks.createClient }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 
-import { approveResultsAction, publishResultsAction } from "./actions";
+import { approveResultsAction, publishResultsAction, unpublishResultsAction } from "./actions";
 import { RESULT_MESSAGES } from "./messages";
 
 const USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -386,5 +386,102 @@ describe("publishResultsAction Supabase/auth wiring", () => {
     expect(calls.tables).toEqual(["periods"]);
     expect(calls.inserted).toEqual([]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
+  });
+});
+
+/** Yayından kaldırma için sahte client: periods update'ini ve diğer tablolara erişimi kaydeder. */
+function fakeUnpublishClient(row: { id: string } | null) {
+  const calls = {
+    schemas: [] as string[],
+    tables: [] as string[],
+    payloads: [] as Record<string, unknown>[],
+    eq: [] as [string, unknown][],
+    selects: [] as string[],
+  };
+  const updateChain = {
+    eq: (col: string, val: unknown) => {
+      calls.eq.push([col, val]);
+      return updateChain;
+    },
+    select: (columns: string) => {
+      calls.selects.push(columns);
+      return { maybeSingle: async () => ({ data: row, error: null }) };
+    },
+  };
+  const schema = vi.fn((name: string) => {
+    calls.schemas.push(name);
+    return {
+      from: (table: string) => {
+        calls.tables.push(table);
+        return {
+          update: (changes: Record<string, unknown>) => {
+            calls.payloads.push(changes);
+            return updateChain;
+          },
+        };
+      },
+    };
+  });
+  return { client: { schema } as unknown as ServerClient, schema, calls };
+}
+
+describe("unpublishResultsAction Supabase/auth wiring", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("checks periods:update with the server client and writes nothing when denied", async () => {
+    const { client, schema } = fakeUnpublishClient(null);
+    mocks.createClient.mockResolvedValue(client);
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: AUTH_MESSAGES.forbidden });
+
+    expect(await unpublishResultsAction(PERIOD_ID)).toEqual({ ok: false, message: AUTH_MESSAGES.forbidden });
+    expect(mocks.requirePermission).toHaveBeenCalledWith("periods", "update", { supabase: client });
+    expect(schema).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("unpublishes only a closed, published period, keeps the approval, sends nothing and revalidates", async () => {
+    const { client, calls } = fakeUnpublishClient({ id: PERIOD_ID });
+    mocks.createClient.mockResolvedValue(client);
+    allow(client);
+
+    expect(await unpublishResultsAction(PERIOD_ID)).toEqual({ ok: true, data: { id: PERIOD_ID } });
+    expect(calls.schemas).toEqual(["deg360"]);
+    // Yalnızca periods güncellenir: bildirim eklenmez ve silinmez.
+    expect(calls.tables).toEqual(["periods"]);
+    // approved_by ve approved_at payload'da yok: onay bilgisi korunur (AC4).
+    expect(calls.payloads).toStrictEqual([{ result_status: "approved", published_at: null }]);
+    expect(calls.eq).toEqual([
+      ["id", PERIOD_ID],
+      ["status", "closed"],
+      ["result_status", "published"],
+    ]);
+    expect(calls.selects).toEqual(["id"]);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+  });
+
+  it("refuses when the period is not published and refreshes the stale page", async () => {
+    const { client } = fakeUnpublishClient(null);
+    mocks.createClient.mockResolvedValue(client);
+    allow(client);
+
+    expect(await unpublishResultsAction(PERIOD_ID)).toEqual({
+      ok: false,
+      message: RESULT_MESSAGES.unpublishNotAllowed,
+    });
+    expect(mocks.revalidatePath).toHaveBeenCalledWith(`/donemler/${PERIOD_ID}/sonuclar`);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+  });
+
+  it("does not revalidate for an invalid id", async () => {
+    const { client, schema } = fakeUnpublishClient(null);
+    mocks.createClient.mockResolvedValue(client);
+    allow(client);
+
+    expect(await unpublishResultsAction("not-a-uuid")).toEqual({ ok: false, message: RESULT_MESSAGES.periodNotFound });
+    expect(schema).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 });

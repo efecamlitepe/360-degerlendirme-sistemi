@@ -1,4 +1,4 @@
-// Sonuç ekranı, hesaplama ve onay mesajları (US 3.1.2, US 3.1.5, US 3.1.6). Kullanıcıya gösterilir: Türkçe, teknik ayrıntısız.
+// Sonuç ekranı, hesaplama ve onay mesajları (US 3.1.2, US 3.1.5, US 3.1.6, US 3.1.7). Kullanıcıya gösterilir: Türkçe, teknik ayrıntısız.
 
 export const RESULT_MESSAGES = {
   notSignedIn: "Bu işlem için giriş yapmalısınız.",
@@ -20,6 +20,8 @@ export const RESULT_MESSAGES = {
   publishNotAllowed: "Yalnızca onaylanmış dönemin sonuçları yayımlanabilir.",
   // Yayın geri alınmaz; bildirim hatası ayrı bir uyarıyla bildirilir.
   notificationsFailed: "Sonuçlar yayımlandı ancak katılımcılara bildirim gönderilemedi.",
+  // US 3.1.7 AC1: yalnızca yayımlanmış dönem yayından kaldırılır.
+  unpublishNotAllowed: "Yalnızca yayımlanmış dönemin sonuçları yayından kaldırılabilir.",
 } as const;
 
 /** Supabase/Postgres hatasından saklanan kısım. */

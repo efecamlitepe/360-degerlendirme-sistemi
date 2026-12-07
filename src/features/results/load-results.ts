@@ -62,6 +62,8 @@ export type ResultsPageData = {
   approval: ResultsApproval | null;
   /** "Sonuçları yayımla" butonu: periods.update izni var, dönem kapalı, sonuç onaylı (US 3.1.6 AC1). */
   canPublish: boolean;
+  /** "Yayından kaldır" butonu: periods.update izni var, dönem kapalı, sonuç yayımlanmış (US 3.1.7 AC1). */
+  canUnpublish: boolean;
   /** Yayın zamanı (US 3.1.6 AC3); yayımlanmadıysa null. */
   publishedAt: string | null;
   /** Hesaplama butonu: yetki var, dönem kapalı, sonuç onaylanmamış. */
@@ -95,7 +97,7 @@ export interface LoadResultsDeps {
   canReadResults(): Promise<boolean>;
   /** ortak.has_permission('degerlendirme', 'participant_results', 'create'). */
   canWriteResults(): Promise<boolean>;
-  /** ortak.has_permission('degerlendirme', 'periods', 'update'): sonucu onaylama ve yayımlama izni (US 3.1.5, 3.1.6). */
+  /** ortak.has_permission('degerlendirme', 'periods', 'update'): sonucu onaylama, yayımlama ve yayından kaldırma izni (US 3.1.5, 3.1.6, 3.1.7). */
   canApproveResults(): Promise<boolean>;
   getPeriod(periodId: string): Promise<unknown>;
   listParticipantResults(periodId: string): Promise<unknown>;
@@ -348,6 +350,7 @@ export async function loadResults(
         canCompute: canWrite && computeBlockedReason === null,
         canApprove: canApprove && period.status === "closed" && period.result_status === "pending",
         canPublish: canApprove && period.status === "closed" && period.result_status === "approved",
+        canUnpublish: canApprove && period.status === "closed" && period.result_status === "published",
         publishedAt: period.result_status === "published" ? (period.published_at ?? null) : null,
         approval:
           period.result_status !== "pending" && period.approved_at

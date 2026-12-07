@@ -304,6 +304,42 @@ describe("loadResults", () => {
     expect(data).toMatchObject({ canPublish: false, canApprove: false, publishedAt: "2026-12-08T10:00:00Z" });
   });
 
+  it("lets only a period updater unpublish, and only a published period (US 3.1.7 AC1)", async () => {
+    const published = { id: PERIOD_ID, title: null, status: "closed", result_status: "published" };
+    const approved = { ...published, result_status: "approved" };
+
+    expect((await load()).canUnpublish).toBe(false);
+    expect((await load({ getPeriod: vi.fn(async () => approved) })).canUnpublish).toBe(false);
+    expect(await load({ getPeriod: vi.fn(async () => published) })).toMatchObject({
+      canUnpublish: true,
+      canPublish: false,
+    });
+    expect(
+      (await load({ getPeriod: vi.fn(async () => published), canApproveResults: vi.fn(async () => false) })).canUnpublish,
+    ).toBe(false);
+  });
+
+  it("after unpublishing, shows the approval, hides the publish date and offers publishing again (US 3.1.7 AC4)", async () => {
+    const data = await load({
+      getPeriod: vi.fn(async () => ({
+        id: PERIOD_ID,
+        title: null,
+        status: "closed",
+        result_status: "approved",
+        approved_by: null,
+        approved_at: "2026-12-08T09:00:00Z",
+        published_at: null,
+      })),
+    });
+
+    expect(data).toMatchObject({
+      canPublish: true,
+      canUnpublish: false,
+      publishedAt: null,
+      approval: { approvedAt: "2026-12-08T09:00:00Z", approverName: null },
+    });
+  });
+
   it("reports when results have not been computed yet", async () => {
     const data = await load({
       listParticipantResults: vi.fn(async () => []),
