@@ -66,12 +66,19 @@ function createSupabaseDeps(): LoadPeriodListDeps {
       );
     },
 
+    async canUpdatePeriods() {
+      const auth = await requirePermission("periods", "update", {
+        supabase: await supabase(),
+      });
+      return auth.ok;
+    },
+
     async listPeriods(filters) {
       let query = (await supabase())
         .schema("deg360")
         .from("periods")
         .select(
-          "id, sprint_id, team_id, title, starts_at, ends_at, status, result_status",
+          "id, sprint_id, team_id, title, starts_at, ends_at, original_ends_at, status, result_status",
         );
 
       if (filters.sprintId !== undefined) {
@@ -121,6 +128,7 @@ function readPeriodRow(row: unknown): PeriodRow {
   const title = value("title");
   const startsAt = value("starts_at");
   const endsAt = value("ends_at");
+  const originalEndsAt = value("original_ends_at");
   const status = value("status");
   const resultStatus = value("result_status");
 
@@ -131,10 +139,21 @@ function readPeriodRow(row: unknown): PeriodRow {
     (title === null || typeof title === "string") &&
     typeof startsAt === "string" &&
     typeof endsAt === "string" &&
+    typeof originalEndsAt === "string" &&
     typeof status === "string" &&
     typeof resultStatus === "string"
   ) {
-    return { id, sprintId, teamId, title, startsAt, endsAt, status, resultStatus };
+    return {
+      id,
+      sprintId,
+      teamId,
+      title,
+      startsAt,
+      endsAt,
+      originalEndsAt,
+      status,
+      resultStatus,
+    };
   }
   throw new Error("Unexpected period row shape");
 }

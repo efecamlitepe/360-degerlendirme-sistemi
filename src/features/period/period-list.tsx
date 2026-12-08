@@ -18,6 +18,7 @@ import { getPeriodStatusMeta, PERIOD_DISPLAY_STATUSES } from "@/lib/status-label
 
 import { formatIstanbulDateTime } from "./date-time";
 import { DeletePeriodButton } from "./delete-period-button";
+import { ExtendPeriodButton } from "./extend-period-button";
 import { selectClassName } from "./form-styles";
 import type { SelectOption } from "./load-period-form-options";
 import {
@@ -43,6 +44,7 @@ export function PeriodList({
   periods,
   sprints,
   teams,
+  canUpdatePeriods,
 }: PeriodListProps) {
   const filtered = hasPeriodListFilters(appliedFilters);
 
@@ -69,7 +71,7 @@ export function PeriodList({
           <ClearFiltersLink />
         </p>
       ) : (
-        <PeriodTable periods={periods} />
+        <PeriodTable periods={periods} canUpdatePeriods={canUpdatePeriods} />
       )}
     </div>
   );
@@ -165,7 +167,13 @@ function ClearFiltersLink() {
   );
 }
 
-function PeriodTable({ periods }: { periods: PeriodListItem[] }) {
+function PeriodTable({
+  periods,
+  canUpdatePeriods,
+}: {
+  periods: PeriodListItem[];
+  canUpdatePeriods: boolean;
+}) {
   return (
     <Table>
       <TableCaption className="sr-only">Değerlendirme dönemleri</TableCaption>
@@ -190,7 +198,10 @@ function PeriodTable({ periods }: { periods: PeriodListItem[] }) {
               <PeriodStatusBadge status={period.status} />
             </TableCell>
             <TableCell>
-              <PeriodActions period={period} />
+              <PeriodActions
+                period={period}
+                canUpdatePeriods={canUpdatePeriods}
+              />
             </TableCell>
           </TableRow>
         ))}
@@ -207,11 +218,17 @@ const RESULT_STATUSES: ReadonlySet<PeriodListItem["status"]> = new Set(["closed"
  * US 1.2.3 and US 1.3.1 pages; non-draft periods open in read-only mode). Edit
  * and delete for drafts only (US 1.1.3 AC4; the server checks too).
  */
-function PeriodActions({ period }: { period: PeriodListItem }) {
+function PeriodActions({
+  period,
+  canUpdatePeriods,
+}: {
+  period: PeriodListItem;
+  canUpdatePeriods: boolean;
+}) {
   // Each row has the same visible texts, so the accessible names say which period.
   const names = periodNames(period);
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap items-start gap-2">
       <Link
         href={`${PERIOD_LIST_PATH}/${period.id}/sorular`}
         className={buttonVariants({ variant: "outline", size: "sm" })}
@@ -249,6 +266,15 @@ function PeriodActions({ period }: { period: PeriodListItem }) {
         >
           Sonuçlar
         </Link>
+      )}
+      {canUpdatePeriods && period.status === "active" && (
+        <ExtendPeriodButton
+          periodId={period.id}
+          periodName={names.nominative}
+          periodNameGenitive={names.genitive}
+          currentEndsAt={period.endsAt}
+          originalEndsAt={period.originalEndsAt}
+        />
       )}
       {isEditablePeriodStatus(period.status) && (
         <>

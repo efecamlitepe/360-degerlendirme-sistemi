@@ -5,6 +5,8 @@
 
 const ISTANBUL_OFFSET = "+03:00";
 const ISTANBUL_OFFSET_MS = 3 * 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE_TIME_LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 /** Turns a Date into the "YYYY-MM-DDTHH:mm" form of the same moment in Turkey time. */
@@ -40,4 +42,41 @@ export function formatIstanbulDateTime(value: Date | string): string {
   const local = toIstanbulDateTimeLocal(date); // "YYYY-MM-DDTHH:mm"
   const [year, month, day] = local.slice(0, 10).split("-");
   return `${day}.${month}.${year} ${local.slice(11, 16)}`;
+}
+
+/**
+ * Adds `businessDays` weekdays (Monday–Friday) in Turkey time (Europe/Istanbul,
+ * fixed UTC+3), skipping Saturdays and Sundays while keeping the exact time of
+ * day (US 1.4.2 AC2). Public holidays are not excluded.
+ */
+export function addIstanbulBusinessDays(date: Date, businessDays: number): Date {
+  if (!Number.isInteger(businessDays) || businessDays < 0) {
+    throw new RangeError("businessDays must be a non-negative integer");
+  }
+  if (Number.isNaN(date.getTime())) {
+    return new Date(Number.NaN);
+  }
+
+  let cursorMs = date.getTime();
+  let remaining = businessDays;
+
+  while (remaining > 0) {
+    cursorMs += DAY_MS;
+    const istanbulDay = new Date(cursorMs + ISTANBUL_OFFSET_MS).getUTCDay();
+    // 0 = Sunday, 6 = Saturday in Europe/Istanbul.
+    if (istanbulDay !== 0 && istanbulDay !== 6) {
+      remaining -= 1;
+    }
+  }
+
+  return new Date(cursorMs);
+}
+
+/**
+ * Earliest `<input type="datetime-local">` value strictly after `date` in Turkey
+ * time (floored to minute + 1 minute), used as `min` when extending a period.
+ */
+export function nextIstanbulMinuteLocal(date: Date): string {
+  const nextMinuteMs = Math.floor(date.getTime() / MINUTE_MS) * MINUTE_MS + MINUTE_MS;
+  return toIstanbulDateTimeLocal(new Date(nextMinuteMs));
 }

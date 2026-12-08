@@ -28,6 +28,7 @@ function periodRow(overrides: Partial<PeriodRow> = {}): PeriodRow {
     title: null,
     startsAt: "2026-12-07T06:00:00+00:00",
     endsAt: "2026-12-10T20:59:00+00:00",
+    originalEndsAt: "2026-12-10T20:59:00+00:00",
     status: "draft",
     resultStatus: "pending",
     ...overrides,
@@ -41,6 +42,7 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
       ok: true,
       userId: "sample-user",
     })),
+    canUpdatePeriods: vi.fn<Deps["canUpdatePeriods"]>(async () => true),
     listPeriods: vi.fn<Deps["listPeriods"]>(async () => [
       periodRow({ id: "old", sprintId: 1, teamId: 10, startsAt: "2026-10-05T06:00:00+00:00", status: "closed", resultStatus: "published" }),
       periodRow({ id: "new", sprintId: 2, teamId: 11, startsAt: "2026-12-07T06:00:00+00:00", status: "active" }),
@@ -75,6 +77,7 @@ describe("loadPeriodList", () => {
       const result = await loadPeriodList({}, deps);
 
       expect(result).toEqual({ ok: false, message });
+      expect(deps.canUpdatePeriods).not.toHaveBeenCalled();
       expect(deps.listPeriods).not.toHaveBeenCalled();
       expect(deps.listSprints).not.toHaveBeenCalled();
       expect(deps.listTeams).not.toHaveBeenCalled();
@@ -239,6 +242,7 @@ describe("loadPeriodList", () => {
         teamName: "Çınar",
         startsAt: "2026-12-07T06:00:00+00:00",
         endsAt: "2026-12-10T20:59:00+00:00",
+        originalEndsAt: "2026-12-10T20:59:00+00:00",
         status: "active",
       },
       {
@@ -247,6 +251,7 @@ describe("loadPeriodList", () => {
         teamName: "—",
         startsAt: "2026-11-02T06:00:00+00:00",
         endsAt: "2026-12-10T20:59:00+00:00",
+        originalEndsAt: "2026-12-10T20:59:00+00:00",
         status: "closed",
       },
       {
@@ -255,6 +260,7 @@ describe("loadPeriodList", () => {
         teamName: "Ceviz",
         startsAt: "2026-10-05T06:00:00+00:00",
         endsAt: "2026-12-10T20:59:00+00:00",
+        originalEndsAt: "2026-12-10T20:59:00+00:00",
         status: "published",
       },
       {
@@ -263,6 +269,7 @@ describe("loadPeriodList", () => {
         teamName: "—",
         startsAt: "2025-06-01T06:00:00+00:00",
         endsAt: "2026-12-10T20:59:00+00:00",
+        originalEndsAt: "2026-12-10T20:59:00+00:00",
         status: "approved",
       },
     ]);
@@ -416,4 +423,34 @@ describe("loadPeriodList", () => {
       expect(deps.logError).toHaveBeenCalledTimes(1);
     },
   );
+
+  it("forwards canUpdatePeriods and distinct originalEndsAt values for extension rules", async () => {
+    const deps = fakeDeps({
+      canUpdatePeriods: vi.fn<Deps["canUpdatePeriods"]>(async () => false),
+      listPeriods: vi.fn<Deps["listPeriods"]>(async () => [
+        periodRow({
+          id: "extended",
+          status: "active",
+          endsAt: "2026-12-14T20:59:00+00:00",
+          originalEndsAt: "2026-12-11T20:59:00+00:00",
+        }),
+      ]),
+    });
+
+    const result = await loadPeriodList({}, deps);
+
+    expect(result).toMatchObject({
+      ok: true,
+      data: {
+        canUpdatePeriods: false,
+        periods: [
+          {
+            id: "extended",
+            endsAt: "2026-12-14T20:59:00+00:00",
+            originalEndsAt: "2026-12-11T20:59:00+00:00",
+          },
+        ],
+      },
+    });
+  });
 });

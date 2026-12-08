@@ -24,6 +24,12 @@ import {
   type UpdatePeriodResult,
 } from "./edit-period";
 import {
+  EXTEND_PERIOD_MESSAGES,
+  extendPeriod,
+  type ExtendPeriodDeps,
+  type ExtendPeriodSummary,
+} from "./extend-period";
+import {
   generatePeriodAssignments,
   type GenerateAssignmentsData,
   type GenerateAssignmentsDeps,
@@ -159,6 +165,21 @@ export async function removeAssignmentAction(
   );
   if (result.ok && typeof periodId === "string") {
     revalidatePath(`${PERIOD_LIST_PATH}/${periodId}/atamalar`);
+  }
+  return result;
+}
+
+// Extending an active period's end date within 2 business days of original_ends_at (US 1.4.2, T1.4.2-01).
+export async function extendPeriodAction(
+  periodId: unknown,
+  input: unknown,
+): Promise<ActionResult<ExtendPeriodSummary>> {
+  const result = await extendPeriod(periodId, input, createExtendPeriodDeps());
+  const periodChanged =
+    !result.ok && result.message === EXTEND_PERIOD_MESSAGES.changedConcurrently;
+  if (result.ok || periodChanged) {
+    revalidatePath(PERIOD_LIST_PATH);
+    revalidatePath("/degerlendirmelerim");
   }
   return result;
 }
@@ -457,6 +478,98 @@ function createRemoveAssignmentDeps(): RemoveAssignmentDeps {
 
     logError(error) {
       console.error("[removeAssignmentAction]", error);
+    },
+  };
+}
+
+function createExtendPeriodDeps(): ExtendPeriodDeps {
+  const supabase = createLazyClient();
+
+  return {
+    async authorize() {
+      return toPeriodAuthorization(
+        await requirePermission("periods", "update", {
+          supabase: await supabase(),
+        }),
+      );
+    },
+
+    async getPeriod(periodId) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("periods")
+        .select("id, status, ends_at, original_ends_at")
+        .eq("id", periodId)
+        .maybeSingle();
+      if (error) throw new DatabaseError(error);
+      if (!data) return null;
+
+      return {
+        id: data.id,
+        status: data.status,
+        endsAt: data.ends_at,
+        originalEndsAt: data.original_ends_at,
+      };
+    },
+
+    async updateActivePeriodEnd(periodId, expectedEndsAtIso, newEndsAtIso) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("periods")
+        .update({ ends_at: newEndsAtIso })
+        .eq("id", periodId)
+        .eq("status", "active")
+        .eq("ends_at", expectedEndsAtIso)
+        .select("id")
+        .maybeSingle();
+      if (error) throw new DatabaseError(error);
+      return data === null ? null : { id: readId(data) };
+    },
+
+    async logExtensionAudit(entry) {
+      const { error } = await (await supabase())
+        .schema("deg360")
+        .from("audit_log")
+        .insert({
+          period_id: entry.periodId,
+          entity: "periods",
+          entity_id: entry.periodId,
+          action: "extend",
+          old_value: { ends_at: entry.oldEndsAt },
+          new_value: { ends_at: entry.newEndsAt },
+          actor_id: entry.actorId,
+        });
+      if (error) throw new DatabaseError(error);
+    },
+
+    async listIncompleteRaterIds(periodId) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("assignments")
+        .select("rater_id")
+        .eq("period_id", periodId)
+        .is("removed_at", null)
+        .in("status", ["pending", "draft"]);
+      if (error) throw new DatabaseError(error);
+      return (data ?? []).flatMap((row) => (row.rater_id ? [row.rater_id] : []));
+    },
+
+    async insertPeriodExtendedNotifications(periodId, userIds) {
+      const { error } = await (await supabase())
+        .schema("deg360")
+        .from("notifications")
+        .insert(
+          userIds.map((userId) => ({
+            user_id: userId,
+            period_id: periodId,
+            kind: "period_extended" as const,
+          })),
+        );
+      if (error) throw new DatabaseError(error);
+    },
+
+    logError(error) {
+      console.error("[extendPeriodAction]", error);
     },
   };
 }

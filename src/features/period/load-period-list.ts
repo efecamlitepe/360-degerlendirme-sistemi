@@ -24,6 +24,7 @@ export type PeriodRow = {
   title: string | null;
   startsAt: string;
   endsAt: string;
+  originalEndsAt: string;
   status: string;
   resultStatus: string;
 };
@@ -35,6 +36,7 @@ export type PeriodListItem = {
   teamName: string;
   startsAt: string;
   endsAt: string;
+  originalEndsAt: string;
   /** "unknown" for database values that are not a valid combination (logged). */
   status: PeriodListStatus;
 };
@@ -46,6 +48,8 @@ export type PeriodList = {
   /** For the filter selects. */
   sprints: SelectOption[];
   teams: SelectOption[];
+  /** True when the signed-in user has `periods:update` permission (e.g. to extend an active period). */
+  canUpdatePeriods: boolean;
 };
 
 /** Shown when a period has no sprint (and no title) or team, or the id is not in the list. */
@@ -58,6 +62,8 @@ export const LIST_MESSAGES = {
 export interface LoadPeriodListDeps {
   /** Checks session, active role, and `periods:read` permission (`lib/auth`). */
   authorize(): Promise<PeriodAuthorization>;
+  /** Whether the signed-in user has `periods:update` permission (`lib/auth`). */
+  canUpdatePeriods(): Promise<boolean>;
   /** Periods matching the filters; the filters are applied in the database. */
   listPeriods(filters: PeriodListFilters): Promise<PeriodRow[]>;
   listSprints(): Promise<SprintRow[]>;
@@ -75,16 +81,18 @@ export async function loadPeriodList(
     const auth = await deps.authorize();
     if (!auth.ok) return { ok: false, message: auth.message };
 
-    // 2. Read periods and option lists (in parallel unless sprint/team filters
-    // must be checked against the option lists first).
-    const {
-      periodRows,
-      sprintRows,
-      teamRows,
-      sprintNames,
-      teamNames,
-      appliedFilters,
-    } = await fetchLists(filters, deps);
+    // 2. Read periods, option lists and update permission in parallel.
+    const [
+      {
+        periodRows,
+        sprintRows,
+        teamRows,
+        sprintNames,
+        teamNames,
+        appliedFilters,
+      },
+      canUpdatePeriods,
+    ] = await Promise.all([fetchLists(filters, deps), deps.canUpdatePeriods()]);
 
     const periods = [...periodRows]
       .sort(byStartsAtNewestFirst)
@@ -94,6 +102,7 @@ export async function loadPeriodList(
         teamName: nameOf(teamNames, row.teamId),
         startsAt: row.startsAt,
         endsAt: row.endsAt,
+        originalEndsAt: row.originalEndsAt,
         status: listStatusOf(row, deps),
       }));
 
@@ -104,6 +113,7 @@ export async function loadPeriodList(
         appliedFilters,
         sprints: toSprintOptions(sprintRows),
         teams: toTeamOptions(teamRows),
+        canUpdatePeriods,
       },
     };
   } catch (error) {
