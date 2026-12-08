@@ -44,6 +44,7 @@ function makeDeps(
       },
     ],
     fetchAssignmentCounts: async () => ({ assigned: 8, completed: 3 }),
+    logAccessDenied: async () => {},
     ...overrides,
   };
 }
@@ -431,12 +432,18 @@ describe("loadOverallCompletion access denial log (US 3.2.3 AC2, AC3)", () => {
   });
 
   it("logs a person without a role, and not a signed-out or program team request", async () => {
+    // no_role and forbidden write the period the same way: a valid uuid is kept, anything else is null.
     const noRoleLog = vi.fn(async () => {});
-    await loadOverallCompletion(
-      "not-a-uuid",
-      makeDeps({ getCurrentUser: async () => ({ status: "no-role", id: "u1" }), logAccessDenied: noRoleLog }),
-    );
-    expect(noRoleLog).toHaveBeenCalledExactlyOnceWith({ resource: "completion_page", reason: "no_role", periodId: null });
+    const noRoleDeps = makeDeps({
+      getCurrentUser: async () => ({ status: "no-role", id: "u1" }),
+      logAccessDenied: noRoleLog,
+    });
+    await loadOverallCompletion(PERIOD_ID, noRoleDeps);
+    await loadOverallCompletion("not-a-uuid", noRoleDeps);
+    expect(noRoleLog.mock.calls).toEqual([
+      [{ resource: "completion_page", reason: "no_role", periodId: PERIOD_ID }],
+      [{ resource: "completion_page", reason: "no_role", periodId: null }],
+    ]);
 
     const signedOutLog = vi.fn(async () => {});
     await loadOverallCompletion(

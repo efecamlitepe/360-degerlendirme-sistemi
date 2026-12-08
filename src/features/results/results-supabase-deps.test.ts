@@ -20,7 +20,12 @@ vi.mock("@/lib/auth/guard", () => ({ requirePermission: mocks.requirePermission 
 vi.mock("@/lib/supabase/server", () => ({ createClient: mocks.createClient }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 
-import { approveResultsAction, publishResultsAction, unpublishResultsAction } from "./actions";
+import {
+  approveResultsAction,
+  computeResultsAction,
+  publishResultsAction,
+  unpublishResultsAction,
+} from "./actions";
 import { RESULT_MESSAGES } from "./messages";
 
 const USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -565,5 +570,95 @@ describe("unpublishResultsAction Supabase/auth wiring", () => {
     expect(await unpublishResultsAction("not-a-uuid")).toEqual({ ok: false, message: RESULT_MESSAGES.periodNotFound });
     expect(schema).not.toHaveBeenCalled();
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * Hesaplama için sahte client: oturum (getClaims) ve ortak.has_permission sessionDeps üzerinden okunur.
+ * `permitted`: participant_results:create izni. Okunan dönem yoktur (getPeriod null döner).
+ */
+function fakeComputeClient({ signedIn = true, permitted }: { signedIn?: boolean; permitted: boolean }) {
+  resetRpc();
+  const calls = { permissions: [] as [string, unknown][], tables: [] as string[] };
+  const client = {
+    auth: {
+      getClaims: async () =>
+        signedIn ? { data: { claims: { sub: USER_ID } }, error: null } : { data: null, error: null },
+    },
+    schema: (name: string) => {
+      if (name === "ortak") {
+        return {
+          rpc: async (fn: string, args: unknown) => {
+            calls.permissions.push([fn, args]);
+            return { data: permitted, error: null };
+          },
+        };
+      }
+      return {
+        rpc: recordRpc,
+        from: (table: string) => {
+          calls.tables.push(table);
+          const chain = {
+            select: () => chain,
+            eq: () => chain,
+            maybeSingle: async () => ({ data: null, error: null }),
+          };
+          return chain;
+        },
+      };
+    },
+  } as unknown as ServerClient;
+  return { client, calls };
+}
+
+describe("computeResultsAction Supabase/auth wiring (US 3.2.3 AC3)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("checks participant_results:create, reads nothing and logs the denial", async () => {
+    const { client, calls } = fakeComputeClient({ permitted: false });
+    mocks.createClient.mockResolvedValue(client);
+
+    expect(await computeResultsAction(PERIOD_ID)).toEqual({ ok: false, message: RESULT_MESSAGES.forbidden });
+    expect(calls.permissions).toEqual([
+      ["has_permission", { p_app: "degerlendirme", p_resource: "participant_results", p_action: "create" }],
+    ]);
+    expect(calls.tables).toEqual([]);
+    expect(rpc.calls).toEqual([deniedLog("compute_results", "forbidden")]);
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("logs a denied request with an invalid id without the id", async () => {
+    const { client } = fakeComputeClient({ permitted: false });
+    mocks.createClient.mockResolvedValue(client);
+
+    expect(await computeResultsAction("../baska-donem")).toEqual({ ok: false, message: RESULT_MESSAGES.forbidden });
+    expect(rpc.calls).toEqual([deniedLog("compute_results", "forbidden", null)]);
+  });
+
+  it("does not log a signed-out request or an allowed request", async () => {
+    const signedOut = fakeComputeClient({ signedIn: false, permitted: false });
+    mocks.createClient.mockResolvedValue(signedOut.client);
+    expect(await computeResultsAction(PERIOD_ID)).toEqual({ ok: false, message: RESULT_MESSAGES.notSignedIn });
+    expect(rpc.calls).toEqual([]);
+
+    const allowed = fakeComputeClient({ permitted: true });
+    mocks.createClient.mockResolvedValue(allowed.client);
+    expect(await computeResultsAction(PERIOD_ID)).toEqual({ ok: false, message: RESULT_MESSAGES.periodNotFound });
+    expect(allowed.calls.tables).toEqual(["periods"]);
+    expect(rpc.calls).toEqual([]);
+  });
+
+  it("keeps the denial when writing the log fails, and logs the error to the server", async () => {
+    const { client } = fakeComputeClient({ permitted: false });
+    mocks.createClient.mockResolvedValue(client);
+    rpc.error = { message: "audit down" };
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    expect(await computeResultsAction(PERIOD_ID)).toEqual({ ok: false, message: RESULT_MESSAGES.forbidden });
+    expect(rpc.calls).toHaveLength(1);
+    expect(consoleError).toHaveBeenCalledWith("[computeResultsAction]", expect.any(Error));
+    consoleError.mockRestore();
   });
 });

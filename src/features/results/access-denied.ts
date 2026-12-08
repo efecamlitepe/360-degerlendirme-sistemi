@@ -29,8 +29,8 @@ export type AccessDeniedEntry = {
 };
 
 export interface AccessDeniedDeps {
-  /** deg360.log_access_denied ile kayıt. Verilmezse kayıt yapılmaz (ör. eski testler). */
-  logAccessDenied?(entry: AccessDeniedEntry): Promise<void>;
+  /** deg360.log_access_denied ile kayıt. Zorunlu: gerçek bağlantıda unutulursa typecheck hata verir. */
+  logAccessDenied(entry: AccessDeniedEntry): Promise<void>;
   /** Teknik ayrıntı yalnızca sunucu günlüğüne yazılır. */
   logError?(error: unknown): void;
 }
@@ -55,7 +55,6 @@ export function denialReasonFromAuthMessage(message: string): AccessDeniedReason
 
 /** Reddi kaydeder; kayıt hatası yalnızca günlüğe yazılır, çağıranın akışı değişmez. */
 export async function recordAccessDenied(deps: AccessDeniedDeps, entry: AccessDeniedEntry): Promise<void> {
-  if (!deps.logAccessDenied) return;
   try {
     await deps.logAccessDenied(entry);
   } catch (error) {
