@@ -13,16 +13,23 @@ import type { Database } from "@/types/database";
 import { buildAnswerSchema } from "./evaluation-answer-schemas";
 import {
   findRaterAssignment,
-  isAssignmentLocked,
   loadRaterQuestions,
   readSignedInUser,
   type EvaluationReadDeps,
 } from "./evaluation-form-data";
 import type { FormAnswer } from "./evaluation-form-types";
+import {
+  failedBecausePeriodClosed,
+  isPeriodClosedReason,
+  PERIOD_CLOSED_MESSAGE,
+  readLockReason,
+} from "./evaluation-period-closed";
 
 export const EVALUATION_ACTION_MESSAGES = {
   notFound: "Değerlendirme bulunamadı.",
   locked: "Bu değerlendirme artık değiştirilemez.",
+  /** US 1.4.4 AC1: the period is closed or past its end time. */
+  periodClosed: PERIOD_CLOSED_MESSAGE,
   invalid: "Cevabın geçerli değil. Lütfen kontrol et.",
   notSupportedYet: "Bu cevap türü henüz kaydedilemiyor.",
   saveFailed: "Cevabın kaydedilemedi. Lütfen tekrar dene.",
@@ -97,6 +104,8 @@ export async function saveEvaluationAnswer(
   input: unknown,
   deps: SaveEvaluationAnswerDeps,
 ): Promise<ActionResult> {
+  // Set once the rater and assignment are known; used to explain a failed save.
+  let target: { assignmentId: string; userId: string } | null = null;
   try {
     const signedIn = readSignedInUser(await deps.getCurrentUser());
     if (!signedIn.ok) return signedIn;
@@ -104,6 +113,7 @@ export async function saveEvaluationAnswer(
     const parsed = inputSchema.safeParse(input);
     if (!parsed.success) return { ok: false, message: EVALUATION_ACTION_MESSAGES.notFound };
     const { assignmentId, questionId, answer } = parsed.data;
+    target = { assignmentId, userId: signedIn.userId };
 
     const duration = durationSchema.safeParse(parsed.data.durationMs);
     if (!duration.success) return { ok: false, message: EVALUATION_ACTION_MESSAGES.invalid };
@@ -111,8 +121,14 @@ export async function saveEvaluationAnswer(
 
     const found = await findRaterAssignment(assignmentId, signedIn.userId, deps);
     if (!found) return { ok: false, message: EVALUATION_ACTION_MESSAGES.notFound };
-    if (isAssignmentLocked(found, deps.now())) {
-      return { ok: false, message: EVALUATION_ACTION_MESSAGES.locked };
+    const lockReason = readLockReason(found, deps.now());
+    if (lockReason !== null) {
+      return {
+        ok: false,
+        message: isPeriodClosedReason(lockReason)
+          ? EVALUATION_ACTION_MESSAGES.periodClosed
+          : EVALUATION_ACTION_MESSAGES.locked,
+      };
     }
 
     // The question must be in this period and asked in this relation (AC1).
@@ -182,6 +198,10 @@ export async function saveEvaluationAnswer(
     });
     return { ok: true, data: undefined };
   } catch (error) {
+    // The period may have ended between our check and submit_response (US 1.4.4 AC1).
+    if (target && (await failedBecausePeriodClosed(error, target.assignmentId, target.userId, deps))) {
+      return { ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed };
+    }
     deps.logError(error);
     return { ok: false, message: EVALUATION_ACTION_MESSAGES.saveFailed };
   }

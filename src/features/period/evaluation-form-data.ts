@@ -197,14 +197,6 @@ export function deriveReadOnlyReason(
   return null;
 }
 
-/** True when answers can no longer be saved or sent for this assignment. */
-export function isAssignmentLocked(
-  { assignment, period }: RaterAssignment,
-  now: Date,
-): boolean {
-  return deriveReadOnlyReason(deriveTaskStatus(assignment.status), period, now) !== null;
-}
-
 /** Only the questions asked in this relation (AC1). */
 export function filterQuestionsForRater(
   questions: readonly FormQuestionRow[],

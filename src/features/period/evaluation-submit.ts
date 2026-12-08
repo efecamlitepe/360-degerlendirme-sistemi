@@ -13,11 +13,15 @@ import { buildAnswersSchema } from "./evaluation-answer-schemas";
 import {
   buildInitialAnswers,
   findRaterAssignment,
-  isAssignmentLocked,
   loadRaterQuestions,
   readSignedInUser,
   type EvaluationReadDeps,
 } from "./evaluation-form-data";
+import {
+  failedBecausePeriodClosed,
+  isPeriodClosedReason,
+  readLockReason,
+} from "./evaluation-period-closed";
 
 export type SubmitEvaluationInput = { assignmentId: string };
 
@@ -35,6 +39,8 @@ export async function submitEvaluation(
   input: unknown,
   deps: SubmitEvaluationDeps,
 ): Promise<ActionResult> {
+  // Set once the rater and assignment are known; used to explain a failed send.
+  let target: { assignmentId: string; userId: string } | null = null;
   try {
     const signedIn = readSignedInUser(await deps.getCurrentUser());
     if (!signedIn.ok) return signedIn;
@@ -42,11 +48,18 @@ export async function submitEvaluation(
     const parsed = inputSchema.safeParse(input);
     if (!parsed.success) return { ok: false, message: EVALUATION_ACTION_MESSAGES.notFound };
     const { assignmentId } = parsed.data;
+    target = { assignmentId, userId: signedIn.userId };
 
     const found = await findRaterAssignment(assignmentId, signedIn.userId, deps);
     if (!found) return { ok: false, message: EVALUATION_ACTION_MESSAGES.notFound };
-    if (isAssignmentLocked(found, deps.now())) {
-      return { ok: false, message: EVALUATION_ACTION_MESSAGES.locked };
+    const lockReason = readLockReason(found, deps.now());
+    if (lockReason !== null) {
+      return {
+        ok: false,
+        message: isPeriodClosedReason(lockReason)
+          ? EVALUATION_ACTION_MESSAGES.periodClosed
+          : EVALUATION_ACTION_MESSAGES.locked,
+      };
     }
 
     const [questions, responses] = await Promise.all([
@@ -69,6 +82,10 @@ export async function submitEvaluation(
     await deps.submitAssignment(assignmentId);
     return { ok: true, data: undefined };
   } catch (error) {
+    // The period may have ended between our check and submit_assignment (US 1.4.4 AC1).
+    if (target && (await failedBecausePeriodClosed(error, target.assignmentId, target.userId, deps))) {
+      return { ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed };
+    }
     deps.logError(error);
     return { ok: false, message: EVALUATION_ACTION_MESSAGES.submitFailed };
   }

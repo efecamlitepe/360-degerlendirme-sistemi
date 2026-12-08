@@ -140,11 +140,11 @@ describe("submitEvaluation", () => {
   });
 
   it.each([
-    { status: "completed" as const, periodStatus: "active" as const, endsAt: period.ends_at },
-    { status: "not_completed" as const, periodStatus: "active" as const, endsAt: period.ends_at },
-    { status: "pending" as const, periodStatus: "closed" as const, endsAt: period.ends_at },
-    { status: "pending" as const, periodStatus: "active" as const, endsAt: "2026-12-06T11:59:59.999Z" },
-  ])("does not submit a locked $status / $periodStatus assignment", async ({ status, periodStatus, endsAt }) => {
+    { status: "completed" as const, periodStatus: "active" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.locked },
+    { status: "not_completed" as const, periodStatus: "active" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.periodClosed },
+    { status: "pending" as const, periodStatus: "closed" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.periodClosed },
+    { status: "pending" as const, periodStatus: "active" as const, endsAt: "2026-12-06T11:59:59.999Z", message: EVALUATION_ACTION_MESSAGES.periodClosed },
+  ])("does not submit a locked $status / $periodStatus assignment", async ({ status, periodStatus, endsAt, message }) => {
     const submitAssignment = vi.fn(async () => {});
     const result = await submitEvaluation(
       { assignmentId },
@@ -155,7 +155,7 @@ describe("submitEvaluation", () => {
       }),
     );
 
-    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.locked });
+    expect(result).toEqual({ ok: false, message });
     expect(submitAssignment).not.toHaveBeenCalled();
   });
 
@@ -288,5 +288,61 @@ describe("submitEvaluation", () => {
     expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.submitFailed });
     expect(JSON.stringify(result)).not.toContain("private database details");
     expect(logError).toHaveBeenCalled();
+  });
+});
+
+describe("submitEvaluation when the period ends (US 1.4.4 AC1)", () => {
+  const dbError = (code: string, message: string) => Object.assign(new Error(message), { code });
+
+  it("maps the submit_assignment P0001 'Dönem kapandı.' error", async () => {
+    const logError = vi.fn();
+    const result = await submitEvaluation(
+      { assignmentId },
+      makeDeps({
+        submitAssignment: async () => { throw dbError("P0001", "Dönem kapandı."); },
+        logError,
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it("keeps the generic message for another P0001 error", async () => {
+    const result = await submitEvaluation(
+      { assignmentId },
+      makeDeps({
+        submitAssignment: async () => { throw dbError("P0001", "Bu form zaten gönderildi."); },
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.submitFailed });
+  });
+
+  it("maps 42501 to 'Dönem kapandı.' when the period is closed on a second read", async () => {
+    const fetchPeriod = vi
+      .fn()
+      .mockResolvedValueOnce(period)
+      .mockResolvedValue({ ...period, status: "closed" as const });
+    const result = await submitEvaluation(
+      { assignmentId },
+      makeDeps({
+        fetchPeriod,
+        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme izniniz yok."); },
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed });
+  });
+
+  it("keeps the generic message for 42501 while the period is still open", async () => {
+    const result = await submitEvaluation(
+      { assignmentId },
+      makeDeps({
+        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme izniniz yok."); },
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.submitFailed });
   });
 });

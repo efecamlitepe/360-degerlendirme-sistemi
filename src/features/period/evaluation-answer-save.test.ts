@@ -206,11 +206,11 @@ describe("saveEvaluationAnswer", () => {
   });
 
   it.each([
-    { status: "completed" as const, periodStatus: "active" as const, endsAt: period.ends_at },
-    { status: "not_completed" as const, periodStatus: "active" as const, endsAt: period.ends_at },
-    { status: "pending" as const, periodStatus: "closed" as const, endsAt: period.ends_at },
-    { status: "pending" as const, periodStatus: "active" as const, endsAt: "2026-12-06T11:59:59.999Z" },
-  ])("locks answers for $status / $periodStatus", async ({ status, periodStatus, endsAt }) => {
+    { status: "completed" as const, periodStatus: "active" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.locked },
+    { status: "not_completed" as const, periodStatus: "active" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.periodClosed },
+    { status: "pending" as const, periodStatus: "closed" as const, endsAt: period.ends_at, message: EVALUATION_ACTION_MESSAGES.periodClosed },
+    { status: "pending" as const, periodStatus: "active" as const, endsAt: "2026-12-06T11:59:59.999Z", message: EVALUATION_ACTION_MESSAGES.periodClosed },
+  ])("locks answers for $status / $periodStatus", async ({ status, periodStatus, endsAt, message }) => {
     const submitResponse = vi.fn(async () => {});
     const result = await saveEvaluationAnswer(
       choiceInput({ kind: "option", optionId }),
@@ -221,7 +221,7 @@ describe("saveEvaluationAnswer", () => {
       }),
     );
 
-    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.locked });
+    expect(result).toEqual({ ok: false, message });
     expect(submitResponse).not.toHaveBeenCalled();
   });
 
@@ -564,5 +564,74 @@ describe("saveEvaluationAnswer", () => {
     expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.saveFailed });
     expect(JSON.stringify(result)).not.toContain("private database details");
     expect(logError).toHaveBeenCalled();
+  });
+});
+
+describe("saveEvaluationAnswer when the period ends (US 1.4.4 AC1)", () => {
+  const dbError = (code: string, message: string) => Object.assign(new Error(message), { code });
+
+  it("maps the submit_response P0001 'dönem kapandı' error to 'Dönem kapandı.'", async () => {
+    const logError = vi.fn();
+    const result = await saveEvaluationAnswer(
+      choiceInput({ kind: "option", optionId }),
+      makeDeps({
+        submitResponse: async () => {
+          throw dbError("P0001", "Form gönderildi ya da dönem kapandı; cevap değiştirilemez.");
+        },
+        logError,
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed });
+    expect(EVALUATION_ACTION_MESSAGES.periodClosed).toBe("Dönem kapandı.");
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { name: "closed", reread: { ...period, status: "closed" as const } },
+    { name: "past its end time", reread: { ...period, ends_at: "2026-12-06T11:00:00.000Z" } },
+  ])("maps 42501 to 'Dönem kapandı.' when the period is now $name", async ({ reread }) => {
+    const fetchPeriod = vi.fn().mockResolvedValueOnce(period).mockResolvedValue(reread);
+    const result = await saveEvaluationAnswer(
+      choiceInput({ kind: "option", optionId }),
+      makeDeps({
+        fetchPeriod,
+        submitResponse: async () => { throw dbError("42501", "yanıt yazma izni yok"); },
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.periodClosed });
+    expect(fetchPeriod).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the generic message for 42501 while the period is still open", async () => {
+    const logError = vi.fn();
+    const result = await saveEvaluationAnswer(
+      choiceInput({ kind: "option", optionId }),
+      makeDeps({
+        submitResponse: async () => { throw dbError("42501", "yanıt yazma izni yok"); },
+        logError,
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.saveFailed });
+    expect(JSON.stringify(result)).not.toContain("yanıt yazma izni yok");
+    expect(logError).toHaveBeenCalled();
+  });
+
+  it("keeps the generic message when reading the period again fails", async () => {
+    const fetchPeriod = vi
+      .fn()
+      .mockResolvedValueOnce(period)
+      .mockRejectedValue(new Error("network"));
+    const result = await saveEvaluationAnswer(
+      choiceInput({ kind: "option", optionId }),
+      makeDeps({
+        fetchPeriod,
+        submitResponse: async () => { throw dbError("42501", "yanıt yazma izni yok"); },
+      }),
+    );
+
+    expect(result).toEqual({ ok: false, message: EVALUATION_ACTION_MESSAGES.saveFailed });
   });
 });

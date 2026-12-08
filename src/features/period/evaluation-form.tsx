@@ -17,6 +17,7 @@ import {
 import { MAX_SAVE_DURATION_MS } from "./evaluation-answer-save";
 import { buildAnswersSchema } from "./evaluation-answer-schemas";
 import type { EvaluationQuestion, FormAnswer, FormAnswers } from "./evaluation-form-types";
+import { isPeriodClosedFailure, PERIOD_CLOSED_MESSAGE } from "./evaluation-period-closed";
 import { QuestionField } from "./evaluation-question-field";
 import { EvaluationSubmitDialog } from "./evaluation-submit-dialog";
 import { EvaluationSubmitted } from "./evaluation-submitted";
@@ -76,6 +77,10 @@ export function EvaluationForm({
 
   const [autosaveStatus, setAutosaveStatus] = useState<AutosaveStatus>("idle");
   const autosaverRef = useRef<Autosaver | null>(null);
+  // US 1.4.4 AC1: the server said the period ended while the form was open.
+  // From then on nothing can be changed or sent; "Dönem kapandı." is shown.
+  const [periodClosed, setPeriodClosed] = useState(false);
+  const periodClosedRef = useRef(false);
   // Time spent per question (US 3.1.8). A question counts while it is the
   // active one (focused or clicked) and the tab is visible.
   const timerRef = useRef<QuestionTimer | null>(null);
@@ -94,6 +99,10 @@ export function EvaluationForm({
         } catch (error) {
           // Not saved: keep the time for the next save of this question.
           timer.giveBack(questionId, durationMs);
+          if (isPeriodClosedFailure(error)) {
+            periodClosedRef.current = true;
+            setPeriodClosed(true);
+          }
           throw error;
         }
       },
@@ -146,13 +155,21 @@ export function EvaluationForm({
       if (autosaverRef.current?.getStatus() === "error") {
         resumeTimerAfterFailedSubmit();
         setConfirmOpen(false);
-        setSubmitError("Bazı cevapların kaydedilemedi. Göndermeden önce tekrar dene.");
+        setSubmitError(
+          periodClosedRef.current
+            ? PERIOD_CLOSED_MESSAGE
+            : "Bazı cevapların kaydedilemedi. Göndermeden önce tekrar dene.",
+        );
         return;
       }
       const result = await onSubmit(pendingAnswers);
       if (result && !result.ok) {
         resumeTimerAfterFailedSubmit();
         setConfirmOpen(false);
+        if (result.message === PERIOD_CLOSED_MESSAGE) {
+          periodClosedRef.current = true;
+          setPeriodClosed(true);
+        }
         setSubmitError(result.message);
         if (result.fieldErrors) {
           for (const [questionId, messages] of Object.entries(result.fieldErrors)) {
@@ -180,12 +197,15 @@ export function EvaluationForm({
   }
 
   const submitting = isSubmitting || isConfirmSubmitting;
+  // Answers can no longer be changed: read-only from the start, or the period ended while open.
+  const locked = readOnly || periodClosed;
+  const errorMessage = periodClosed ? PERIOD_CLOSED_MESSAGE : submitError;
 
   return (
     <form
       noValidate
       onSubmit={(event) => {
-        if (readOnly) {
+        if (locked) {
           event.preventDefault();
           return;
         }
@@ -216,23 +236,23 @@ export function EvaluationForm({
                 number={index + 1}
                 value={field.value}
                 onChange={(answer) => {
-                  if (readOnly) return;
+                  if (locked) return;
                   field.onChange(answer);
                   autosaverRef.current?.change(question.id, answer);
                 }}
                 onBlur={field.onBlur}
-                error={readOnly ? undefined : fieldState.error?.message}
-                readOnly={readOnly}
+                error={locked ? undefined : fieldState.error?.message}
+                readOnly={locked}
               />
             )}
           />
         </div>
       ))}
 
-      {submitError && (
+      {errorMessage && (
         <p role="alert" className="flex items-center gap-1.5 text-sm text-destructive">
           <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
-          <span>{submitError}</span>
+          <span>{errorMessage}</span>
         </p>
       )}
 
@@ -248,12 +268,12 @@ export function EvaluationForm({
                   : "text-sm text-muted-foreground"
               }
             >
-              {AUTOSAVE_STATUS_LABELS[autosaveStatus]}
+              {periodClosed ? "" : AUTOSAVE_STATUS_LABELS[autosaveStatus]}
             </p>
             <Button
               type="submit"
-              disabled={submitting}
-              aria-disabled={submitting || undefined}
+              disabled={submitting || periodClosed}
+              aria-disabled={submitting || periodClosed || undefined}
               className="h-11 rounded-sm px-5 font-semibold"
             >
               {submitting ? "Gönderiliyor…" : "Gönder"}
