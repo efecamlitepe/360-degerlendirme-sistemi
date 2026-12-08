@@ -66,6 +66,15 @@ function createSupabaseDeps(): LoadPeriodListDeps {
       );
     },
 
+    async canUpdatePeriods() {
+      // Same database function RLS uses (US 1.4.3: "Dönemi kapat" only for periods:update).
+      const { data, error } = await (await supabase())
+        .schema("ortak")
+        .rpc("has_permission", { p_app: "degerlendirme", p_resource: "periods", p_action: "update" });
+      if (error) throw new Error(`Could not check permission: ${error.message}`);
+      return data === true;
+    },
+
     async listPeriods(filters) {
       let query = (await supabase())
         .schema("deg360")
