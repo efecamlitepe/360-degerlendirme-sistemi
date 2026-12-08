@@ -315,7 +315,11 @@ export async function loadOverallCompletion(
     }
     // Program ekibi ekranı: reddedilen erişim kayda geçer (US 3.2.3 AC2, AC3); kayıt hatası reddi değiştirmez.
     if (current.status === "no-role") {
-      await recordAccessDenied(deps, { resource: "completion_page", reason: "no_role", periodId: null });
+      await recordAccessDenied(deps, {
+        resource: "completion_page",
+        reason: "no_role",
+        periodId: periodIdForLog(requestedPeriodId),
+      });
       return { ok: false, message: AUTH_MESSAGES.noRole };
     }
     if (current.user.role !== "program_ekibi") {

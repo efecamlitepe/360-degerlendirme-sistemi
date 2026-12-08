@@ -41,8 +41,12 @@ describe("recordAccessDenied", () => {
     expect(logAccessDenied).toHaveBeenCalledExactlyOnceWith(ENTRY);
   });
 
-  it("does nothing when no logger is given", async () => {
-    await expect(recordAccessDenied({}, ENTRY)).resolves.toBeUndefined();
+  it("requires a logger: deps without logAccessDenied do not type-check", () => {
+    // Never called; the check is done by typecheck.
+    const withoutLogger = () =>
+      // @ts-expect-error logAccessDenied is required so a real connection cannot forget it
+      recordAccessDenied({}, ENTRY);
+    expect(typeof withoutLogger).toBe("function");
   });
 
   it("never throws: a failed write goes to the server log", async () => {
