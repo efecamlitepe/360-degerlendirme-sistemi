@@ -5,6 +5,7 @@ import { AUTH_MESSAGES } from "@/lib/auth/roles";
 import {
   createExtendPeriodSchema,
   exceedsMaxLimitMessage,
+  extendedOutcomeMessage,
   EXTEND_PERIOD_MESSAGES,
   extendPeriod,
   maxPeriodExtensionDate,
@@ -24,6 +25,8 @@ const FRIDAY_18_ISO = "2026-12-11T15:00:00.000Z";
 const MONDAY_18_ISO = "2026-12-14T15:00:00.000Z";
 const TUESDAY_18_LOCAL = "2026-12-15T18:00";
 const TUESDAY_18_ISO = "2026-12-15T15:00:00.000Z";
+// "Now" in the tests: Wednesday 09.12.2026 12:00 Turkey time, before every period end above.
+const NOW_ISO = "2026-12-09T09:00:00.000Z";
 
 type Deps = Required<ExtendPeriodDeps>;
 type FakeDeps = { [K in keyof Deps]: Mock<Deps[K]> };
@@ -59,6 +62,7 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
     insertPeriodExtendedNotifications: vi.fn<
       Deps["insertPeriodExtendedNotifications"]
     >(async () => undefined),
+    now: vi.fn<Deps["now"]>(() => new Date(NOW_ISO)),
     logError: vi.fn<Deps["logError"]>(),
     ...overrides,
   };
@@ -72,8 +76,45 @@ describe("createExtendPeriodSchema", () => {
   const bounds = {
     currentEndsAt: new Date(FRIDAY_18_ISO),
     originalEndsAt: new Date(FRIDAY_18_ISO),
+    now: () => new Date(NOW_ISO),
   };
   const schema = createExtendPeriodSchema(bounds);
+
+  it("rejects an empty value with the required message (nothing is picked by default)", () => {
+    const empty = schema.safeParse({ endsAt: "" });
+    expect(empty.success).toBe(false);
+    if (!empty.success) {
+      expect(empty.error.issues[0]?.message).toBe(EXTEND_PERIOD_MESSAGES.endsAtRequired);
+    }
+  });
+
+  it("rejects a new end that is after the current end but not after now", () => {
+    // The period is active but already past its end (Friday 18:00); now is Monday 12:00.
+    const lateSchema = createExtendPeriodSchema({
+      ...bounds,
+      now: () => new Date("2026-12-14T09:00:00.000Z"),
+    });
+
+    const beforeNow = lateSchema.safeParse({ endsAt: "2026-12-14T11:00" });
+    const exactlyNow = lateSchema.safeParse({ endsAt: "2026-12-14T12:00" });
+    const afterNow = lateSchema.safeParse({ endsAt: "2026-12-14T12:01" });
+
+    expect(beforeNow.success).toBe(false);
+    if (!beforeNow.success) {
+      expect(beforeNow.error.issues[0]?.message).toBe(EXTEND_PERIOD_MESSAGES.mustBeAfterNow);
+    }
+    expect(exactlyNow.success).toBe(false);
+    expect(afterNow.success).toBe(true);
+  });
+
+  it("reads now when the value is checked, not when the schema is built", () => {
+    let current = new Date(NOW_ISO);
+    const liveSchema = createExtendPeriodSchema({ ...bounds, now: () => current });
+
+    expect(liveSchema.safeParse({ endsAt: "2026-12-14T12:00" }).success).toBe(true);
+    current = new Date("2026-12-14T10:00:00.000Z");
+    expect(liveSchema.safeParse({ endsAt: "2026-12-14T12:00" }).success).toBe(false);
+  });
 
   it("rejects empty or malformed endsAt", () => {
     expect(schema.safeParse({ endsAt: "" }).success).toBe(false);
@@ -485,5 +526,52 @@ describe("extendPeriod", () => {
       message: EXTEND_PERIOD_MESSAGES.unexpected,
     });
     expect(deps.logError).toHaveBeenCalledWith(dbError);
+  });
+});
+
+describe("extendPeriod and the current time", () => {
+  it("refuses a new end that is not after now, without updating", async () => {
+    // Active period that ended on Friday 18:00 and is still open on Monday 12:00.
+    const deps = fakeDeps({
+      now: vi.fn<Deps["now"]>(() => new Date("2026-12-14T09:00:00.000Z")),
+    });
+
+    const result = await extendPeriod(PERIOD_ID, { endsAt: "2026-12-14T11:00" }, deps);
+
+    expect(result).toEqual({
+      ok: false,
+      message: EXTEND_PERIOD_MESSAGES.mustBeAfterNow,
+      fieldErrors: { endsAt: [EXTEND_PERIOD_MESSAGES.mustBeAfterNow] },
+    });
+    expect(deps.updateActivePeriodEnd).not.toHaveBeenCalled();
+    expect(deps.logExtensionAudit).not.toHaveBeenCalled();
+    expect(deps.insertPeriodExtendedNotifications).not.toHaveBeenCalled();
+  });
+
+  it("extends a past-due active period to a moment after now", async () => {
+    const deps = fakeDeps({
+      now: vi.fn<Deps["now"]>(() => new Date("2026-12-14T09:00:00.000Z")),
+    });
+
+    const result = await extendPeriod(PERIOD_ID, { endsAt: "2026-12-14T18:00" }, deps);
+
+    expect(result).toMatchObject({ ok: true, data: { endsAt: "2026-12-14T15:00:00.000Z" } });
+    expect(deps.updateActivePeriodEnd).toHaveBeenCalledWith(
+      PERIOD_ID,
+      FRIDAY_18_ISO,
+      "2026-12-14T15:00:00.000Z",
+    );
+  });
+});
+
+describe("extendedOutcomeMessage", () => {
+  it("mentions how many people were notified", () => {
+    expect(extendedOutcomeMessage(3)).toBe("Dönem süresi uzatıldı; 3 kişiye bildirim gönderildi.");
+    expect(extendedOutcomeMessage(1)).toBe("Dönem süresi uzatıldı; 1 kişiye bildirim gönderildi.");
+  });
+
+  it("says only that the period was extended when nobody was notified or the count is unknown", () => {
+    expect(extendedOutcomeMessage(0)).toBe("Dönem süresi uzatıldı.");
+    expect(extendedOutcomeMessage(null)).toBe("Dönem süresi uzatıldı.");
   });
 });

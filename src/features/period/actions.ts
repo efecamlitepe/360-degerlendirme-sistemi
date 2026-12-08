@@ -554,6 +554,8 @@ function createExtendPeriodDeps(): ExtendPeriodDeps {
       return (data ?? []).flatMap((row) => (row.rater_id ? [row.rater_id] : []));
     },
 
+    now: () => new Date(),
+
     async insertPeriodExtendedNotifications(periodId, userIds) {
       const { error } = await (await supabase())
         .schema("deg360")

@@ -24,6 +24,7 @@ export const EXTEND_PERIOD_MESSAGES = {
   endsAtInvalid: "Geçerli bir tarih ve saat girin.",
   mustBeAfterCurrent:
     "Yeni bitiş tarihi mevcut bitiş tarihinden ileri olmalıdır.",
+  mustBeAfterNow: "Yeni bitiş şu andan sonra olmalı.",
   exceedsMaxLimitPrefix:
     "Bitiş tarihi ilk bitişten itibaren en fazla 2 iş günü uzatılabilir",
   alreadyAtLimit:
@@ -47,6 +48,13 @@ export function exceedsMaxLimitMessage(maxEndsAt: Date): string {
   return `${EXTEND_PERIOD_MESSAGES.exceedsMaxLimitPrefix} (en geç ${formatIstanbulDateTime(maxEndsAt)}).`;
 }
 
+/** Success text shown under the button after an extension without warnings. */
+export function extendedOutcomeMessage(notifiedCount: number | null): string {
+  return notifiedCount && notifiedCount > 0
+    ? `Dönem süresi uzatıldı; ${notifiedCount} kişiye bildirim gönderildi.`
+    : "Dönem süresi uzatıldı.";
+}
+
 /** Syntactic form validation (`"YYYY-MM-DDTHH:mm"` in Turkey time). */
 export const extendPeriodInputSchema = z.object({
   endsAt: z
@@ -62,12 +70,15 @@ export const extendPeriodInputSchema = z.object({
 export type ExtendPeriodFormValues = z.infer<typeof extendPeriodInputSchema>;
 
 /**
- * Full form & server schema checking AC1 (`endsAt > currentEndsAt`) and
- * AC2 (`endsAt <= originalEndsAt + 2 business days`).
+ * Full form & server schema checking AC1 (`endsAt > currentEndsAt`),
+ * `endsAt > now` (an active period past its end time cannot be "extended" to
+ * another past moment) and AC2 (`endsAt <= originalEndsAt + 2 business days`).
+ * `now` is read when the value is checked, not when the schema is built.
  */
 export function createExtendPeriodSchema(bounds: {
   currentEndsAt: Date;
   originalEndsAt: Date;
+  now: () => Date;
 }) {
   const maxEndsAt = maxPeriodExtensionDate(bounds.originalEndsAt);
 
@@ -80,6 +91,15 @@ export function createExtendPeriodSchema(bounds: {
         code: "custom",
         path: ["endsAt"],
         message: EXTEND_PERIOD_MESSAGES.mustBeAfterCurrent,
+      });
+      return;
+    }
+
+    if (nextEndsAt.getTime() <= bounds.now().getTime()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endsAt"],
+        message: EXTEND_PERIOD_MESSAGES.mustBeAfterNow,
       });
       return;
     }
@@ -140,6 +160,8 @@ export interface ExtendPeriodDeps {
     periodId: string,
     userIds: string[],
   ): Promise<void>;
+  /** Current time; the new end must be after it. */
+  now(): Date;
   /** Writes technical details to the server log. Never shown to the user. */
   logError?(error: unknown): void;
 }
@@ -191,10 +213,11 @@ export async function extendPeriod(
       throw new Error(`Invalid stored dates on period ${period.id}`);
     }
 
-    // 4. Validate AC1 (new > current) and AC2 (new <= original + 2 business days).
+    // 4. Validate AC1 (new > current), new > now and AC2 (new <= original + 2 business days).
     const bounded = createExtendPeriodSchema({
       currentEndsAt,
       originalEndsAt,
+      now: () => deps.now(),
     }).safeParse(input);
     if (!bounded.success) {
       const fieldErrors = z.flattenError(bounded.error).fieldErrors;

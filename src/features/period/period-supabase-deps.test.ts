@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthResult, ServerClient } from "@/lib/auth/guard";
 import { AUTH_MESSAGES } from "@/lib/auth/roles";
@@ -38,6 +38,7 @@ import {
   extendPeriodAction,
   updatePeriodAction,
 } from "./actions";
+import { EXTEND_PERIOD_MESSAGES } from "./extend-period";
 import { getPeriodForEdit } from "./period-edit-data";
 import { getPeriodFormOptions } from "./period-form-options";
 import { getPeriodList } from "./period-list-data";
@@ -56,6 +57,14 @@ describe("period Supabase/auth wiring", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.connection.mockResolvedValue(undefined);
+    // Fixed clock: the extension rule refuses a new end that is not after now.
+    // Wednesday 09.12.2026 12:00 Turkey time, before the period ends used below.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-09T09:00:00.000Z"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("createPeriodAction checks periods:create with the server client and queries nothing when denied", async () => {
@@ -584,6 +593,56 @@ describe("period Supabase/auth wiring", () => {
         { user_id: raterTwo, period_id: PERIOD_ID, kind: "period_extended" },
       ],
     ]);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/degerlendirmelerim");
+  });
+
+  it("extendPeriodAction revalidates paths when the period changed concurrently, without audit or notifications", async () => {
+    const oldEndsAt = "2026-12-11T15:00:00.000Z"; // Friday 18:00 Istanbul
+    const tables: string[] = [];
+
+    const schema = vi.fn(() => ({
+      from: (table: string) => {
+        tables.push(table);
+        if (table !== "periods") throw new Error(`Unexpected table: ${table}`);
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({
+                data: {
+                  id: PERIOD_ID,
+                  status: "active",
+                  ends_at: oldEndsAt,
+                  original_ends_at: oldEndsAt,
+                },
+                error: null,
+              }),
+            }),
+          }),
+          // Another admin extended or closed it first: the conditional update matches no row.
+          update: () => {
+            const chain = {
+              eq: () => chain,
+              select: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
+            };
+            return chain;
+          },
+        };
+      },
+    }));
+
+    const fakeSupabase = { schema } as unknown as ServerClient;
+    mocks.createClient.mockResolvedValue(fakeSupabase);
+    mocks.requirePermission.mockResolvedValue({
+      ok: true,
+      user: { id: USER_ID, role: "program_ekibi" },
+      supabase: fakeSupabase,
+    });
+
+    const result = await extendPeriodAction(PERIOD_ID, { endsAt: "2026-12-15T18:00" });
+
+    expect(result).toEqual({ ok: false, message: EXTEND_PERIOD_MESSAGES.changedConcurrently });
+    expect(tables).toEqual(["periods", "periods"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/donemler");
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/degerlendirmelerim");
   });

@@ -31,16 +31,16 @@ import {
 import {
   createExtendPeriodSchema,
   EXTEND_PERIOD_MESSAGES,
+  extendedOutcomeMessage,
   maxPeriodExtensionDate,
   type ExtendPeriodFormValues,
 } from "./extend-period";
 
 type Outcome = { kind: "success" | "warning"; text: string };
 
-export function extendedOutcomeMessage(notifiedCount: number | null): string {
-  return notifiedCount && notifiedCount > 0
-    ? `Dönem süresi uzatıldı; ${notifiedCount} kişiye bildirim gönderildi.`
-    : "Dönem süresi uzatıldı.";
+/** Later of two "YYYY-MM-DDTHH:mm" values (same fixed format, so text order = time order). */
+function laterLocal(a: string, b: string): string {
+  return a > b ? a : b;
 }
 
 type ExtendPeriodButtonProps = {
@@ -87,9 +87,6 @@ export function ExtendPeriodButton({
       maxLocal,
       isAtLimit,
       currentFormatted: formatIstanbulDateTime(currentDate),
-      minFormatted: formatIstanbulDateTime(
-        parseIstanbulDateTime(minLocal) ?? currentDate,
-      ),
       maxFormatted: formatIstanbulDateTime(maxDate),
     };
   }, [currentEndsAt, originalEndsAt]);
@@ -99,12 +96,22 @@ export function ExtendPeriodButton({
       createExtendPeriodSchema({
         currentEndsAt: bounds.currentDate,
         originalEndsAt: bounds.originalDate,
+        // Read at validation time; the server checks again with its own clock.
+        now: () => new Date(),
       }),
     [bounds.currentDate, bounds.originalDate],
   );
 
-  const defaultEndsAt = bounds.isAtLimit ? "" : bounds.maxLocal;
+  // Earliest selectable value: after the current end and after "now". "Now" is
+  // taken when the dialog opens (not during render).
+  const [openedMinLocal, setOpenedMinLocal] = useState<string | null>(null);
+  const earliestLocal = openedMinLocal ?? bounds.minLocal;
+  const earliestFormatted = formatIstanbulDateTime(
+    parseIstanbulDateTime(earliestLocal) ?? bounds.currentDate,
+  );
 
+  // The field starts empty: nothing is picked for the user (an extension
+  // cannot be undone and notifies every rater who has not finished).
   const {
     register,
     handleSubmit,
@@ -114,7 +121,7 @@ export function ExtendPeriodButton({
   } = useForm<ExtendPeriodFormValues>({
     resolver: zodResolver(schema),
     mode: "onChange",
-    defaultValues: { endsAt: defaultEndsAt },
+    defaultValues: { endsAt: "" },
   });
 
   const isBusy = isPending || isSubmitting;
@@ -125,7 +132,8 @@ export function ExtendPeriodButton({
     setOpen(nextOpen);
     setServerError(null);
     if (nextOpen) {
-      reset({ endsAt: bounds.isAtLimit ? "" : bounds.maxLocal });
+      setOpenedMinLocal(laterLocal(bounds.minLocal, nextIstanbulMinuteLocal(new Date())));
+      reset({ endsAt: "" });
     }
   }
 
@@ -237,7 +245,7 @@ export function ExtendPeriodButton({
                 <Input
                   id={fieldId}
                   type="datetime-local"
-                  min={bounds.minLocal}
+                  min={earliestLocal}
                   max={bounds.maxLocal}
                   aria-required="true"
                   aria-invalid={errors.endsAt ? true : undefined}
@@ -247,7 +255,7 @@ export function ExtendPeriodButton({
                   {...register("endsAt")}
                 />
                 <p id={hintId} className="text-xs text-[var(--text-secondary)]">
-                  En erken {bounds.minFormatted}, en geç {bounds.maxFormatted}{" "}
+                  En erken {earliestFormatted}, en geç {bounds.maxFormatted}{" "}
                   seçilebilir.
                 </p>
                 {errors.endsAt && (
