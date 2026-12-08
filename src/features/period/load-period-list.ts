@@ -46,6 +46,8 @@ export type PeriodList = {
   /** For the filter selects. */
   sprints: SelectOption[];
   teams: SelectOption[];
+  /** periods:update: the "Dönemi kapat" button is shown for active periods (US 1.4.3). */
+  canClosePeriods: boolean;
 };
 
 /** Shown when a period has no sprint (and no title) or team, or the id is not in the list. */
@@ -62,6 +64,8 @@ export interface LoadPeriodListDeps {
   listPeriods(filters: PeriodListFilters): Promise<PeriodRow[]>;
   listSprints(): Promise<SprintRow[]>;
   listTeams(): Promise<TeamRow[]>;
+  /** ortak.has_permission(degerlendirme, periods, update): may close active periods (US 1.4.3). */
+  canUpdatePeriods(): Promise<boolean>;
   /** Writes technical details to the server log. Never shown to the user. */
   logError?(error: unknown): void;
 }
@@ -76,15 +80,12 @@ export async function loadPeriodList(
     if (!auth.ok) return { ok: false, message: auth.message };
 
     // 2. Read periods and option lists (in parallel unless sprint/team filters
-    // must be checked against the option lists first).
-    const {
-      periodRows,
-      sprintRows,
-      teamRows,
-      sprintNames,
-      teamNames,
-      appliedFilters,
-    } = await fetchLists(filters, deps);
+    // must be checked against the option lists first), and whether the person
+    // may close active periods.
+    const [
+      { periodRows, sprintRows, teamRows, sprintNames, teamNames, appliedFilters },
+      canClosePeriods,
+    ] = await Promise.all([fetchLists(filters, deps), deps.canUpdatePeriods()]);
 
     const periods = [...periodRows]
       .sort(byStartsAtNewestFirst)
@@ -104,6 +105,7 @@ export async function loadPeriodList(
         appliedFilters,
         sprints: toSprintOptions(sprintRows),
         teams: toTeamOptions(teamRows),
+        canClosePeriods,
       },
     };
   } catch (error) {

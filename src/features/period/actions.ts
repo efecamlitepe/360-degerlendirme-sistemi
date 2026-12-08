@@ -7,6 +7,7 @@ import "server-only";
 
 import { revalidatePath } from "next/cache";
 
+import { computeResultsAction } from "@/features/results/actions";
 import type { ActionResult } from "@/lib/action-result";
 import { requirePermission, requireRole } from "@/lib/auth/guard";
 import type { Json } from "@/types/database";
@@ -17,6 +18,14 @@ import {
   type CreatePeriodResult,
   type NewPeriodRow,
 } from "./create-period";
+import {
+  type ClosePeriodData,
+  type ClosePeriodDeps,
+  closePeriod,
+  type CloseSummaryDeps,
+  getOpenAssignmentSummary,
+  type OpenAssignmentSummary,
+} from "./close-period";
 import { deletePeriod, type DeletePeriodDeps } from "./delete-period";
 import {
   updatePeriod,
@@ -36,6 +45,7 @@ import {
 } from "./manage-assignments";
 import { toPeriodAuthorization } from "./period-access";
 import { PERIOD_LIST_PATH } from "./period-list-filters";
+import { CLOSE_MESSAGES } from "./period-messages";
 import { EDITABLE_DB_STATUS } from "./period-status";
 import { createLazyClient, DatabaseError } from "./supabase-deps";
 
@@ -472,4 +482,120 @@ function readId(row: unknown): string {
     return row.id;
   }
   throw new Error("Unexpected row shape: missing string id");
+}
+
+// Closing an active period by hand (US 1.4.3). The list shows the new status
+// after a close; a refused close (closed by someone else meanwhile) refreshes
+// it too, so the stale "Dönemi kapat" button goes away.
+export async function closePeriodAction(
+  periodId: unknown,
+): Promise<ActionResult<ClosePeriodData>> {
+  const result = await closePeriod(periodId, createCloseDeps());
+  const periodChanged = !result.ok && result.message === CLOSE_MESSAGES.notActive;
+  if (result.ok || periodChanged) revalidatePath(PERIOD_LIST_PATH);
+  return result;
+}
+
+// Unsubmitted tasks of the period, read when the close dialog opens (US 1.4.3 AC1, AC2).
+export async function getCloseSummaryAction(
+  periodId: unknown,
+): Promise<ActionResult<OpenAssignmentSummary>> {
+  return getOpenAssignmentSummary(periodId, createCloseSummaryDeps());
+}
+
+/** Unsubmitted task statuses: Atandı and Taslak (AGENTS.md, Görev durumları). */
+const UNSUBMITTED_ASSIGNMENT_STATUSES = ["pending", "draft"] as const;
+
+function createCloseDeps(): ClosePeriodDeps {
+  const supabase = createLazyClient();
+
+  return {
+    async authorize() {
+      return toPeriodAuthorization(
+        await requirePermission("periods", "update", { supabase: await supabase() }),
+      );
+    },
+
+    async closeActivePeriod(periodId) {
+      // One query: when the period is not active (any more) no row changes
+      // and null comes back (AC3). Submitting is refused by the database
+      // functions once the status is not active.
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("periods")
+        .update({ status: "closed", closed_at: new Date().toISOString() })
+        .eq("id", periodId)
+        .eq("status", "active")
+        .select("id")
+        .maybeSingle();
+      if (error) throw new DatabaseError(error);
+      return data;
+    },
+
+    async markUnsubmittedNotCompleted(periodId) {
+      // Program team action under the assignments:update permission (RLS).
+      // Removed tasks are left as they are: they count nowhere anyway.
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("assignments")
+        .update({ status: "not_completed" })
+        .eq("period_id", periodId)
+        .in("status", [...UNSUBMITTED_ASSIGNMENT_STATUSES])
+        .is("removed_at", null)
+        .select("id");
+      if (error) throw new DatabaseError(error);
+      if (!Array.isArray(data)) throw new Error("Unexpected result: not a list");
+      return data.length;
+    },
+
+    async computeResults(periodId) {
+      // Same computation and checks as the results page button (US 3.1.2).
+      const result = await computeResultsAction(periodId);
+      return result.ok ? { ok: true } : { ok: false, message: result.message };
+    },
+
+    logError(error) {
+      // Server log only (Vercel logs, ADR-0013). Never sent to the browser.
+      console.error("[closePeriodAction]", error);
+    },
+  };
+}
+
+function createCloseSummaryDeps(): CloseSummaryDeps {
+  const supabase = createLazyClient();
+
+  return {
+    async authorize() {
+      return toPeriodAuthorization(
+        await requirePermission("periods", "update", { supabase: await supabase() }),
+      );
+    },
+
+    async getPeriodStatus(periodId) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("periods")
+        .select("status")
+        .eq("id", periodId)
+        .maybeSingle();
+      if (error) throw new DatabaseError(error);
+      return data?.status ?? null;
+    },
+
+    async listOpenAssignmentRaterTypes(periodId) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("assignments")
+        .select("rater_type")
+        .eq("period_id", periodId)
+        .in("status", [...UNSUBMITTED_ASSIGNMENT_STATUSES])
+        .is("removed_at", null);
+      if (error) throw new DatabaseError(error);
+      return (data ?? []).map((row) => row.rater_type);
+    },
+
+    logError(error) {
+      console.error("[getCloseSummaryAction]", error);
+    },
+  };
 }

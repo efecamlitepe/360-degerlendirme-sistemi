@@ -47,3 +47,18 @@ export const ASSIGNMENT_MESSAGES = {
   generateFailed: "Atamalar oluşturulamadı. Lütfen tekrar deneyin.",
   loadFailed: "Atamalar yüklenemedi. Lütfen sayfayı yenileyin.",
 } as const;
+
+// Closing an active period by hand (US 1.4.3, T1.4.3-01). Session, role and
+// permission messages come from lib/auth (AUTH_MESSAGES).
+export const CLOSE_MESSAGES = {
+  periodNotFound: "Dönem bulunamadı.",
+  /** The close changed no row: missing, or not active any more (one query cannot tell which). */
+  notActive: "Yalnızca açık dönem kapatılabilir. Dönem artık açık değil ya da bulunamadı.",
+  unexpected: "Dönem kapatılamadı. Lütfen tekrar deneyin.",
+  summaryFailed: "Tamamlanmamış görevler okunamadı. Lütfen tekrar deneyin.",
+  /** Shown when a later step failed; the period stays closed (the close is not undone). */
+  stepsLeft: "Dönem kapatıldı ancak şu adımlar tamamlanamadı:",
+  markNotCompletedStep: "Gönderilmemiş görevler “Tamamlanmadı” olarak işaretlenemedi.",
+  computeResultsStep: "Sonuçlar hesaplanamadı.",
+  computeRetryHint: "Sonuç ekranındaki “Sonuçları hesapla” ile yeniden deneyebilirsiniz.",
+} as const;
