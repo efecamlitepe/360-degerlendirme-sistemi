@@ -3,15 +3,19 @@
 // (built in actions.ts), so the rules can be unit tested with fakes.
 //
 // Order: permission → id → close (one query) → unsubmitted tasks become
-// not_completed → results are computed.
+// not_completed → the program team is notified → results are computed.
 // - The close is one conditional update (`id = periodId and status = 'active'`),
 //   so when two people close at the same time only one of them succeeds and
 //   the later steps run once (AC3).
 // - A later step that fails does not undo the close (supabase-js cannot open a
 //   transaction, and undoing could fail half way too). The person is told which
 //   step is left and the error goes to the server log.
-// - Notifying the program team (AC5) is not done here: the program team list
-//   cannot be read with the normal client (see the US 1.4.3 report).
+// - The program team notification (AC5) uses the same recipients as the
+//   database rule (divizyon-veri close_period_now, create_auto_draft_periods):
+//   degerlendirme program_ekibi role, not expired, active user. People who
+//   already have a period_closed notification for this period are skipped.
+//   Reading other people's roles needs degerlendirme user_roles:read
+//   (divizyon-veri PR #167).
 import type { ActionResult } from "@/lib/action-result";
 import { RATER_TYPES, type RaterType } from "@/lib/rater-types";
 
@@ -21,7 +25,7 @@ import { periodIdSchema } from "./schemas";
 
 /** A step after the close that did not finish, with what to tell the person. */
 export type CloseStepProblem = {
-  step: "mark_not_completed" | "compute_results";
+  step: "mark_not_completed" | "notify_program_team" | "compute_results";
   message: string;
 };
 
@@ -29,12 +33,39 @@ export type ClosePeriodData = {
   id: string;
   /** Tasks set to not_completed (AC4); null when that step failed. */
   notCompletedCount: number | null;
+  /** Program team members sent a period_closed notification now (AC5); null when that step failed. */
+  notifiedCount: number | null;
   /** Steps left after the close (empty when everything finished). */
   problems: CloseStepProblem[];
 };
 
 /** Result of the results computation (US 3.1.2), as computeResultsAction returns it. */
 export type ComputeOutcome = { ok: true } | { ok: false; message: string };
+
+/** One ortak.user_roles row with its role and user, as the notification step reads it. */
+export type ProgramTeamRoleRow = {
+  userId: string;
+  expiresAt: string | null;
+  appId: string | null;
+  roleKey: string | null;
+  isActive: boolean | null;
+};
+
+/**
+ * People to notify when a period closes: degerlendirme program_ekibi role that
+ * has not expired, active user, each once. Same rule as the database
+ * (close_period_now, create_auto_draft_periods).
+ */
+export function pickProgramTeamRecipients(rows: readonly ProgramTeamRoleRow[], now: Date): string[] {
+  const recipients = new Set<string>();
+  for (const row of rows) {
+    if (row.appId !== "degerlendirme" || row.roleKey !== "program_ekibi") continue;
+    if (row.isActive !== true) continue;
+    if (row.expiresAt !== null && !(Date.parse(row.expiresAt) > now.getTime())) continue;
+    recipients.add(row.userId);
+  }
+  return [...recipients];
+}
 
 export interface ClosePeriodDeps {
   /** Session and `periods.update` permission (lib/auth requirePermission). */
@@ -50,6 +81,13 @@ export interface ClosePeriodDeps {
    * (status pending or draft, removed_at null). Returns how many changed.
    */
   markUnsubmittedNotCompleted(periodId: string): Promise<number>;
+  /** degerlendirme program_ekibi role rows with the user's is_active (ortak.user_roles, roles, users). */
+  listProgramTeamRoleRows(): Promise<ProgramTeamRoleRow[]>;
+  /** User ids that already have a period_closed notification for this period. */
+  listPeriodClosedNotifiedUserIds(periodId: string): Promise<string[]>;
+  /** Inserts kind = 'period_closed' rows into deg360.notifications. */
+  insertPeriodClosedNotifications(periodId: string, userIds: readonly string[]): Promise<void>;
+  now(): Date;
   /** Computes the period results with the existing computation (results feature). */
   computeResults(periodId: string): Promise<ComputeOutcome>;
   /** Writes technical details to the server log. Never shown to the user. */
@@ -90,7 +128,23 @@ export async function closePeriod(
     problems.push({ step: "mark_not_completed", message: CLOSE_MESSAGES.markNotCompletedStep });
   }
 
-  // 5. Results (AC5), with the same computation as the results page.
+  // 5. Program team notification (AC5). Independent of the computation; a
+  //    failure does not undo the close.
+  let notifiedCount: number | null = null;
+  try {
+    const recipients = pickProgramTeamRecipients(await deps.listProgramTeamRoleRows(), deps.now());
+    const alreadyNotified = new Set(
+      recipients.length > 0 ? await deps.listPeriodClosedNotifiedUserIds(closed.id) : [],
+    );
+    const missing = recipients.filter((userId) => !alreadyNotified.has(userId));
+    if (missing.length > 0) await deps.insertPeriodClosedNotifications(closed.id, missing);
+    notifiedCount = missing.length;
+  } catch (error) {
+    deps.logError?.(error);
+    problems.push({ step: "notify_program_team", message: CLOSE_MESSAGES.notifyStep });
+  }
+
+  // 6. Results (AC5), with the same computation as the results page.
   try {
     const computed = await deps.computeResults(closed.id);
     if (!computed.ok) {
@@ -107,7 +161,7 @@ export async function closePeriod(
     });
   }
 
-  return { ok: true, data: { id: closed.id, notCompletedCount, problems } };
+  return { ok: true, data: { id: closed.id, notCompletedCount, notifiedCount, problems } };
 }
 
 /** What the person sees after a close (AC5): success, or the steps left. */

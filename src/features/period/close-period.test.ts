@@ -8,11 +8,19 @@ import {
   type ClosePeriodDeps,
   type CloseSummaryDeps,
   getOpenAssignmentSummary,
+  pickProgramTeamRecipients,
+  type ProgramTeamRoleRow,
   summarizeOpenAssignments,
 } from "./close-period";
 import { CLOSE_MESSAGES } from "./period-messages";
 
 const PERIOD_ID = "00000000-0000-4000-8000-000000000101";
+const NOW = new Date("2026-12-09T10:00:00Z");
+
+/** A degerlendirme program_ekibi role row of an active user with no expiry. */
+function programTeamRow(userId: string, overrides: Partial<ProgramTeamRoleRow> = {}): ProgramTeamRoleRow {
+  return { userId, expiresAt: null, appId: "degerlendirme", roleKey: "program_ekibi", isActive: true, ...overrides };
+}
 
 type Deps = Required<ClosePeriodDeps>;
 type FakeDeps = { [K in keyof Deps]: Mock<Deps[K]> };
@@ -23,6 +31,10 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
     authorize: vi.fn<Deps["authorize"]>(async () => ({ ok: true, userId: "user-1" })),
     closeActivePeriod: vi.fn<Deps["closeActivePeriod"]>(async (periodId) => ({ id: periodId })),
     markUnsubmittedNotCompleted: vi.fn<Deps["markUnsubmittedNotCompleted"]>(async () => 3),
+    listProgramTeamRoleRows: vi.fn<Deps["listProgramTeamRoleRows"]>(async () => [programTeamRow("pt-1")]),
+    listPeriodClosedNotifiedUserIds: vi.fn<Deps["listPeriodClosedNotifiedUserIds"]>(async () => []),
+    insertPeriodClosedNotifications: vi.fn<Deps["insertPeriodClosedNotifications"]>(async () => {}),
+    now: vi.fn<Deps["now"]>(() => NOW),
     computeResults: vi.fn<Deps["computeResults"]>(async () => ({ ok: true })),
     logError: vi.fn<Deps["logError"]>(),
     ...overrides,
@@ -30,19 +42,23 @@ function fakeDeps(overrides: Partial<FakeDeps> = {}): FakeDeps {
 }
 
 describe("closePeriod", () => {
-  it("closes, marks unsubmitted tasks and computes results, in that order (AC3–AC5)", async () => {
+  it("closes, marks unsubmitted tasks, notifies the program team and computes results, in that order (AC3–AC5)", async () => {
     const order: string[] = [];
     const deps = fakeDeps({
       closeActivePeriod: vi.fn<Deps["closeActivePeriod"]>(async (id) => (order.push("close"), { id })),
       markUnsubmittedNotCompleted: vi.fn<Deps["markUnsubmittedNotCompleted"]>(async () => (order.push("mark"), 3)),
+      insertPeriodClosedNotifications: vi.fn<Deps["insertPeriodClosedNotifications"]>(async () => {
+        order.push("notify");
+      }),
       computeResults: vi.fn<Deps["computeResults"]>(async () => (order.push("compute"), { ok: true })),
     });
 
     expect(await closePeriod(PERIOD_ID, deps)).toEqual({
       ok: true,
-      data: { id: PERIOD_ID, notCompletedCount: 3, problems: [] },
+      data: { id: PERIOD_ID, notCompletedCount: 3, notifiedCount: 1, problems: [] },
     });
-    expect(order).toEqual(["close", "mark", "compute"]);
+    expect(order).toEqual(["close", "mark", "notify", "compute"]);
+    expect(deps.insertPeriodClosedNotifications).toHaveBeenCalledWith(PERIOD_ID, ["pt-1"]);
     expect(deps.closeActivePeriod).toHaveBeenCalledWith(PERIOD_ID);
     expect(deps.markUnsubmittedNotCompleted).toHaveBeenCalledWith(PERIOD_ID);
     expect(deps.computeResults).toHaveBeenCalledWith(PERIOD_ID);
@@ -131,6 +147,7 @@ describe("closePeriod", () => {
       data: {
         id: PERIOD_ID,
         notCompletedCount: null,
+        notifiedCount: 1,
         problems: [{ step: "mark_not_completed", message: CLOSE_MESSAGES.markNotCompletedStep }],
       },
     });
@@ -151,6 +168,7 @@ describe("closePeriod", () => {
       data: {
         id: PERIOD_ID,
         notCompletedCount: 3,
+        notifiedCount: 1,
         problems: [
           {
             step: "compute_results",
@@ -284,12 +302,12 @@ describe("getOpenAssignmentSummary", () => {
 
 describe("closeOutcome", () => {
   it("reports success with the number of tasks marked not completed (AC5)", () => {
-    expect(closeOutcome({ id: PERIOD_ID, notCompletedCount: 4, problems: [] })).toEqual({
+    expect(closeOutcome({ id: PERIOD_ID, notCompletedCount: 4, notifiedCount: 1, problems: [] })).toEqual({
       kind: "success",
       text: "Dönem kapatıldı. 4 görev “Tamamlanmadı” olarak işaretlendi. Sonuçlar hesaplandı.",
       steps: [],
     });
-    expect(closeOutcome({ id: PERIOD_ID, notCompletedCount: 0, problems: [] }).text).toBe(
+    expect(closeOutcome({ id: PERIOD_ID, notCompletedCount: 0, notifiedCount: 1, problems: [] }).text).toBe(
       "Dönem kapatıldı. Sonuçlar hesaplandı.",
     );
   });
@@ -299,8 +317,98 @@ describe("closeOutcome", () => {
       closeOutcome({
         id: PERIOD_ID,
         notCompletedCount: null,
+        notifiedCount: 1,
         problems: [{ step: "mark_not_completed", message: CLOSE_MESSAGES.markNotCompletedStep }],
       }),
     ).toEqual({ kind: "warning", text: CLOSE_MESSAGES.stepsLeft, steps: [CLOSE_MESSAGES.markNotCompletedStep] });
+  });
+});
+
+describe("closePeriod program team notification (AC5)", () => {
+  it("does not read or write notifications when there is no recipient", async () => {
+    const deps = fakeDeps({ listProgramTeamRoleRows: vi.fn<Deps["listProgramTeamRoleRows"]>(async () => []) });
+
+    const result = await closePeriod(PERIOD_ID, deps);
+
+    expect(result).toMatchObject({ ok: true, data: { notifiedCount: 0, problems: [] } });
+    expect(deps.listPeriodClosedNotifiedUserIds).not.toHaveBeenCalled();
+    expect(deps.insertPeriodClosedNotifications).not.toHaveBeenCalled();
+  });
+
+  it("skips people who already have a period_closed notification for this period", async () => {
+    const deps = fakeDeps({
+      listProgramTeamRoleRows: vi.fn<Deps["listProgramTeamRoleRows"]>(async () => [
+        programTeamRow("pt-1"),
+        programTeamRow("pt-2"),
+      ]),
+      listPeriodClosedNotifiedUserIds: vi.fn<Deps["listPeriodClosedNotifiedUserIds"]>(async () => ["pt-1"]),
+    });
+
+    expect(await closePeriod(PERIOD_ID, deps)).toMatchObject({ ok: true, data: { notifiedCount: 1 } });
+    expect(deps.listPeriodClosedNotifiedUserIds).toHaveBeenCalledWith(PERIOD_ID);
+    expect(deps.insertPeriodClosedNotifications).toHaveBeenCalledWith(PERIOD_ID, ["pt-2"]);
+  });
+
+  it("inserts nothing when everyone was already notified", async () => {
+    const deps = fakeDeps({
+      listPeriodClosedNotifiedUserIds: vi.fn<Deps["listPeriodClosedNotifiedUserIds"]>(async () => ["pt-1"]),
+    });
+
+    expect(await closePeriod(PERIOD_ID, deps)).toMatchObject({ ok: true, data: { notifiedCount: 0, problems: [] } });
+    expect(deps.insertPeriodClosedNotifications).not.toHaveBeenCalled();
+  });
+
+  it.each(["listProgramTeamRoleRows", "listPeriodClosedNotifiedUserIds", "insertPeriodClosedNotifications"] as const)(
+    "keeps the close when %s fails, logs it, lists the step and still computes",
+    async (failing) => {
+      const error = new Error("notify down");
+      const deps = fakeDeps({ [failing]: vi.fn(async () => Promise.reject(error)) });
+
+      const result = await closePeriod(PERIOD_ID, deps);
+
+      expect(result).toEqual({
+        ok: true,
+        data: {
+          id: PERIOD_ID,
+          notCompletedCount: 3,
+          notifiedCount: null,
+          problems: [{ step: "notify_program_team", message: CLOSE_MESSAGES.notifyStep }],
+        },
+      });
+      expect(deps.logError).toHaveBeenCalledWith(error);
+      expect(deps.computeResults).toHaveBeenCalledWith(PERIOD_ID);
+    },
+  );
+
+  it("does not notify when the close was refused", async () => {
+    const deps = fakeDeps({ closeActivePeriod: vi.fn<Deps["closeActivePeriod"]>(async () => null) });
+
+    await closePeriod(PERIOD_ID, deps);
+
+    expect(deps.listProgramTeamRoleRows).not.toHaveBeenCalled();
+    expect(deps.insertPeriodClosedNotifications).not.toHaveBeenCalled();
+  });
+});
+
+describe("pickProgramTeamRecipients", () => {
+  it("keeps active degerlendirme program_ekibi users whose role has not expired, each once", () => {
+    const rows = [
+      programTeamRow("keep"),
+      programTeamRow("keep"),
+      programTeamRow("future-expiry", { expiresAt: "2026-12-10T00:00:00Z" }),
+      programTeamRow("expired", { expiresAt: "2026-12-01T00:00:00Z" }),
+      programTeamRow("expires-now", { expiresAt: NOW.toISOString() }),
+      programTeamRow("inactive", { isActive: false }),
+      programTeamRow("no-user", { isActive: null }),
+      programTeamRow("other-app", { appId: "program" }),
+      programTeamRow("participant", { roleKey: "katilimci" }),
+      programTeamRow("no-role", { appId: null, roleKey: null }),
+    ];
+
+    expect(pickProgramTeamRecipients(rows, NOW)).toEqual(["keep", "future-expiry"]);
+  });
+
+  it("returns nobody for no rows", () => {
+    expect(pickProgramTeamRecipients([], NOW)).toEqual([]);
   });
 });

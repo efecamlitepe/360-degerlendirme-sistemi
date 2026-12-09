@@ -686,6 +686,51 @@ function createCloseDeps(): ClosePeriodDeps {
       return data.length;
     },
 
+    async listProgramTeamRoleRows() {
+      // degerlendirme program_ekibi role rows; other people's rows are visible
+      // through degerlendirme user_roles:read (divizyon-veri PR #167). Expiry and
+      // is_active are checked in pickProgramTeamRecipients (same rule as the DB).
+      const { data, error } = await (await supabase())
+        .schema("ortak")
+        .from("user_roles")
+        .select("user_id, expires_at, roles!inner(app_id, key), users!user_roles_user_id_fkey(is_active)")
+        .eq("roles.app_id", "degerlendirme")
+        .eq("roles.key", "program_ekibi");
+      if (error) throw new DatabaseError(error);
+      return (data ?? []).map((row) => {
+        const role = Array.isArray(row.roles) ? (row.roles[0] ?? null) : row.roles;
+        const user = Array.isArray(row.users) ? (row.users[0] ?? null) : row.users;
+        return {
+          userId: row.user_id,
+          expiresAt: row.expires_at,
+          appId: role?.app_id ?? null,
+          roleKey: role?.key ?? null,
+          isActive: user?.is_active ?? null,
+        };
+      });
+    },
+
+    async listPeriodClosedNotifiedUserIds(periodId) {
+      const { data, error } = await (await supabase())
+        .schema("deg360")
+        .from("notifications")
+        .select("user_id")
+        .eq("period_id", periodId)
+        .eq("kind", "period_closed");
+      if (error) throw new DatabaseError(error);
+      return (data ?? []).map((row) => row.user_id);
+    },
+
+    async insertPeriodClosedNotifications(periodId, userIds) {
+      const { error } = await (await supabase())
+        .schema("deg360")
+        .from("notifications")
+        .insert(userIds.map((userId) => ({ user_id: userId, period_id: periodId, kind: "period_closed" as const })));
+      if (error) throw new DatabaseError(error);
+    },
+
+    now: () => new Date(),
+
     async computeResults(periodId) {
       // Same computation and checks as the results page button (US 3.1.2).
       const result = await computeResultsAction(periodId);

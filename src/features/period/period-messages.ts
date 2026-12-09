@@ -59,6 +59,7 @@ export const CLOSE_MESSAGES = {
   /** Shown when a later step failed; the period stays closed (the close is not undone). */
   stepsLeft: "Dönem kapatıldı ancak şu adımlar tamamlanamadı:",
   markNotCompletedStep: "Gönderilmemiş görevler “Tamamlanmadı” olarak işaretlenemedi.",
+  notifyStep: "Program ekibine kapanış bildirimi gönderilemedi.",
   computeResultsStep: "Sonuçlar hesaplanamadı.",
   computeRetryHint: "Sonuç ekranındaki “Sonuçları hesapla” ile yeniden deneyebilirsiniz.",
 } as const;
