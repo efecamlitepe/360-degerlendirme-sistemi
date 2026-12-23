@@ -173,7 +173,7 @@ describe("squadCode and buildSquadCards (026)", () => {
       ["İlerleme anketi", "Katılımcı → sprint süreci", "1 / 2"],
       ["Öz", "Katılımcı → kendisi", "1 / 1"],
       ["Akran", "Katılımcı ↔ katılımcı", "0 / 1"],
-      ["Lead", "Squad lead ↔ katılımcı", "1 / 2"],
+      ["Lead", "Ekip lideri ↔ katılımcı", "1 / 2"],
       ["Teknik", "Teknik liderlik ↔ katılımcı", "0 / 1"],
       ["Mentor", "Mentor ↔ katılımcı", "1 / 1"],
     ]);

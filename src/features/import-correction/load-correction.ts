@@ -9,12 +9,12 @@ import type { ActionResult } from "@/lib/action-result";
 import { isRaterType, RATER_TYPE_LABELS } from "@/lib/rater-types";
 
 export const LOAD_MESSAGES = {
-  notSignedIn: "Bu sayfayı görmek için giriş yapmalısınız.",
-  forbidden: "Bu sayfayı görme yetkiniz yok.",
+  notSignedIn: "Bu sayfayı görmek için giriş yapmalısın.",
+  forbidden: "Bu sayfayı görme yetkin yok.",
   notFound: "Aktarım bulunamadı.",
   notResponseImport: "Bu aktarım cevap içermiyor; düzeltilecek cevap yok.",
   published: "Bu dönemin sonuçları yayımlanmış. Düzeltme yapmak için önce sonuçlar yayından kaldırılmalı.",
-  loadFailed: "Aktarım yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Aktarım yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export const IMPORT_KIND_LABELS: Record<string, string> = {

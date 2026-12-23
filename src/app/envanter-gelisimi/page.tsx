@@ -15,7 +15,7 @@ import {
 } from "@/features/mentor-inventory-progress/paths";
 
 export const metadata: Metadata = {
-  title: "Ekip Envanter Gelişimi",
+  title: "Envanter Gelişimi",
 };
 
 export default function InventoryProgressPage({ searchParams }: PageProps<"/envanter-gelisimi">) {

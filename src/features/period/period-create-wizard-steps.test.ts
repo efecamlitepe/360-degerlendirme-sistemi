@@ -98,7 +98,7 @@ describe("wizardStepErrors", () => {
 
   it("asks for at least one relation on the types step", () => {
     expect(wizardStepErrors({ ...filled, relationGroups: [] }, "types", NOW)).toEqual({
-      relationGroups: "En az bir değerlendirme ilişkisi seçin.",
+      relationGroups: "En az bir değerlendirme ilişkisi seç.",
     });
   });
 

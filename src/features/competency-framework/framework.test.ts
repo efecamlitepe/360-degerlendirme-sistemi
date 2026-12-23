@@ -84,11 +84,11 @@ describe("loadFrameworkPicker", () => {
     const result = await loadFrameworkPicker(
       PERIOD_ID,
       makeDeps({
-        authorize: async () => ({ ok: false, message: "Bu işlem için yetkiniz yok." }),
+        authorize: async () => ({ ok: false, message: "Bu işlem için yetkin yok." }),
         listFrameworkQuestions,
       }),
     );
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(listFrameworkQuestions).not.toHaveBeenCalled();
   });
 

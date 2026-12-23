@@ -17,7 +17,7 @@ export async function inventoryTemplateResponse(request: NextRequest, kind: Inve
   if (!auth.ok) return new Response(auth.message, { status: 403 });
 
   const periodId = inventoryPeriodIdSchema.safeParse(request.nextUrl.searchParams.get("periodId"));
-  if (!periodId.success) return new Response("Önce dönemi seçin.", { status: 400 });
+  if (!periodId.success) return new Response("Önce dönemi seç.", { status: 400 });
 
   try {
     const items = await loadInventoryItems(auth.supabase, kind, periodId.data);

@@ -62,7 +62,7 @@ export function buildSprintSections(
   const squads = [...names]
     .sort(([a], [b]) => a - b)
     .map(([teamId, name], index): SprintSquadSection => {
-      const label = `Squad ${index + 1}`;
+      const label = `Ekip ${index + 1}`;
       return {
         teamId,
         label,

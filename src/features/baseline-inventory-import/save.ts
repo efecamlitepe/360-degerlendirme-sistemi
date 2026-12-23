@@ -188,8 +188,8 @@ export type SaveDeps = {
   logError: (error: unknown) => void;
 };
 
-const GENERIC_ERROR = "Kayıt sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
-const WRITE_ERROR = "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar deneyin.";
+const GENERIC_ERROR = "Kayıt sırasında beklenmeyen bir hata oluştu. Lütfen tekrar dene.";
+const WRITE_ERROR = "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar dene.";
 
 function fail(message: string, issues: ImportIssue[] | null = null): InventorySaveState {
   return { status: "error", message, issueList: issues === null ? null : toIssueListData(issues) };
@@ -236,7 +236,7 @@ export async function saveInventoryUpload(
     if (!saved.ok) {
       return saved.reason === "duplicate"
         ? fail(saved.message)
-        : fail("Dosya aktarılamadı. Sorunları düzeltip tekrar yükleyin.", saved.issues);
+        : fail("Dosya aktarılamadı. Sorunları düzeltip tekrar yükle.", saved.issues);
     }
     importId = saved.importId;
 

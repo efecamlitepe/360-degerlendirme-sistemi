@@ -88,7 +88,7 @@ describe("PeriodDetailView", () => {
     expect(html).toContain("Teknik liderlik");
     expect(html).toContain("Tolga Uz");
     expect(html).toContain("Mert Ay");
-    const order = ["İlerleme anketi", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Squad lead ↔ katılımcı", "Teknik liderlik ↔ katılımcı", "Mentor ↔ katılımcı"].map((text) => html.indexOf(text));
+    const order = ["İlerleme anketi", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Ekip lideri ↔ katılımcı", "Teknik liderlik ↔ katılımcı", "Mentor ↔ katılımcı"].map((text) => html.indexOf(text));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html).not.toContain("Program ekibi");

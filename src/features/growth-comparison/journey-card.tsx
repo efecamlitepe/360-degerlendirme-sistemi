@@ -93,7 +93,7 @@ export function JourneyCard({ journey, competencies, firstSprintId, secondSprint
           <SectionNote>Bu yetkinlikte gösterilecek puan yok.</SectionNote>
         ) : (
           <TipArea className="overflow-x-auto">
-            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Sprint sprint puan" className="w-full min-w-[520px]">
+            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Sprint bazında puanlar" className="w-full min-w-[520px]">
               {SCORE_TICKS.map((tick) => (
                 <g key={tick}>
                   <line x1={40} x2={width - 10} y1={toY(tick)} y2={toY(tick)} stroke="var(--border-default)" />

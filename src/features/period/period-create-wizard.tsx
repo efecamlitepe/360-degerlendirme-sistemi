@@ -211,8 +211,8 @@ export function PeriodCreateWizard({
       <CardHeader>
         <CardTitle as="h1">Değerlendirme Oluştur</CardTitle>
         <CardDescription>
-          Dönemi adım adım kurun. Kontrol adımında özeti görüp dönemi taslak olarak
-          oluşturursunuz.
+          Dönemi adım adım kur. Kontrol adımında özeti görüp dönemi taslak olarak
+          oluşturursun.
         </CardDescription>
       </CardHeader>
       <form
@@ -278,7 +278,7 @@ export function PeriodCreateWizard({
                 {isPeerImport ? (
                   <p className="text-sm text-muted-foreground">
                     Aktarım döneminin sprinti ve ekibi yoktur; dönem adını Takvim adımında
-                    girersiniz.
+                    girersin.
                   </p>
                 ) : (
                   <>
@@ -300,7 +300,7 @@ export function PeriodCreateWizard({
                           },
                         })}
                       >
-                        <option value="">Sprint seçin</option>
+                        <option value="">Sprint seç</option>
                         {sprints.map((sprint) => (
                           <option key={sprint.id} value={sprint.id}>
                             {sprint.name}
@@ -325,7 +325,7 @@ export function PeriodCreateWizard({
                         aria-describedby={errors.teamId ? "teamId-error" : undefined}
                         {...register("teamId")}
                       >
-                        <option value="">Ekip seçin</option>
+                        <option value="">Ekip seç</option>
                         {teams.map((team) => (
                           <option key={team.id} value={team.id}>
                             {team.name}

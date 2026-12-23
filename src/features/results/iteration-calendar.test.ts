@@ -16,12 +16,12 @@ const brief = (source: Parameters<typeof computeIterationMilestones>[0]) =>
 describe("computeIterationMilestones (Efe, 21 Ara)", () => {
   it("builds the six stages in Efe's order from the program period, sprints and evaluations", () => {
     expect(brief(GUZ)).toEqual([
-      ["Ana Envanter", "Program başı", "2026-12-01", null],
+      ["Ana envanter", "Program başı", "2026-12-01", null],
       ["1. iterasyon", null, "2026-12-01", "2026-12-03"],
       ["Sprint geliştirme", null, "2026-12-03", "2026-12-17"],
       ["Showcase", null, "2026-12-18", null],
       ["Değerlendirmeler", null, "2026-12-01", "2027-01-10"],
-      ["Ana Envanter", "Program sonu", "2027-01-10", null],
+      ["Ana envanter", "Program sonu", "2027-01-10", null],
     ]);
     expect(computeIterationMilestones(GUZ).map((stage) => stage.sortOrder)).toEqual([1, 2, 3, 4, 5, 6]);
   });
@@ -57,9 +57,9 @@ describe("computeIterationMilestones (Efe, 21 Ara)", () => {
 
   it("without sprints leaves out 1. iterasyon, Sprint geliştirme and Showcase", () => {
     expect(brief({ ...GUZ, sprints: [] }).map(([title]) => title)).toEqual([
-      "Ana Envanter",
+      "Ana envanter",
       "Değerlendirmeler",
-      "Ana Envanter",
+      "Ana envanter",
     ]);
   });
 

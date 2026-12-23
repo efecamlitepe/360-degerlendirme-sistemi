@@ -167,7 +167,7 @@ export function sprintWizardPeerWarning(mismatches: readonly PeerCountMismatch[]
     return `${only.name} ekibinde ${only.participantCount} kişi var; kişi başına ${peerCount} ekip arkadaşı sağlanamaz. Bu ekipte herkes herkesi değerlendirir.`;
   }
   const list = mismatches.map((squad) => `${squad.name} (${squad.participantCount} kişi)`).join(", ");
-  return `Kişi başına ${peerCount} ekip arkadaşı şu squad'larda ekip büyüklüğünü aşıyor: ${list}. Bu squad'larda herkes herkesi değerlendirir.`;
+  return `Kişi başına ${peerCount} ekip arkadaşı şu ekiplerde ekip büyüklüğünü aşıyor: ${list}. Bu ekiplerde herkes herkesi değerlendirir.`;
 }
 
 /** Selected keys in display order; unknown and repeated keys are dropped. */

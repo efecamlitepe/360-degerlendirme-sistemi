@@ -19,7 +19,7 @@ import { CORRECT_MESSAGES } from "./messages";
 
 export const UPDATE_RESULTS_MESSAGES = {
   targetNotFound: "Düzeltilen cevabın katılımcısı bulunamadı; sonuçlar güncellenemedi.",
-  failed: "Sonuçlar güncellenemedi. Lütfen tekrar deneyin.",
+  failed: "Sonuçlar güncellenemedi. Lütfen tekrar dene.",
 } as const;
 
 /** Düzeltmeden sonra sonuçlara ne olduğu. */

@@ -121,15 +121,15 @@ describe("savePeerUpload", () => {
 
   it("stops before anything is read when permission is missing", async () => {
     const loadContext = vi.fn(async () => context);
-    const result = await savePeerUpload(form(), deps({ authorize: async () => ({ ok: false, message: "Yetkiniz yok." }), loadContext }));
+    const result = await savePeerUpload(form(), deps({ authorize: async () => ({ ok: false, message: "Yetkin yok." }), loadContext }));
 
-    expect(result).toEqual({ status: "error", message: "Yetkiniz yok.", issueList: null });
+    expect(result).toEqual({ status: "error", message: "Yetkin yok.", issueList: null });
     expect(loadContext).not.toHaveBeenCalled();
   });
 
   it("asks for a period when none is chosen", async () => {
     const result = await savePeerUpload(form({ periodId: "" }), deps());
-    expect(result).toMatchObject({ status: "error", message: "Dosyanın ait olduğu dönemi seçin." });
+    expect(result).toMatchObject({ status: "error", message: "Dosyanın ait olduğu dönemi seç." });
   });
 
   it("refuses a period that is not a peer import period", async () => {
@@ -163,6 +163,6 @@ describe("savePeerUpload", () => {
       }),
     );
 
-    expect(result).toMatchObject({ status: "error", message: "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar deneyin." });
+    expect(result).toMatchObject({ status: "error", message: "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar dene." });
   });
 });

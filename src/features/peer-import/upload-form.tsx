@@ -38,9 +38,9 @@ import type { PeerPreviewState } from "./preview";
 import type { PeerSaveState } from "./save";
 
 const TEMPLATE_URL = "/aktarim/akran/sablon";
-const UPLOAD_ERROR = "Dosya yüklenemedi. Lütfen tekrar deneyin.";
-const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seçin.";
-const NO_PERIOD = "Dosyanın ait olduğu dönemi seçin.";
+const UPLOAD_ERROR = "Dosya yüklenemedi. Lütfen tekrar dene.";
+const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seç.";
+const NO_PERIOD = "Dosyanın ait olduğu dönemi seç.";
 const ISSUES_FILE_NAME = "akran-aktarim-sorunlari.csv";
 
 const PERIOD_STATUS_META: Record<
@@ -248,7 +248,7 @@ export function PeerImportUploadForm({
                       </Badge>
                     </>
                   ) : (
-                    <span className="flex-1 text-sm text-[var(--text-secondary)]">Dönem seçin</span>
+                    <span className="flex-1 text-sm text-[var(--text-secondary)]">Dönem seç</span>
                   )}
                   <ChevronDown
                     aria-hidden="true"

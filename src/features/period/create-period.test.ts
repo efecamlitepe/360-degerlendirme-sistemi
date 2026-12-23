@@ -120,8 +120,8 @@ describe("createPeriod", () => {
       ok: false,
       message: MESSAGES.invalidForm,
       fieldErrors: {
-        sprintId: ["Geçerli bir sprint seçin."],
-        teamId: ["Geçerli bir ekip seçin."],
+        sprintId: ["Geçerli bir sprint seç."],
+        teamId: ["Geçerli bir ekip seç."],
       },
     });
     expect(deps.findOpenPeriod).not.toHaveBeenCalled();
@@ -310,7 +310,7 @@ describe("createPeriod", () => {
       ok: false,
       message: MESSAGES.invalidForm,
       fieldErrors: {
-        relationGroups: ["En az bir değerlendirme ilişkisi seçin."],
+        relationGroups: ["En az bir değerlendirme ilişkisi seç."],
       },
     });
 

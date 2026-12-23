@@ -11,7 +11,7 @@ export const exampleFormSchema = z.object({
     .string({ error: "E-posta zorunludur." })
     .trim()
     .min(1, { error: "E-posta zorunludur." })
-    .pipe(z.email({ error: "Geçerli bir e-posta adresi girin." })),
+    .pipe(z.email({ error: "Geçerli bir e-posta adresi gir." })),
 });
 
 export type ExampleFormValues = z.infer<typeof exampleFormSchema>;

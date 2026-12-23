@@ -12,7 +12,7 @@ import {
 } from "@/features/results/my-comparison-view";
 
 export const metadata: Metadata = {
-  title: "Dönem Karşılaştırması",
+  title: "Karşılaştırma",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;

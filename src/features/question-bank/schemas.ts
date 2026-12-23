@@ -55,10 +55,10 @@ export const BANK_MESSAGES = {
   bodyRequired: "Soru metni zorunludur.",
   typeRequired: "Soru türü seçilmelidir.",
   competencyRequired: "Yetkinlik seçilmelidir.",
-  competencyInvalid: "Geçerli bir yetkinlik seçin.",
+  competencyInvalid: "Geçerli bir yetkinlik seç.",
   relationRequired: "En az bir ilişki seçilmelidir.",
   relationInvalid: "Geçersiz ilişki.",
-  questionInvalid: "Soru bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+  questionInvalid: "Soru bulunamadı. Sayfayı yenileyip tekrar dene.",
 } as const;
 
 /** Address of the bank list page. */

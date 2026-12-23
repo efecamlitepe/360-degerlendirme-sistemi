@@ -142,7 +142,7 @@ export type FormPanelMode = "new" | "edit";
 /** "Düzenle · Önizle · Sil" of the selected form card (054). */
 export const FORM_ACTION_LABELS = { edit: "Düzenle", preview: "Önizle", remove: "Sil" } as const;
 export const READY_FORM_EDIT_NOTE = "Değişiklik yalnız bu değerlendirmeye uygulanır; hazır form değişmez.";
-export const NO_BANK_QUESTIONS_NOTE = "Bu formun soruları soru havuzunda yok: soruları havuzdan seçin.";
+export const NO_BANK_QUESTIONS_NOTE = "Bu formun soruları soru havuzunda yok: soruları havuzdan seç.";
 export const NO_PREVIEW_LABEL = NO_COMPACT_PREVIEW_LABEL;
 
 export type StandaloneCreateViewProps = {
@@ -285,7 +285,7 @@ export function StandaloneCreateView({
         setFeedback(result);
       }
     } catch {
-      setFeedback({ type: "error", message: "Değerlendirme kaydedilemedi. Lütfen tekrar deneyin." });
+      setFeedback({ type: "error", message: "Değerlendirme kaydedilemedi. Lütfen tekrar dene." });
     } finally {
       setPending(null);
     }
@@ -313,7 +313,7 @@ export function StandaloneCreateView({
         setFeedback(result);
       }
     } catch {
-      setFeedback({ type: "error", message: "Değerlendirme kaydedilemedi. Lütfen tekrar deneyin." });
+      setFeedback({ type: "error", message: "Değerlendirme kaydedilemedi. Lütfen tekrar dene." });
     } finally {
       setPending(null);
     }
@@ -1125,9 +1125,9 @@ function AudienceCard({
             />
           </div>
           <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold text-[var(--text-secondary)]">Squad</p>
+            <p className="text-xs font-semibold text-[var(--text-secondary)]">Ekip</p>
             <ChipPicker
-              label="Squad"
+              label="Ekip"
               // Without a sprint every squad is shown, off (an older draft's choice stays visible).
               options={(state.sprintIds.length === 0 ? data.squads : squadsOfSprints(state.sprintIds, data)).map(
                 (squad) => ({ id: squad.id, label: `${squad.name} · ${squad.memberIds.length}` }),
@@ -1135,7 +1135,7 @@ function AudienceCard({
               selected={state.squadIds}
               disabled={state.sprintIds.length === 0}
               onChange={(squadIds) => onChange({ squadIds })}
-              empty={state.sprintIds.length === 0 ? "Bu dönemde squad yok." : "Seçilen sprintlerde squad yok."}
+              empty={state.sprintIds.length === 0 ? "Bu dönemde ekip yok." : "Seçilen sprintlerde ekip yok."}
             />
             {state.sprintIds.length === 0 ? (
               <p className="text-sm text-[var(--text-secondary)]">{SPRINT_FIRST_MESSAGE}</p>
@@ -1275,7 +1275,7 @@ function NameAndDatesCard({
                   className="absolute inset-x-0 top-1/2 h-11 w-full -translate-y-1/2 cursor-pointer appearance-none opacity-0"
                 >
                   <option value="" disabled>
-                    Sprint seçin
+                    Sprint seç
                   </option>
                   {data.sprints.map((sprint) => (
                     <option key={sprint.id} value={sprint.id}>
@@ -1533,7 +1533,7 @@ function PersonPicker({
           id={searchId}
           type="search"
           value={query}
-          placeholder="Ad ya da squad"
+          placeholder="Ad ya da ekip"
           className="sm:flex-1"
           onChange={(event) => setQuery(event.target.value)}
         />

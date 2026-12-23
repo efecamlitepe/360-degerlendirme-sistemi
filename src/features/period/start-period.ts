@@ -30,13 +30,13 @@ export const START_PERIOD_MESSAGES = {
   noAssignments: "Dönemde hiç atama yok. Atama yapmadan dönem başlatılamaz.",
   /** Assignments of an inventory are opened by the import, and only while it is a draft. */
   noInventoryAnswers:
-    "Dönemde aktarılmış cevap yok. Dönem başlayınca yeni katılımcı aktarılamaz; önce cevapları aktarın.",
+    "Dönemde aktarılmış cevap yok. Dönem başlayınca yeni katılımcı aktarılamaz; önce cevapları aktar.",
   changedConcurrently:
-    "Dönem başka biri tarafından değiştirildi. Sayfayı yenileyip tekrar deneyin.",
+    "Dönem başka biri tarafından değiştirildi. Sayfayı yenileyip tekrar dene.",
   triggerBlocked:
     "Dönemde puanı eksik sorular olduğu için dönem başlatılamadı.",
   notifyFailed: "Dönem başlatıldı ancak bildirim gönderilemedi.",
-  unexpected: "Dönem başlatılamadı. Lütfen tekrar deneyin.",
+  unexpected: "Dönem başlatılamadı. Lütfen tekrar dene.",
 } as const;
 
 /** Postgres error code raised by PL/pgSQL `RAISE EXCEPTION` triggers (e.g. `assert_true_false_scored`). */

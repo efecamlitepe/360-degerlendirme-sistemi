@@ -85,8 +85,8 @@ describe("parseParam", () => {
 
 describe("loadInventoryProgress", () => {
   it("returns the guard's message when the role check fails", async () => {
-    const deps = makeDeps({ authorize: async () => ({ ok: false, message: "Erişim yetkiniz yok" }) });
-    expect(await loadInventoryProgress(null, deps)).toEqual({ ok: false, message: "Erişim yetkiniz yok" });
+    const deps = makeDeps({ authorize: async () => ({ ok: false, message: "Erişim yetkin yok" }) });
+    expect(await loadInventoryProgress(null, deps)).toEqual({ ok: false, message: "Erişim yetkin yok" });
     expect(deps.listSectionProgress).not.toHaveBeenCalled();
   });
 
@@ -195,8 +195,8 @@ describe("loadMemberInventoryDetail", () => {
   });
 
   it("does not read anything when the role check fails", async () => {
-    const deps = makeDeps({ authorize: async () => ({ ok: false, message: "Erişim yetkiniz yok" }) });
-    expect(await loadMemberInventoryDetail(A, null, deps)).toEqual({ ok: false, message: "Erişim yetkiniz yok" });
+    const deps = makeDeps({ authorize: async () => ({ ok: false, message: "Erişim yetkin yok" }) });
+    expect(await loadMemberInventoryDetail(A, null, deps)).toEqual({ ok: false, message: "Erişim yetkin yok" });
     expect(deps.listSectionProgress).not.toHaveBeenCalled();
     expect(deps.recordScopeDenied).not.toHaveBeenCalled();
   });

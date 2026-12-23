@@ -483,7 +483,7 @@ function DialogCompetencyForm({
           aria-describedby={errors.type ? "dialog-competency-type-error" : undefined}
           {...register("type")}
         >
-          <option value="">Seçin</option>
+          <option value="">Seç</option>
           {COMPETENCY_TYPES.map((type) => (
             <option key={type} value={type}>
               {COMPETENCY_TYPE_LABELS[type]}

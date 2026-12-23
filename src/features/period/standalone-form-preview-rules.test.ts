@@ -114,7 +114,7 @@ describe("compactPreviewCategories", () => {
     ]);
     expect(TRUE_FALSE_QUESTION_LABEL).toBe("Doğru / Yanlış");
     expect(OPEN_QUESTION_LABEL).toBe("Açık uçlu");
-    expect(OPEN_ANSWER_PLACEHOLDER).toBe("Yanıtınızı yazın");
+    expect(OPEN_ANSWER_PLACEHOLDER).toBe("Yanıtını yaz");
   });
 
   it("gives a true/false question without option rows the two answers Doğru and Yanlış", () => {
@@ -271,10 +271,10 @@ describe("loadStandaloneFormPreview (060)", () => {
   });
 
   it("checks permission first, then the input, and keeps every relation", async () => {
-    const denied = { ...allowed(), authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) };
+    const denied = { ...allowed(), authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) };
     expect(await loadStandaloneFormPreview({ typeKey: "self", questionIds: [Q] }, denied)).toEqual({
       ok: false,
-      message: "Yetkiniz yok.",
+      message: "Yetkin yok.",
     });
     expect(denied.readQuestions).not.toHaveBeenCalled();
 
@@ -306,7 +306,7 @@ describe("loadStandaloneFormPreview (060)", () => {
     const failing = { ...allowed(), readQuestions: vi.fn(async () => Promise.reject(new Error("db"))), logError };
     expect(await loadStandaloneFormPreview({ typeKey: "self", questionIds: [Q] }, failing)).toEqual({
       ok: false,
-      message: "Önizleme yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Önizleme yüklenemedi. Lütfen tekrar dene.",
     });
     expect(logError).toHaveBeenCalled();
   });

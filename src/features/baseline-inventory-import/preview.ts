@@ -25,7 +25,7 @@ import type { InventoryImportSummary } from "./summary";
 
 type AuthorizeResult = { ok: true } | { ok: false; message: string };
 
-const GENERIC_ERROR = "Dosya işlenirken beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
+const GENERIC_ERROR = "Dosya işlenirken beklenmeyen bir hata oluştu. Lütfen tekrar dene.";
 
 // ---------------------------------------------------------------------------
 // 1. Yükleme yolu
@@ -138,7 +138,7 @@ export async function previewInventoryUpload(
     if (!preview.ok) {
       return {
         status: "error",
-        message: "Dosya aktarılamadı. Sorunları düzeltip tekrar yükleyin.",
+        message: "Dosya aktarılamadı. Sorunları düzeltip tekrar yükle.",
         issueList: toIssueListData(preview.errors),
       };
     }

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const NO_PERIODS =
   "Akran aktarımı için dönem yok. Önce kaynağı akran aktarımı olan bir dönem açılmalı ve sorular eklenmeli.";
-const LOAD_ERROR = "Dönemler yüklenemedi. Lütfen sayfayı yenileyin.";
+const LOAD_ERROR = "Dönemler yüklenemedi. Lütfen sayfayı yenile.";
 
 export default function PeerImportPage() {
   return (

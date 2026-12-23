@@ -30,10 +30,10 @@ import {
   questionUploadSchema,
 } from "./upload";
 
-const FAILED_MESSAGE = "İşlem tamamlanamadı. Biraz sonra yeniden deneyin.";
+const FAILED_MESSAGE = "İşlem tamamlanamadı. Biraz sonra yeniden dene.";
 const PERIOD_NOT_DRAFT_MESSAGE =
   "Seçilen dönem bulunamadı ya da başlamış. Sorular yalnızca taslak döneme eklenebilir.";
-const FILE_NOT_FOUND_MESSAGE = "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin.";
+const FILE_NOT_FOUND_MESSAGE = "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle.";
 
 export type QuestionUploadTicket = {
   importId: string;

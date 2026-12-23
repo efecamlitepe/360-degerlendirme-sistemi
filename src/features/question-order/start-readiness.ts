@@ -27,8 +27,8 @@ export type StartProblem = {
 
 export const START_PROBLEM_MESSAGES: Record<StartProblemKind, string> = {
   no_questions: "Dönemde hiç soru yok. Soru eklemeden dönem başlatılamaz.",
-  missing_type: "Türü formda gösterilemeyen sorular var. Bu soruları düzeltin.",
-  missing_scores: "Puanı eksik sorular var. Dönemi başlatmadan önce tüm seçeneklere puan verin.",
+  missing_type: "Türü formda gösterilemeyen sorular var. Bu soruları düzelt.",
+  missing_scores: "Puanı eksik sorular var. Dönemi başlatmadan önce tüm seçeneklere puan ver.",
   invalid_routes: "Geçersiz yönlendirmeler var. Düzeltilmeden veya kaldırılmadan dönem başlatılamaz.",
 };
 

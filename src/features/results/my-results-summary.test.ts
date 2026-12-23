@@ -61,10 +61,10 @@ describe("MyResultsListView", () => {
   it("shows the notifications with the period name, publish time and a link to the results", () => {
     const html = render({ periods, notifications });
 
-    expect(html).toContain("Sprint 2 değerlendirme sonuçlarınız yayımlandı.");
+    expect(html).toContain("Sprint 2 değerlendirme sonuçların yayımlandı.");
     expect(html).toContain("17.12.2026 14:30");
     expect(html).toContain("Önceki bildirimler");
-    expect(html).toContain("Sprint 1 değerlendirme sonuçlarınız yayımlandı.");
+    expect(html).toContain("Sprint 1 değerlendirme sonuçların yayımlandı.");
     expect(html.match(/href="\/sonuclarim\/p1"/g)).toHaveLength(2); // dönem satırı ve bildirim
     expect(html.match(/href="\/sonuclarim\/p2"/g)).toHaveLength(2);
   });
@@ -79,11 +79,11 @@ describe("MyResultsListView", () => {
   it("shows the newest score and explains a hidden score instead of showing a number", () => {
     const html = render({ periods, scores: new Map([["p2", scored(4.3)], ["p1", hidden]]) });
 
-    expect(html).toContain("Sprint 2 puanınız");
+    expect(html).toContain("Sprint 2 puanın");
     expect(html).toContain("4,3 / 5");
     expect(html).toContain(MY_PERIOD_SCORE_MESSAGES.overallHidden);
     // Tek puanla gelişim çizgisi ve ortalama gösterilmez.
-    expect(html).not.toContain("Gelişim çizginiz");
+    expect(html).not.toContain("Gelişim çizgin");
     expect(html).not.toContain("ortalaması");
   });
 
@@ -92,7 +92,7 @@ describe("MyResultsListView", () => {
     const all = render({ periods: three, scores: new Map([["p3", scored(4)], ["p2", scored(4.3)], ["p1", scored(3.9)]]) });
     const gap = render({ periods: three, scores: new Map([["p3", scored(4)], ["p2", hidden], ["p1", scored(3.9)]]) });
 
-    expect(all).toContain("Gelişim çizginiz");
+    expect(all).toContain("Gelişim çizgin");
     expect(all.match(/<line /g)).toHaveLength(2);
     expect(gap).not.toContain("<line ");
     expect(gap).toContain("Puan gösterilmiyor");
@@ -142,7 +142,7 @@ describe("MyResultsListView", () => {
   it("still lists the periods when no score could be read", () => {
     const html = render({ periods });
 
-    expect(html).not.toContain("puanınız");
+    expect(html).not.toContain("puanın");
     expect(html).toContain("Sprint 1");
   });
 });

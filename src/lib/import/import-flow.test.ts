@@ -26,7 +26,7 @@ const spec: ImportSpec<"email" | "score", Row> = {
     score: { header: "Puan", required: true },
   },
   schema: z.object({
-    email: z.email({ error: "Geçerli bir e-posta yazın." }),
+    email: z.email({ error: "Geçerli bir e-posta yaz." }),
     score: z.coerce.number().int().min(1).max(5, { error: "Puan 1–5 arasında olmalı." }),
   }),
 };

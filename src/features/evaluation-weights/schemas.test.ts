@@ -90,7 +90,7 @@ describe("evaluationWeightsSchema", () => {
       });
       expect(result.success).toBe(false);
       expect(result.error?.issues).toContainEqual(
-        expect.objectContaining({ path: ["weights", 1, "sourcePeriodId"], message: "Envanter dönemi seçin." }),
+        expect.objectContaining({ path: ["weights", 1, "sourcePeriodId"], message: "Envanter dönemi seç." }),
       );
     }
   });
@@ -127,7 +127,7 @@ describe("evaluationWeightsSchema", () => {
 
   it.each([[[]], [undefined]])("requires at least one type: %j (AC3)", (weights) => {
     expect(errors({ weights })?.fieldErrors.weights).toEqual([
-      "En az bir değerlendirme türü seçin.",
+      "En az bir değerlendirme türü seç.",
     ]);
   });
 

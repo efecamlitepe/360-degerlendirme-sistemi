@@ -73,7 +73,7 @@ export function OptionsEditor({ periodId, questionId, options }: OptionsEditorPr
       }
       setMessage(result.fieldErrors?.options?.join(" ") ?? result.message);
     } catch {
-      setMessage("Seçenekler kaydedilemedi. Lütfen tekrar deneyin.");
+      setMessage("Seçenekler kaydedilemedi. Lütfen tekrar dene.");
     }
   }
 

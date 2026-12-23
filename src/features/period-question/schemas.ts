@@ -54,14 +54,14 @@ const MESSAGES = {
   bodyRequired: "Soru metni zorunludur.",
   typeRequired: "Soru türü seçilmelidir.",
   competencyRequired: "Yetkinlik seçilmelidir.",
-  competencyInvalid: "Geçerli bir yetkinlik seçin.",
+  competencyInvalid: "Geçerli bir yetkinlik seç.",
   relationRequired: "En az bir ilişki seçilmelidir.",
   relationInvalid: "Geçersiz ilişki.",
   optionEmpty: "Seçenek boş olamaz.",
   optionDuplicate: "Bu seçenek zaten var.",
   optionReserved: `"${CANNOT_EVALUATE_LABEL}" seçeneği sistem tarafından eklenir.`,
   optionsTooFew: `En az ${MIN_OPTIONS} farklı seçenek olmalıdır.`,
-  optionIdDuplicate: "Seçenekler değişmiş. Sayfayı yenileyip tekrar deneyin.",
+  optionIdDuplicate: "Seçenekler değişmiş. Sayfayı yenileyip tekrar dene.",
 } as const;
 
 // Options are objects so react-hook-form's useFieldArray can track them.

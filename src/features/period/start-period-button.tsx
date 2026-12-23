@@ -28,7 +28,7 @@ export const START_BUTTON_MESSAGES = {
   confirmInventory:
     "Dönem başlatılınca yeni katılımcıların cevapları aktarılamaz ve iterasyonun envanter soruları değiştirilemez. Aktarılmış cevaplar düzeltilebilir.",
   blocked: "Dönem başlatılamaz:",
-  unexpected: "Dönem başlatılamadı. Lütfen tekrar deneyin.",
+  unexpected: "Dönem başlatılamadı. Lütfen tekrar dene.",
   notifyFailed: "Dönem başlatıldı ancak bildirimler gönderilemedi.",
 } as const;
 

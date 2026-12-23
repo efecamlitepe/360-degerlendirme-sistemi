@@ -14,13 +14,13 @@ import { z } from "zod";
 import type { ActionResult } from "@/lib/action-result";
 
 export const ORDER_MESSAGES = {
-  notSignedIn: "Bu işlem için giriş yapmalısınız.",
-  forbidden: "Bu işlem için yetkiniz yok.",
+  notSignedIn: "Bu işlem için giriş yapmalısın.",
+  forbidden: "Bu işlem için yetkin yok.",
   periodNotFound: "Dönem bulunamadı.",
   periodNotDraft: "Soru sırası yalnızca taslak dönemde değiştirilebilir.",
   invalid: "Sıralama bilgileri geçersiz.",
-  stale: "Sorular başka biri tarafından değiştirilmiş. Sayfayı yenileyip tekrar deneyin.",
-  saveFailed: "Sıra kaydedilemedi. Lütfen tekrar deneyin.",
+  stale: "Sorular başka biri tarafından değiştirilmiş. Sayfayı yenileyip tekrar dene.",
+  saveFailed: "Sıra kaydedilemedi. Lütfen tekrar dene.",
 } as const;
 
 export const orderInputSchema = z.object({

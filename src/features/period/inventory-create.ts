@@ -148,7 +148,7 @@ function isUnassignedDraft(row: SprintInventoryRow): boolean {
 
 export const PHASE_MESSAGES = {
   noSprint: "Dönemde sprint yok; envanter bir sprinte bağlanır.",
-  baselineDraft: "Bu sprintte başlatılmamış bir başlangıç envanteri taslağı var. Önce onu başlatın ya da silin.",
+  baselineDraft: "Bu sprintte başlatılmamış bir başlangıç envanteri taslağı var. Önce onu başlat ya da sil.",
   baselineOpen:
     "Bu sprintin başlangıç envanteri devam ediyor. Bitiş envanteri, başlangıç envanteri kapandıktan sonra oluşturulabilir.",
   both: "Bu sprintte başlangıç ve bitiş envanteri zaten var.",
@@ -266,8 +266,8 @@ export function advanceBlocker(
   stepId: InventoryCreateStepId,
   input: { questionCount: number; selected: number },
 ): string | null {
-  if (stepId === "questions" && input.questionCount === 0) return "En az bir soru seçin.";
-  if (stepId === "participants" && input.selected === 0) return "En az bir katılımcı seçin.";
+  if (stepId === "questions" && input.questionCount === 0) return "En az bir soru seç.";
+  if (stepId === "participants" && input.selected === 0) return "En az bir katılımcı seç.";
   return null;
 }
 
@@ -309,7 +309,7 @@ export function inventorySummary(
     { label: "Toplam atama", value: `${participants} atama (her katılımcı kendini)` },
     { label: "Toplam yanıt", value: `${participants * questionCount} yanıt (${participants} × ${questionCount})` },
     {
-      label: "Squad dağılımı",
+      label: "Ekip dağılımı",
       value: distribution.length === 0 ? "—" : distribution.map((share) => `${share.name}: ${share.count} kişi`).join(" · "),
     },
     { label: "Süre", value: formatScheduleRange(state) || "Seçilmedi" },
@@ -324,7 +324,7 @@ export const SEND_HINT = "Formu gönder, envanteri hemen açar ve seçili katıl
 export function draftReuseNote(plan: readonly InventoryDraftPlan[]): string | null {
   const count = plan.filter((item) => item.draftPeriodId !== undefined).length;
   if (count === 0) return null;
-  return `${count} squad için bu sprintte taslak envanter var. Formu gönderince yeni dönem açılmaz, bu taslaklar seçtiğiniz soru, kişi ve süreyle başlatılır.`;
+  return `${count} ekip için bu sprintte taslak envanter var. Formu gönderince yeni dönem açılmaz, bu taslaklar seçtiğin soru, kişi ve süreyle başlatılır.`;
 }
 
 export type UnusedDraft = SquadDraft & { squadName: string };
@@ -342,14 +342,14 @@ export function unusedDrafts(
 export function namedDrafts(data: InventoryCreateData, phase: Extract<InventoryPhase, { kind: "open" }>): UnusedDraft[] {
   return (phase.drafts ?? []).map((draft) => ({
     ...draft,
-    squadName: data.squads.find((squad) => squad.id === draft.squadId)?.name ?? "Squad",
+    squadName: data.squads.find((squad) => squad.id === draft.squadId)?.name ?? "Ekip",
   }));
 }
 
 export const LEFT_OVER_NOTE =
-  "Bu sprintin başlangıç envanteri aşağıdaki squad'larda taslak kaldı. Bitiş envanteri, bu taslaklar gönderilip kapanınca ya da silinince açılabilir.";
+  "Bu sprintin başlangıç envanteri aşağıdaki ekiplerde taslak kaldı. Bitiş envanteri, bu taslaklar gönderilip kapanınca ya da silinince açılabilir.";
 export const UNUSED_DRAFTS_NOTE =
-  "Aşağıdaki squad'lardan kimse seçilmedi, taslakları kullanılmayacak. Bitiş envanterini açabilmek için bu taslakları da göndermeniz ya da silmeniz gerekir.";
+  "Aşağıdaki ekiplerden kimse seçilmedi, taslakları kullanılmayacak. Bitiş envanterini açabilmek için bu taslakları da göndermen ya da silmen gerekir.";
 
 export type InventorySaveability =
   | { ok: true; plan: InventoryDraftPlan[] }
@@ -374,11 +374,11 @@ export function inventorySaveability(
   chosen: readonly InventoryQuestion[],
   now: Date = new Date(),
 ): InventorySaveability {
-  if (chosen.length === 0) return { ok: false, reason: "En az bir soru seçin." };
+  if (chosen.length === 0) return { ok: false, reason: "En az bir soru seç." };
   const distribution = squadDistribution(data, state.selectedIds);
-  if (distribution.length === 0) return { ok: false, reason: "En az bir katılımcı seçin." };
+  if (distribution.length === 0) return { ok: false, reason: "En az bir katılımcı seç." };
   const errors = scheduleErrors(state, now);
-  if (!isScheduleValid(errors)) return { ok: false, reason: errors.startsOn ?? errors.endsOn ?? "Süreyi kontrol edin." };
+  if (!isScheduleValid(errors)) return { ok: false, reason: errors.startsOn ?? errors.endsOn ?? "Süreyi kontrol et." };
 
   const dates = scheduleToPeriodDateTimes(state);
   return {
@@ -450,7 +450,7 @@ export interface LoadInventoryCreateDeps {
 }
 
 export const INVENTORY_CREATE_MESSAGES = {
-  unexpected: "Envanter bilgileri yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Envanter bilgileri yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export async function loadInventoryCreate(

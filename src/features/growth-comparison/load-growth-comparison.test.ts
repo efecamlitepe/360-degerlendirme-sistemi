@@ -18,8 +18,8 @@ function makeDeps(overrides: Partial<LoadGrowthDeps> = {}) {
 
 describe("loadGrowthPage", () => {
   it("reads nothing when access is denied", async () => {
-    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Erişim yetkiniz yok" })) });
-    expect(await loadGrowthPage({ tur: "sprint" }, deps)).toEqual({ ok: false, message: "Erişim yetkiniz yok" });
+    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Erişim yetkin yok" })) });
+    expect(await loadGrowthPage({ tur: "sprint" }, deps)).toEqual({ ok: false, message: "Erişim yetkin yok" });
     expect(deps.readRows).not.toHaveBeenCalled();
   });
 

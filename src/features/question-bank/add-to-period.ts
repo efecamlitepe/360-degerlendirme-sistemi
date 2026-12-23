@@ -30,15 +30,15 @@ import {
 export const MAX_QUESTIONS_PER_ADD = 50;
 
 export const ADD_TO_PERIOD_MESSAGES = {
-  selectRequired: "Eklemek için en az bir soru seçin.",
+  selectRequired: "Eklemek için en az bir soru seç.",
   tooMany: `Tek seferde en fazla ${MAX_QUESTIONS_PER_ADD} soru eklenebilir.`,
-  notFound: "Seçilen sorulardan biri havuzda bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+  notFound: "Seçilen sorulardan biri havuzda bulunamadı. Sayfayı yenileyip tekrar dene.",
   archived: (body: string) => `Arşivlenen soru döneme eklenemez: “${body}”.`,
   competencyInactive: (body: string) =>
-    `“${body}” sorusunun yetkinliği artık kullanılmıyor. Önce havuzda yetkinliğini değiştirin.`,
-  noRelations: (body: string) => `“${body}” sorusunun ilişkisi yok. Önce havuzda ilişki seçin.`,
+    `“${body}” sorusunun yetkinliği artık kullanılmıyor. Önce havuzda yetkinliğini değiştir.`,
+  noRelations: (body: string) => `“${body}” sorusunun ilişkisi yok. Önce havuzda ilişki seç.`,
   alreadyInPeriod: (body: string) => `“${body}” bu döneme zaten eklenmiş.`,
-  addFailed: "Sorular döneme eklenemedi. Lütfen tekrar deneyin.",
+  addFailed: "Sorular döneme eklenemedi. Lütfen tekrar dene.",
 } as const;
 
 export const addToPeriodSchema = z.object({

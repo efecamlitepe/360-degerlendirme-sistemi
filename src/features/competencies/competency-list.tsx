@@ -115,8 +115,8 @@ export function CompetencyList({ page }: { page: CompetencyListPage }) {
               title={isFiltered ? "Bu filtreye uyan yetkinlik yok" : "Henüz yetkinlik yok"}
               description={
                 isFiltered
-                  ? "Başka bir ad, kod ya da durum deneyin."
-                  : "Yeni yetkinlik ile ölçülecek ilk yetkinliği tanımlayın."
+                  ? "Başka bir ad, kod ya da durum dene."
+                  : "Yeni yetkinlik ile ölçülecek ilk yetkinliği tanımla."
               }
             />
           ) : (

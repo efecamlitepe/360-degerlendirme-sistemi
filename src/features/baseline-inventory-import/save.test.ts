@@ -168,10 +168,10 @@ describe("saveInventoryUpload", () => {
     const loadContext = vi.fn();
     const result = await saveInventoryUpload(
       form(),
-      deps([header], { authorize: async () => ({ ok: false, message: "Yetkiniz yok." }), loadContext }),
+      deps([header], { authorize: async () => ({ ok: false, message: "Yetkin yok." }), loadContext }),
     );
 
-    expect(result).toEqual({ status: "error", message: "Yetkiniz yok.", issueList: null });
+    expect(result).toEqual({ status: "error", message: "Yetkin yok.", issueList: null });
     expect(loadContext).not.toHaveBeenCalled();
   });
 
@@ -408,7 +408,7 @@ describe("saveInventoryUpload", () => {
     noPeriod.delete("periodId");
     expect(await saveInventoryUpload(noPeriod, deps([], { saveFile }))).toMatchObject({
       status: "error",
-      message: "Dosyanın ait olduğu dönemi seçin.",
+      message: "Dosyanın ait olduğu dönemi seç.",
     });
 
     const loadContext = vi.fn(async () => null);

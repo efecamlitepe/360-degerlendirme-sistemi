@@ -56,7 +56,7 @@ describe("StandaloneRelationCard", () => {
     const body = text(html);
     for (const [title, description] of [
       ["Öz değerlendirme", "Herkes kendini değerlendirir"],
-      ["Akran değerlendirmesi", "Aynı squad'dan en fazla 4 kişi"],
+      ["Akran değerlendirmesi", "Aynı ekipten en fazla 4 kişi"],
       ["Belirli bir kişi", "Seçtiğin kişi hakkında yanıt toplanır"],
       ["Program ya da etkinlik", "Bir kişi değil, deneyim değerlendirilir"],
     ]) {
@@ -91,7 +91,7 @@ describe("StandaloneRelationCard", () => {
     expect(html).toMatch(/aria-label="Öz değerlendirme"[^>]*>\s*<h3[^>]*>Öz değerlendirme<\/h3>/);
     expect(html).toMatch(/aria-label="Akran değerlendirmesi"[^>]*>\s*<h3[^>]*>Akran değerlendirmesi<\/h3>/);
     const body = text(html);
-    expect(body.indexOf("Ada Kaya kendini değerlendirir.")).toBeLessThan(body.indexOf("squad'ından"));
+    expect(body.indexOf("Ada Kaya kendini değerlendirir.")).toBeLessThan(body.indexOf("ekibinden"));
     expect(body).toContain("6 görev");
     expect(body).toContain("24 görev");
     expect(body).toMatch(/Toplam 30 görev\s*$/);
@@ -107,7 +107,7 @@ describe("StandaloneRelationCard", () => {
 
   it("peer: diagram, sentence and tags", () => {
     const body = text(render({ subjects: ["each_other"] }));
-    expect(body).toContain("Ada Kaya , squad'ından 4 kişiyi değerlendirir. Onu da 4 kişi değerlendirir.");
+    expect(body).toContain("Ada Kaya , ekibinden 4 kişiyi değerlendirir. Onu da 4 kişi değerlendirir.");
     expect(body).toContain("4 ekip arkadaşı");
     expect(body).toContain("24 görev");
     expect(body).toContain("Anonim");

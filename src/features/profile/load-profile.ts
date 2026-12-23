@@ -4,7 +4,7 @@ import type { ActionResult } from "@/lib/action-result";
 import type { Role } from "@/lib/auth/roles";
 
 export const PROFILE_MESSAGES = {
-  loadFailed: "Profil bilgileri yüklenemedi. Lütfen tekrar deneyin.",
+  loadFailed: "Profil bilgileri yüklenemedi. Lütfen tekrar dene.",
 } as const;
 
 export const PROFILE_ROLE_LABELS: Record<Role, string> = {

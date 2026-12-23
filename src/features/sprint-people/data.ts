@@ -28,7 +28,7 @@ import { buildPersonInventory, type PersonInventory } from "./person-inventory";
 import { pickEvaluation, type PersonTab } from "./person-view-state";
 import { buildPeriodScores, type CompetencyResultRow, type PersonPeriodScores } from "./person-scores";
 
-const LOAD_ERROR = "Kişi bilgileri yüklenemedi. Lütfen tekrar deneyin.";
+const LOAD_ERROR = "Kişi bilgileri yüklenemedi. Lütfen tekrar dene.";
 const log = logTo("sprint-people");
 
 async function authorizeProgramTeam(supabase: ReturnType<typeof lazyClient>) {

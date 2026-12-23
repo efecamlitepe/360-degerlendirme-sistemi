@@ -21,7 +21,7 @@ const OPEN_ID = "55555555-5555-4555-8555-555555555555";
 const USER_ID = "66666666-6666-4666-8666-666666666666";
 
 const allow = async () => ({ ok: true as const, userId: USER_ID });
-const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." });
+const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." });
 
 const mcRow: BankQuestionRow = {
   id: MC_ID,
@@ -158,7 +158,7 @@ describe("addBankQuestionsToPeriod", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await addBankQuestionsToPeriod(input, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.getPeriodStatus).not.toHaveBeenCalled();
   });
@@ -285,7 +285,7 @@ describe("loadBankPicker", () => {
     const listActiveBankQuestions = vi.fn();
     expect(await loadBankPicker(PERIOD_ID, { ...deps, authorize: deny, listActiveBankQuestions })).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(listActiveBankQuestions).not.toHaveBeenCalled();
 

@@ -465,7 +465,7 @@ function StandaloneDetailSection({
                 icon={<SearchX />}
                 titleAs="h3"
                 title="Filtreye uyan kişi yok"
-                description="Filtreleri değiştirin ya da temizleyin."
+                description="Filtreleri değiştir ya da temizle."
               />
             ) : (
               <Card>

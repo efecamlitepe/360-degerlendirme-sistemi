@@ -378,7 +378,7 @@ export async function loadGivenFeedback(
     console.error("Failed to load given feedback tasks", error);
     return {
       ok: false,
-      message: "Görevler yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Görevler yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

@@ -89,19 +89,19 @@ export type BankQuestionEdit = {
 export type Authorize = () => Promise<{ ok: true; userId: string } | { ok: false; message: string }>;
 
 export const QUESTION_BANK_MESSAGES = {
-  loadFailed: "Soru havuzu yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Soru havuzu yüklenemedi. Lütfen sayfayı yenile.",
   notFound: "Soru bulunamadı. Silinmiş ya da bağlantı hatalı olabilir.",
-  competencyInactive: "Seçilen yetkinlik artık kullanılmıyor. Başka bir yetkinlik seçin.",
+  competencyInactive: "Seçilen yetkinlik artık kullanılmıyor. Başka bir yetkinlik seç.",
   invalidForm: "Formda düzeltilmesi gereken alanlar var.",
-  updateFailed: "Soru kaydedilemedi. Lütfen tekrar deneyin.",
-  periodQuestionNotFound: "Dönem sorusu bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+  updateFailed: "Soru kaydedilemedi. Lütfen tekrar dene.",
+  periodQuestionNotFound: "Dönem sorusu bulunamadı. Sayfayı yenileyip tekrar dene.",
   noRelations: "Sorunun ilişkisi olmadığı için havuza kaydedilemez.",
   alreadyInBank: "Bu soru zaten havuzda.",
-  saveToBankFailed: "Soru havuza kaydedilemedi. Lütfen tekrar deneyin.",
-  alreadyArchived: "Bu soru havuzda arşivlenmiş. Arşivden çıkararak tekrar kullanabilirsiniz.",
-  archiveFailed: "Sorunun arşiv durumu değiştirilemedi. Lütfen tekrar deneyin.",
-  deleteFailed: "Soru silinemedi. Lütfen tekrar deneyin.",
-  createFailed: "Soru havuza eklenemedi. Lütfen tekrar deneyin.",
+  saveToBankFailed: "Soru havuza kaydedilemedi. Lütfen tekrar dene.",
+  alreadyArchived: "Bu soru havuzda arşivlenmiş. Arşivden çıkararak tekrar kullanabilirsin.",
+  archiveFailed: "Sorunun arşiv durumu değiştirilemedi. Lütfen tekrar dene.",
+  deleteFailed: "Soru silinemedi. Lütfen tekrar dene.",
+  createFailed: "Soru havuza eklenemedi. Lütfen tekrar dene.",
 } as const;
 
 // ---------------------------------------------------------------------------

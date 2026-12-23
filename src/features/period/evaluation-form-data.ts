@@ -52,7 +52,7 @@ export type EvaluationFormResult = ActionResult<EvaluationFormView> | Evaluation
 
 export const EVALUATION_FORM_MESSAGES = {
   notFound: "Değerlendirme bulunamadı.",
-  unexpected: "Değerlendirme formu yüklenemedi. Lütfen tekrar deneyin.",
+  unexpected: "Değerlendirme formu yüklenemedi. Lütfen tekrar dene.",
 } as const;
 
 export const UNKNOWN_RATEE_NAME = "Bilinmeyen katılımcı";

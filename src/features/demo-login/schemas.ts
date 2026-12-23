@@ -4,11 +4,11 @@ import { z } from "zod";
 import { ROLES } from "@/lib/auth/roles";
 
 export const DEMO_LOGIN_MESSAGES = {
-  disabled: "Demo giriş şu an kapalı. Kendi e-posta adresinizle giriş yapın.",
-  invalidRole: "Geçersiz rol seçildi. Listedeki rollerden birini seçin.",
-  notConfigured: "Bu rol için demo hesabı tanımlı değil. Durumu ekibe bildirin.",
-  signInFailed: "Demo hesabıyla giriş yapılamadı. Durumu ekibe bildirin.",
-  roleMismatch: "Demo hesabının rolü seçilen rolle uyuşmuyor. Durumu ekibe bildirin.",
+  disabled: "Demo giriş şu an kapalı. Kendi e-posta adresinle giriş yap.",
+  invalidRole: "Geçersiz rol seçildi. Listedeki rollerden birini seç.",
+  notConfigured: "Bu rol için demo hesabı tanımlı değil. Durumu ekibe bildir.",
+  signInFailed: "Demo hesabıyla giriş yapılamadı. Durumu ekibe bildir.",
+  roleMismatch: "Demo hesabının rolü seçilen rolle uyuşmuyor. Durumu ekibe bildir.",
 } as const;
 
 export const demoLoginRoleSchema = z.enum(ROLES, {

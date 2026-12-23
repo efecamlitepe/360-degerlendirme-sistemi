@@ -284,7 +284,7 @@ describe("loadIterationCompletion", () => {
   it("returns a Turkish message on a read error", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const result = await loadIterationCompletion("8", deps({ fetchPeriods: async () => Promise.reject(new Error("db")) }));
-    expect(result).toEqual({ ok: false, message: "Tamamlama oranı yüklenemedi. Lütfen tekrar deneyin." });
+    expect(result).toEqual({ ok: false, message: "Tamamlama oranı yüklenemedi. Lütfen tekrar dene." });
   });
 });
 

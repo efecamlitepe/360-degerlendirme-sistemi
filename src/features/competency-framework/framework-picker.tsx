@@ -39,7 +39,7 @@ export function FrameworkPicker({ periodId, picker }: { periodId: string; picker
           setFeedback({ type: "error", message: result.message });
         }
       } catch {
-        setFeedback({ type: "error", message: "Ölçütler döneme eklenemedi. Lütfen tekrar deneyin." });
+        setFeedback({ type: "error", message: "Ölçütler döneme eklenemedi. Lütfen tekrar dene." });
       }
     });
   }

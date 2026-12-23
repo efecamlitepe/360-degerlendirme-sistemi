@@ -66,8 +66,8 @@ export function parseInventoryOptions(value: string, kind: AnswerKind): Question
   if (kind === "open_ended") return parts.length > 0 ? "Açık uçlu soruda seçenek yazılmaz." : [];
   if (parts.length < 2) {
     return kind === "single_scored"
-      ? "En az 2 seçenek yazın. Biçim: Seçenek=Puan; Seçenek=Puan."
-      : "En az 2 seçenek yazın. Biçim: Seçenek; Seçenek.";
+      ? "En az 2 seçenek yaz. Biçim: Seçenek=Puan; Seçenek=Puan."
+      : "En az 2 seçenek yaz. Biçim: Seçenek; Seçenek.";
   }
   const options: QuestionInput["options"] = [];
   for (const part of parts) {

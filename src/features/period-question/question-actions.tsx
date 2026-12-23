@@ -46,7 +46,7 @@ export function QuestionActions({ periodId, question, competencies, children }: 
       // On success the page reloads its data and this question disappears.
       if (!result.ok) setMessage(result.message);
     } catch {
-      setMessage("Soru kaldırılamadı. Lütfen tekrar deneyin.");
+      setMessage("Soru kaldırılamadı. Lütfen tekrar dene.");
     } finally {
       setRemoving(false);
       setMode("view");

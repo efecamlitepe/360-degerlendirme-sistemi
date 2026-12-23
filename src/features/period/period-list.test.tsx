@@ -278,7 +278,7 @@ describe("squad cards of a sprint (026 EK 1, on the sprint page since 038 EK 2)"
     expect(html).toContain("8 / 14");
     // Mentor row holds both directions: 1 / 4 + 0 / 2.
     expect(html).toContain("1 / 6");
-    const rowOrder = ["İlerleme anketi", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Squad lead ↔ katılımcı", "Mentor ↔ katılımcı"].map(
+    const rowOrder = ["İlerleme anketi", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Ekip lideri ↔ katılımcı", "Mentor ↔ katılımcı"].map(
       (text) => html.indexOf(text),
     );
     expect(rowOrder.every((index) => index > -1)).toBe(true);

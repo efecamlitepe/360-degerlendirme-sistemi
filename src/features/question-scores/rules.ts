@@ -24,7 +24,7 @@ export function checkScoringEditable(periodStatus: string): RuleResult {
 // without a database. Starting a period is not written yet; call this there.
 
 export const MISSING_SCORES_MESSAGE =
-  "Puanı eksik sorular var. Dönemi başlatmadan önce tüm seçeneklere puan verin.";
+  "Puanı eksik sorular var. Dönemi başlatmadan önce tüm seçeneklere puan ver.";
 
 export type QuestionScoreState = {
   id: string;

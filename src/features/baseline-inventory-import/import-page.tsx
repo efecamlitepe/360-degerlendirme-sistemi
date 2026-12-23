@@ -13,7 +13,7 @@ import { loadInventoryPeriods, loadRecentInventoryImports } from "./load-context
 import { INVENTORY_CONFIG, type InventoryKind } from "./schemas";
 import { InventoryUploadForm } from "./upload-form";
 
-const LOAD_ERROR = "Dönemler yüklenemedi. Lütfen sayfayı yenileyin.";
+const LOAD_ERROR = "Dönemler yüklenemedi. Lütfen sayfayı yenile.";
 
 type InventoryImportPageProps = {
   kind: InventoryKind;

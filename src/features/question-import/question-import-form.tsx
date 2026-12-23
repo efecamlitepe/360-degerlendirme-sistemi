@@ -44,8 +44,8 @@ import type { QuestionSaveSummary } from "./save";
 import { buildQuestionTemplateCsv, QUESTION_TEMPLATE_FILE_NAME } from "./template";
 import { questionUploadSchema } from "./upload";
 
-const UPLOAD_FAILED_MESSAGE = "Dosya yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.";
-const SAVE_FAILED_MESSAGE = "Sorular kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.";
+const UPLOAD_FAILED_MESSAGE = "Dosya yüklenemedi. Bağlantını kontrol edip yeniden dene.";
+const SAVE_FAILED_MESSAGE = "Sorular kaydedilemedi. Bağlantını kontrol edip yeniden dene.";
 
 /** What the next steps need to know about the uploaded file. */
 type UploadedFile = {
@@ -78,7 +78,7 @@ export function QuestionImportForm({ periods, exampleCompetency }: QuestionImpor
         <BackLink href="/soru-havuzu">Soru havuzuna dön</BackLink>
         <PageHeader
           title="Toplu Soru Yükleme"
-          description="Soruları şablondaki sütunlarla bir CSV ya da Excel dosyasına yazın. Dosya kontrol edilir, eklenmeden önce önizlemesini görürsünüz."
+          description="Soruları şablondaki sütunlarla bir CSV ya da Excel dosyasına yaz. Dosya kontrol edilir, eklenmeden önce önizlemesini görürsün."
         />
       </div>
 
@@ -169,7 +169,7 @@ function ChooseStep({ periods, exampleCompetency, onPreview }: ChooseStepProps) 
     if (!checked.success || !file) {
       const issue = checked.success ? undefined : checked.error.issues[0];
       if (issue?.path[0] === "periodId") setFormError(issue.message);
-      else setFileError(issue?.message ?? "Bir dosya seçin.");
+      else setFileError(issue?.message ?? "Bir dosya seç.");
       return;
     }
 
@@ -276,7 +276,7 @@ function ChooseStep({ periods, exampleCompetency, onPreview }: ChooseStepProps) 
               <div>
                 <p className="text-sm font-semibold text-[var(--text-primary)]">Örnek şablon</p>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Sütun başlıklarını görmek için CSV şablonunu indirin.
+                  Sütun başlıklarını görmek için CSV şablonunu indir.
                 </p>
               </div>
               <Button type="button" variant="outline" size="sm" onClick={downloadTemplate}>
@@ -463,12 +463,12 @@ function PreviewStep({ file, view, onRestart, onSaved }: PreviewStepProps) {
 
         {view.addCount === 0 ? (
           <Message tone="error">
-            Eklenebilecek soru yok. Aşağıdaki sorunları dosyada düzeltip yeniden yükleyin.
+            Eklenebilecek soru yok. Aşağıdaki sorunları dosyada düzeltip yeniden yükle.
           </Message>
         ) : view.issues.totalCount > 0 ? (
           <Message tone="warning">
-            {view.addCount} soru eklenebilir. Sorunlu satırlar eklenmez; isterseniz dosyayı düzeltip yeniden
-            yükleyin.
+            {view.addCount} soru eklenebilir. Sorunlu satırlar eklenmez; istersen dosyayı düzeltip yeniden
+            yükle.
           </Message>
         ) : (
           <Message tone="success">Dosyada sorun yok. {view.addCount} soru eklenmeye hazır.</Message>
@@ -563,13 +563,13 @@ function DoneStep({ file, summary, onRestart }: DoneStepProps) {
         <Message tone="success">
           {summary.added} soru {target} eklendi.
           {file.periodId !== "" && summary.addedToBank > 0
-            ? ` ${summary.addedToBank} soru soru havuzuna da kaydedildi.`
+            ? ` ${summary.addedToBank} soru, soru havuzuna da kaydedildi.`
             : ""}
         </Message>
         {notAdded > 0 && (
           <Message tone="info">
             {notAdded} satır eklenmedi ({summary.failedRows} hatalı, {summary.skippedRows} tekrar). Düzeltip
-            yalnızca o satırları yeniden yükleyebilirsiniz.
+            yalnızca o satırları yeniden yükleyebilirsin.
           </Message>
         )}
       </CardContent>

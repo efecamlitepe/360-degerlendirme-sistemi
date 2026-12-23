@@ -13,7 +13,7 @@ import { PAST_PERIOD_PARAM } from "@/features/evaluation/past-periods";
 import { getCurrentRole } from "@/lib/auth/guard";
 
 export const metadata: Metadata = {
-  title: "Değerlendirme Görevlerim",
+  title: "Değerlendirmelerim",
 };
 
 export default function AssignedEvaluationsPage({ searchParams }: PageProps<"/degerlendirmelerim">) {

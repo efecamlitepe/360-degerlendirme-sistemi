@@ -154,7 +154,7 @@ describe("nextInventory", () => {
     hasAssignments,
   });
 
-  it("goes on with drafts nobody is assigned to (Ana Envanter of the standalone screen)", () => {
+  it("goes on with drafts nobody is assigned to (Ana envanter of the standalone screen)", () => {
     const drafts = [row("baseline_inventory", "draft", false, 1), row("baseline_inventory", "draft", false, 3)];
     expect(nextInventory(drafts)).toEqual({
       source: "baseline_inventory",
@@ -179,7 +179,7 @@ describe("nextInventory", () => {
     const saveability = inventorySaveability(d, d.phase as OpenPhase, initialInventoryState(d, NOW), QUESTIONS.slice(0, 1), NOW);
     if (!saveability.ok) throw new Error(saveability.reason);
     expect(saveability.plan.map((item) => [item.squadId, item.draftPeriodId])).toEqual([[1, undefined], [3, "p3"]]);
-    expect(draftReuseNote(saveability.plan)).toContain("1 squad için bu sprintte taslak envanter var.");
+    expect(draftReuseNote(saveability.plan)).toContain("1 ekip için bu sprintte taslak envanter var.");
     expect(draftReuseNote(saveability.plan.slice(0, 1))).toBeNull();
   });
 
@@ -215,9 +215,9 @@ describe("steps", () => {
   const input = { questionCount: 53, selected: 3 };
 
   it("blocks İleri without questions or participants", () => {
-    expect(advanceBlocker("questions", { ...input, questionCount: 0 })).toBe("En az bir soru seçin.");
+    expect(advanceBlocker("questions", { ...input, questionCount: 0 })).toBe("En az bir soru seç.");
     expect(advanceBlocker("questions", input)).toBeNull();
-    expect(advanceBlocker("participants", { ...input, selected: 0 })).toBe("En az bir katılımcı seçin.");
+    expect(advanceBlocker("participants", { ...input, selected: 0 })).toBe("En az bir katılımcı seç.");
     expect(advanceBlocker("participants", input)).toBeNull();
   });
 
@@ -243,7 +243,7 @@ describe("summary and saving", () => {
       { label: "Katılımcı", value: "3 kişi" },
       { label: "Toplam atama", value: "3 atama (her katılımcı kendini)" },
       { label: "Toplam yanıt", value: "159 yanıt (3 × 53)" },
-      { label: "Squad dağılımı", value: "Divizyon Günlüğü: 2 kişi · Marketplace: 1 kişi" },
+      { label: "Ekip dağılımı", value: "Divizyon Günlüğü: 2 kişi · Marketplace: 1 kişi" },
       { label: "Süre", value: "1 Oca – 4 Oca" },
     ]);
   });
@@ -280,8 +280,8 @@ describe("summary and saving", () => {
 
   it("refuses without questions, people or valid dates", () => {
     const check = (change: object, questions = picked) => inventorySaveability(data(), BASELINE, { ...state, ...change }, questions, NOW);
-    expect(check({}, [])).toEqual({ ok: false, reason: "En az bir soru seçin." });
-    expect(check({ selectedIds: [] })).toEqual({ ok: false, reason: "En az bir katılımcı seçin." });
+    expect(check({}, [])).toEqual({ ok: false, reason: "En az bir soru seç." });
+    expect(check({ selectedIds: [] })).toEqual({ ok: false, reason: "En az bir katılımcı seç." });
     expect(check({ endsOn: "2026-12-01" })).toEqual({ ok: false, reason: "Bitiş, açılıştan sonra olmalıdır." });
   });
 });
@@ -310,8 +310,8 @@ describe("routing and loading", () => {
   }
 
   it("checks the role before reading anything", async () => {
-    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) });
-    expect(await loadInventoryCreate(d, undefined)).toEqual({ ok: false, message: "Yetkiniz yok." });
+    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) });
+    expect(await loadInventoryCreate(d, undefined)).toEqual({ ok: false, message: "Yetkin yok." });
     expect(d.listIterations).not.toHaveBeenCalled();
   });
 
@@ -380,7 +380,7 @@ describe("routing and loading", () => {
   it("gives a generic message on errors", async () => {
     const logError = vi.fn();
     const result = await loadInventoryCreate(deps({ listSprints: vi.fn(async () => Promise.reject(new Error("db"))), logError }), 8, NOW);
-    expect(result).toEqual({ ok: false, message: "Envanter bilgileri yüklenemedi. Lütfen sayfayı yenileyin." });
+    expect(result).toEqual({ ok: false, message: "Envanter bilgileri yüklenemedi. Lütfen sayfayı yenile." });
     expect(logError).toHaveBeenCalled();
   });
 });

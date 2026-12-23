@@ -61,7 +61,7 @@ async function NewInventoryQuestionContent({
             <EmptyState
               icon={<ListChecksIcon />}
               title="Dönem seçilmedi"
-              description="Sorunun ekleneceği dönemi seçin."
+              description="Sorunun ekleneceği dönemi seç."
             />
           ) : (
             <InventoryQuestionForm

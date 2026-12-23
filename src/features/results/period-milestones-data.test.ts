@@ -75,12 +75,12 @@ describe("getIterationMilestones (Efe, 21 Ara)", () => {
 
     const stages = await getIterationMilestones(97, ["p1", "p2"]);
     expect(stages.map((stage) => [stage.title, stage.startsOn, stage.endsOn])).toEqual([
-      ["Ana Envanter", "2026-12-01", null],
+      ["Ana envanter", "2026-12-01", null],
       ["1. iterasyon", "2026-12-01", "2026-12-03"],
       ["Sprint geliştirme", "2026-12-03", "2026-12-24"],
       ["Showcase", "2026-12-25", null],
       ["Değerlendirmeler", "2026-12-01", "2027-01-10"],
-      ["Ana Envanter", "2027-01-10", null],
+      ["Ana envanter", "2027-01-10", null],
     ]);
     expect(calls["ortak.iterations"]).toContain("eq id 97");
     expect(calls["ortak.sprints"]).toContain("eq iteration_id 97");
@@ -124,7 +124,7 @@ describe("getIterationMilestones (Efe, 21 Ara)", () => {
     signedIn(fakeClient({ ...RESPONSES, "ortak.iterations": { data: null, error: null } }).client);
     await expect(getIterationMilestones(97, ["p1"])).resolves.toEqual([]);
 
-    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkiniz yok" } as AuthResult);
+    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkin yok" } as AuthResult);
     await expect(getIterationMilestones(97, ["p1"])).resolves.toEqual([]);
   });
 

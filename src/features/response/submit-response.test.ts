@@ -103,11 +103,11 @@ describe("submitResponse (AC5)", () => {
 
   it("stops when the session or role check fails", async () => {
     const deps = makeDeps({
-      authorize: vi.fn(async () => ({ ok: false as const, message: "Oturum açmanız gerekiyor." })),
+      authorize: vi.fn(async () => ({ ok: false as const, message: "Oturum açman gerekiyor." })),
     });
     expect(await submitResponse(openEnded("x"), deps)).toEqual({
       ok: false,
-      message: "Oturum açmanız gerekiyor.",
+      message: "Oturum açman gerekiyor.",
     });
     expect(deps.getQuestion).not.toHaveBeenCalled();
   });

@@ -145,7 +145,7 @@ export const CHOICE_QUESTION_LABEL = "Çoktan seçmeli";
 export const TRUE_FALSE_QUESTION_LABEL = "Doğru / Yanlış";
 /** The label of an open ended row (062). */
 export const OPEN_QUESTION_LABEL = "Açık uçlu";
-export const OPEN_ANSWER_PLACEHOLDER = "Yanıtınızı yazın";
+export const OPEN_ANSWER_PLACEHOLDER = "Yanıtını yaz";
 
 /**
  * A clicked answer: a scale point, "Değerlendiremiyorum", a multiple choice or true/false option

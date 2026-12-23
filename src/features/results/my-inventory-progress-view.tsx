@@ -125,7 +125,7 @@ function ProgressContent({ progress }: { progress: MyInventoryProgress }) {
         </CardHeader>
         <CardContent>
           <ScorePairChart
-            label="Bölüm bazında başlangıç ve bitiş envanteri puanlarınız; ayrıntılar aşağıdaki tabloda"
+            label="Bölüm bazında başlangıç ve bitiş envanteri puanların; ayrıntılar aşağıdaki tabloda"
             rows={progress.sections.map((cell) => ({
               name: cell.section,
               baseline: cell.baseline,
@@ -201,7 +201,7 @@ function SectionTable({ sections }: { sections: readonly MemberSectionCell[] }) 
         olarak gösterilir. Eksik ya da karşılaştırılamayan bölümde fark hesaplanmaz.
       </p>
       <Table>
-        <TableCaption className="sr-only">Bölüm bazında envanter puanlarınız ve farkları</TableCaption>
+        <TableCaption className="sr-only">Bölüm bazında envanter puanların ve farkları</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead scope="col">Bölüm</TableHead>
@@ -277,7 +277,7 @@ function AnswerChanges({ answers }: { answers: readonly AnswerChange[] }) {
     <section aria-labelledby="inventory-answer-changes" className="flex flex-col gap-3">
       <h2 id="inventory-answer-changes">Cevap değişimleri</h2>
       <p className="text-sm text-[var(--text-secondary)]">
-        Puanlanmayan envanter sorularında başlangıç ve bitiş cevabınız. Bu cevaplar puana girmez.
+        Puanlanmayan envanter sorularında başlangıç ve bitiş cevabın. Bu cevaplar puana girmez.
       </p>
       {answers.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">Bu envanterde puanlanmayan soru yok.</p>

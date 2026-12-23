@@ -21,7 +21,7 @@ export const EXTEND_PERIOD_MESSAGES = {
   notFound: "Dönem bulunamadı.",
   notActive: "Yalnızca açık durumundaki dönemlerin süresi uzatılabilir.",
   endsAtRequired: "Yeni bitiş tarihi zorunludur.",
-  endsAtInvalid: "Geçerli bir tarih ve saat girin.",
+  endsAtInvalid: "Geçerli bir tarih ve saat gir.",
   mustBeAfterCurrent:
     "Yeni bitiş tarihi mevcut bitiş tarihinden ileri olmalıdır.",
   mustBeAfterNow: "Yeni bitiş şu andan sonra olmalı.",
@@ -30,13 +30,13 @@ export const EXTEND_PERIOD_MESSAGES = {
   alreadyAtLimit:
     "Bu dönem ilk bitiş tarihinden itibaren en fazla 2 iş günü uzatma sınırına ulaştı.",
   changedConcurrently:
-    "Dönem başka biri tarafından değiştirildi. Sayfayı yenileyip tekrar deneyin.",
+    "Dönem başka biri tarafından değiştirildi. Sayfayı yenileyip tekrar dene.",
   notificationsFailed:
     "Dönem süresi uzatıldı ancak bildirimler gönderilemedi.",
   auditFailed: "Dönem süresi uzatıldı ancak denetim kaydı yazılamadı.",
   auditAndNotificationsFailed:
     "Dönem süresi uzatıldı ancak denetim kaydı ve bildirimler tamamlanamadı.",
-  unexpected: "Dönem süresi uzatılamadı. Lütfen tekrar deneyin.",
+  unexpected: "Dönem süresi uzatılamadı. Lütfen tekrar dene.",
 } as const;
 
 /** Latest permissible end timestamp (`original_ends_at` + 2 Istanbul business days). */

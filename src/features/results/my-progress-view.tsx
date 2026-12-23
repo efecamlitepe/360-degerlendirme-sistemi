@@ -37,8 +37,8 @@ export const PROGRESS_RELATION_PARAM = "iliski";
 
 export const PROGRESS_MESSAGES = {
   notEnoughPeriods: "Gelişimi görmek için en az iki yayımlanmış dönem gerekir.",
-  selectTwo: "Karşılaştırma için en az iki dönem seçin.",
-  tooMany: `En fazla ${MAX_PROGRESS_PERIODS} dönem seçebilirsiniz.`,
+  selectTwo: "Karşılaştırma için en az iki dönem seç.",
+  tooMany: `En fazla ${MAX_PROGRESS_PERIODS} dönem seçebilirsin.`,
 } as const;
 
 export function MyProgressView({ data }: { data: MyProgressPageData }) {
@@ -55,7 +55,7 @@ export function MyProgressView({ data }: { data: MyProgressPageData }) {
         <EmptyState
           icon={<TrendingUp />}
           title={PROGRESS_MESSAGES.notEnoughPeriods}
-          description="İkinci dönemin sonuçları yayımlandığında gelişiminizi burada görebilirsiniz."
+          description="İkinci dönemin sonuçları yayımlandığında gelişimini burada görebilirsin."
         />
       ) : (
         <>
@@ -82,7 +82,7 @@ function SelectionForm({ data }: { data: MyProgressPageData }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle as="h2">Dönem ve ilişki seçin</CardTitle>
+        <CardTitle as="h2">Dönem ve ilişki seç</CardTitle>
       </CardHeader>
       <CardContent>
         {/* key: a new selection from the server resets the uncontrolled fields. */}

@@ -29,7 +29,7 @@ describe("questionUploadSchema", () => {
 
   it("rejects a missing file, a wrong type and a big file", () => {
     expect(messages({ periodId: "", fileName: "", fileSize: 0 })).toEqual([
-      ["fileName", "Bir dosya seçin."],
+      ["fileName", "Bir dosya seç."],
       ["fileName", "Yalnızca .csv ve .xlsx dosyaları yüklenebilir."],
       ["fileSize", "Dosya boş."],
     ]);
@@ -41,7 +41,7 @@ describe("questionUploadSchema", () => {
 
   it("rejects a period that is not an id", () => {
     expect(messages({ periodId: "1; drop", fileName: "s.csv", fileSize: 1 })).toEqual([
-      ["periodId", "Geçerli bir dönem seçin."],
+      ["periodId", "Geçerli bir dönem seç."],
     ]);
   });
 });

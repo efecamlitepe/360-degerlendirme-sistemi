@@ -89,9 +89,9 @@ describe("saveQuestionImport", () => {
   });
 
   it("checks permission before anything else", async () => {
-    const deps = fakeDeps({ authorize: async () => ({ ok: false, message: "Bu işlem için yetkiniz yok." }) });
+    const deps = fakeDeps({ authorize: async () => ({ ok: false, message: "Bu işlem için yetkin yok." }) });
 
-    expect(await saveQuestionImport(request, deps)).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(await saveQuestionImport(request, deps)).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(deps.downloadFile).not.toHaveBeenCalled();
   });
 

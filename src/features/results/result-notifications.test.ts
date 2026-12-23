@@ -37,15 +37,15 @@ describe("loadResultNotifications (CU-z8r3fedfq7)", () => {
         {
           id: "n2",
           periodId: "p2",
-          title: "Sprint 2 değerlendirme sonuçlarınız yayımlandı.",
-          description: "Sonuçlarınızı inceleyebilirsiniz.",
+          title: "Sprint 2 değerlendirme sonuçların yayımlandı.",
+          description: "Sonuçlarını inceleyebilirsin.",
           createdAt: "2026-12-17T11:30:00Z",
         },
         {
           id: "n1",
           periodId: "p1",
-          title: "Sprint 1 değerlendirme sonuçlarınız yayımlandı.",
-          description: "Sonuçlarınızı inceleyebilirsiniz.",
+          title: "Sprint 1 değerlendirme sonuçların yayımlandı.",
+          description: "Sonuçlarını inceleyebilirsin.",
           createdAt: "2026-12-03T07:00:00Z",
         },
       ],
@@ -63,8 +63,8 @@ describe("loadResultNotifications (CU-z8r3fedfq7)", () => {
     const result = await loadResultNotifications(PERIODS, deps);
 
     expect(result.ok && result.data.map((item) => [item.id, item.title, item.description])).toEqual([
-      ["n3", "Sprint 2 değerlendirme sonuçlarınız yeniden yayımlandı.", "Güncel sonuçlarınızı inceleyebilirsiniz."],
-      ["n2", "Sprint 1 değerlendirme sonuçlarınız yayımlandı.", "Sonuçlarınızı inceleyebilirsiniz."],
+      ["n3", "Sprint 2 değerlendirme sonuçların yeniden yayımlandı.", "Güncel sonuçlarını inceleyebilirsin."],
+      ["n2", "Sprint 1 değerlendirme sonuçların yayımlandı.", "Sonuçlarını inceleyebilirsin."],
     ]);
   });
 

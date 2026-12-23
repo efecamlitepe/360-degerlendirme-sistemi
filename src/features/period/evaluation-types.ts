@@ -90,7 +90,7 @@ export const EVALUATION_TYPES = [
   {
     key: "lead",
     label: "Lead",
-    description: "Squad lead ↔ katılımcı",
+    description: "Ekip lideri ↔ katılımcı",
     icon: Flag,
     iconClass: "bg-[color-mix(in_srgb,var(--type-lead)_16%,transparent)] text-[var(--type-lead)]",
     raterTypes: ["lead", "member_to_lead"],

@@ -53,8 +53,8 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
         <h1 className="text-h2">{email ? "Kodu Girin" : "Giriş Yap"}</h1>
         <CardDescription>
           {email
-            ? `${email} adresine gönderilen ${OTP_LENGTH} haneli kodu girin.`
-            : `E-postanıza ${OTP_LENGTH} haneli bir kod göndereceğiz.`}
+            ? `${email} adresine gönderilen ${OTP_LENGTH} haneli kodu gir.`
+            : `E-postana ${OTP_LENGTH} haneli bir kod göndereceğiz.`}
         </CardDescription>
       </CardHeader>
       {email ? (

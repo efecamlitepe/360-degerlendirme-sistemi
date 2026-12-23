@@ -62,7 +62,7 @@ export type PeerImportSummary = {
 
 export const RESULTS_PUBLISHED = "Bu dönemin sonuçları yayımlanmış; cevap aktarılamaz.";
 export const PERIOD_NOT_DRAFT =
-  "Dönem taslak durumda olmadığı için yeni değerlendirme görevi açılamaz. Dönemi taslağa alın ya da dosyada yalnızca görevi açılmış değerlendirmeler olsun.";
+  "Dönem taslak durumda olmadığı için yeni değerlendirme görevi açılamaz. Dönemi taslağa al ya da dosyada yalnızca görevi açılmış değerlendirmeler olsun.";
 
 export function peerSpec(context: Pick<PeerImportContext, "participants" | "items">): ImportSpec<string, PeerRow> {
   return {
@@ -200,7 +200,7 @@ export function peerRowIssues(
     if (!completed.has(key)) {
       rows.push({ ...row, action: "create" });
     } else if (mode === "skip") {
-      warnings.push(warning(row.rowNumber, "Bu değerlendirme zaten kayıtlı; seçiminize göre satır atlandı."));
+      warnings.push(warning(row.rowNumber, "Bu değerlendirme zaten kayıtlı; seçimine göre satır atlandı."));
     } else {
       rows.push({ ...row, action: "update" });
     }

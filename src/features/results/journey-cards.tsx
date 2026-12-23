@@ -101,7 +101,7 @@ export function SelfOthersCard({ periods }: { periods: readonly JourneyPeriod[] 
   return (
     <Card className="min-w-0">
       <ChartHeader
-        title="Kendini görüşün ve çevrenin görüşü"
+        title="Kendini görüş ve çevrenin görüşü"
         description="Çizgiler yaklaştıkça kendini çevrenin gördüğü gibi görüyorsun."
       >
         <MetricSelect periods={periods} value={metric} onChange={setMetric} />

@@ -202,7 +202,7 @@ export async function loadAssignedEvaluations(
     console.error("Failed to load assigned evaluations", error);
     return {
       ok: false,
-      message: "Değerlendirme görevleri yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Değerlendirme görevleri yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

@@ -293,7 +293,7 @@ export function buildPeerComparison(input: {
   const warnings: string[] = [];
   if (anyRaterCountDiffers) {
     warnings.push(
-      "Seçilen iki dönem arasında bazı yetkinliklerde değerlendirici sayısı farklıdır; farkları bu bilgiyle yorumlayın.",
+      "Seçilen iki dönem arasında bazı yetkinliklerde değerlendirici sayısı farklıdır; farkları bu bilgiyle yorumla.",
     );
   }
   if (anyQuestionSetDiffers) {
@@ -503,7 +503,7 @@ export async function loadPeerComparison(
     deps.logError?.(error);
     return {
       ok: false,
-      message: "Akran karşılaştırması yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Akran karşılaştırması yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

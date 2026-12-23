@@ -76,7 +76,7 @@ describe("questionFormSchema", () => {
 
   it("rejects a competency id that is not a uuid", () => {
     expect(errorsOf(valid({ competencyId: "abc" })).competencyId).toEqual([
-      "Geçerli bir yetkinlik seçin.",
+      "Geçerli bir yetkinlik seç.",
     ]);
   });
 

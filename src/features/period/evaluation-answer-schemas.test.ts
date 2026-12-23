@@ -44,7 +44,7 @@ const openEndedQuestion: EvaluationQuestion = {
   id: "q-open",
   position: 4,
   question_type: "open_ended",
-  body: "Eklemek istediğiniz görüşler nelerdir?",
+  body: "Eklemek istediğin görüşler nelerdir?",
   options: [],
 };
 

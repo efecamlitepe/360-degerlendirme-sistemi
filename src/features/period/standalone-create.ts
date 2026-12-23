@@ -49,7 +49,7 @@ export function isStandaloneCreateRequest(params: SearchParams): boolean {
 export const STANDALONE_TYPE_FORMS = [
   { raterType: "progress_survey", name: "İlerleme anketi", description: "Sprint ilerlemesini sorar" },
   { raterType: "self", name: "Öz değerlendirme", description: "Kişi kendini değerlendirir" },
-  { raterType: "teammate", name: "Akran değerlendirmesi", description: "Squad arkadaşları birbirini değerlendirir" },
+  { raterType: "teammate", name: "Akran değerlendirmesi", description: "Ekip arkadaşları birbirini değerlendirir" },
   { raterType: "lead", name: "Lead değerlendirmesi", description: "Lead üyeyi değerlendirir" },
   { raterType: "technical_lead", name: "Teknik değerlendirme", description: "Teknik liderlik üyeyi değerlendirir" },
   { raterType: "mentor", name: "Mentor değerlendirmesi", description: "Mentor üyeyi değerlendirir" },
@@ -76,9 +76,9 @@ export const CUSTOM_FORM_DESCRIPTION = "Özel form";
 export const CUSTOM_FORM_NAME_MAX_LENGTH = 120;
 
 export const CUSTOM_FORM_MESSAGES = {
-  nameRequired: "Form adını yazın.",
+  nameRequired: "Form adını yaz.",
   nameTooLong: `Form adı en fazla ${CUSTOM_FORM_NAME_MAX_LENGTH} karakter olabilir.`,
-  questionsRequired: "Soru havuzundan en az bir soru seçin.",
+  questionsRequired: "Soru havuzundan en az bir soru seç.",
   tooManyQuestions: `Bir forma en fazla ${MAX_SELECTED_QUESTIONS} soru eklenebilir.`,
   nameTaken: "Bu adda bir form zaten var.",
 } as const;
@@ -212,7 +212,7 @@ export type AudienceMode = (typeof AUDIENCE_MODES)[number];
 
 export const AUDIENCE_MODE_LABELS: Record<AudienceMode, string> = {
   sprint: "Sprint seç",
-  squad: "Squad seç",
+  squad: "Ekip seç",
   person: "Kişi seç",
   mentors: "Mentorlar",
 };
@@ -225,7 +225,7 @@ export const SUBJECT_OPTIONS: Record<Subject, { title: string; description: stri
   self: { title: "Öz değerlendirme", description: "Herkes kendini değerlendirir" },
   each_other: {
     title: "Akran değerlendirmesi",
-    description: `Herkes aynı squad'dan en fazla ${DEFAULT_PEER_COUNT} kişiyi değerlendirir`,
+    description: `Herkes aynı ekipten en fazla ${DEFAULT_PEER_COUNT} kişiyi değerlendirir`,
   },
   person: { title: "Belirli bir kişi", description: "Seçtiğin kişi hakkında yanıt toplanır" },
   program: { title: "Program ya da etkinlik", description: "Bir kişi değil, deneyim değerlendirilir" },
@@ -329,7 +329,7 @@ export function suggestedEvaluationName(form: Pick<StandaloneForm, "name"> | nul
 export const STANDALONE_NAME_MAX_LENGTH = 60;
 
 export const STANDALONE_NAME_MESSAGES = {
-  required: "Değerlendirme adını yazın.",
+  required: "Değerlendirme adını yaz.",
   tooLong: `Değerlendirme adı en fazla ${STANDALONE_NAME_MAX_LENGTH} karakter olabilir.`,
 } as const;
 
@@ -874,9 +874,9 @@ export function selectAllPeopleLabel(allSelected: boolean): string {
 }
 
 // 076: "Squad seç" lists only the squads of the chosen sprints; a sprint is chosen first.
-export const SPRINT_FIRST_MESSAGE = "Önce bir sprint seçin.";
+export const SPRINT_FIRST_MESSAGE = "Önce bir sprint seç.";
 // 083: Ana Envanter is saved per sprint × squad too; only Kişi seç and Mentorlar stay a preview.
-export const INVENTORY_SCOPE_NOTE = "Envanter dönemi sprint ya da squad seçimiyle kaydedilir.";
+export const INVENTORY_SCOPE_NOTE = "Envanter dönemi sprint ya da ekip seçimiyle kaydedilir.";
 
 /** The squads "Squad seç" offers: those of the chosen sprints (data.sprintSquadIds), in list order. */
 export function squadsOfSprints(
@@ -1059,7 +1059,7 @@ export function combinedFormQuestionIds(
 }
 
 /** Ana Envanter is saved on its own path, never together with another form (075). */
-export const MULTI_FORM_NOTE = "Ana Envanter başka bir formla birlikte kaydedilemez: Ana Envanter'i ayrı kaydedin.";
+export const MULTI_FORM_NOTE = "Ana envanter başka bir formla birlikte kaydedilemez: ana envanteri ayrı kaydet.";
 
 /** The selected forms have no question to save (075: a ready form without bank questions). */
 export const NO_FORM_QUESTIONS_MESSAGE = "Bu formda soru yok.";
@@ -1087,7 +1087,7 @@ export function missingFields(state: StandaloneState, data: StandaloneCreateData
 
 function formMissing(state: StandaloneState, data: StandaloneCreateData): string[] {
   const forms = selectedForms(state, data);
-  if (forms.length === 0) return ["Form seçin."];
+  if (forms.length === 0) return ["Form seç."];
   // 075: a ready form without bank questions (and no other form) has nothing to ask.
   const inventoryAlone = forms.length === 1 && formQuestions(state, data, forms[0]?.id ?? "") === null;
   const ids = combinedFormQuestionIds(state, data);
@@ -1096,18 +1096,18 @@ function formMissing(state: StandaloneState, data: StandaloneCreateData): string
 }
 
 function audienceMissing(state: StandaloneState, data: StandaloneCreateData): string[] {
-  if (state.audienceMode === "sprint" && state.sprintIds.length === 0) return ["En az bir sprint seçin."];
+  if (state.audienceMode === "sprint" && state.sprintIds.length === 0) return ["En az bir sprint seç."];
   if (state.audienceMode === "squad" && state.sprintIds.length === 0) return [SPRINT_FIRST_MESSAGE];
-  if (state.audienceMode === "squad" && chosenSquadIds(state, data).length === 0) return ["En az bir squad seçin."];
-  if (state.audienceMode === "person" && state.personIds.length === 0) return ["En az bir kişi seçin."];
+  if (state.audienceMode === "squad" && chosenSquadIds(state, data).length === 0) return ["En az bir squad seç."];
+  if (state.audienceMode === "person" && state.personIds.length === 0) return ["En az bir kişi seç."];
   if (audienceCount(state, data) === 0) return ["Dolduracak kimse yok."];
   return [];
 }
 
 function relationMissing(state: StandaloneState, data: StandaloneCreateData): string[] {
-  if (state.subjects.length === 0) return ["Değerlendirme ilişkisini seçin."];
+  if (state.subjects.length === 0) return ["Değerlendirme ilişkisini seç."];
   if (state.subjects.includes("person") && (state.subjectPersonId === null || !findPerson(state.subjectPersonId, data))) {
-    return ["Değerlendirilecek kişiyi seçin."];
+    return ["Değerlendirilecek kişiyi seç."];
   }
   // 079: no selected question is asked in the chosen relation: told on the İlişki step.
   const fit = relationFit(state, data);
@@ -1152,10 +1152,10 @@ function detailsMissing(state: StandaloneState, now: Date): string[] {
   const nameError = evaluationNameError(state.name);
   if (nameError) missing.push(nameError);
 
-  if (!shortDateLabel(state.startsOn)) missing.push("Açılış tarihini seçin.");
-  else if (!isTimeValue(state.startsTime)) missing.push("Açılış saatini seçin.");
-  if (!shortDateLabel(state.endsOn)) missing.push("Bitiş tarihini seçin.");
-  else if (!isTimeValue(state.endsTime)) missing.push("Bitiş saatini seçin.");
+  if (!shortDateLabel(state.startsOn)) missing.push("Açılış tarihini seç.");
+  else if (!isTimeValue(state.startsTime)) missing.push("Açılış saatini seç.");
+  if (!shortDateLabel(state.endsOn)) missing.push("Bitiş tarihini seç.");
+  else if (!isTimeValue(state.endsTime)) missing.push("Bitiş saatini seç.");
   // Date and time together (055): the same day can end later in the day.
   if (endsBeforeStart(state)) missing.push(END_AFTER_START_MESSAGE);
   if (endsInPast(state, now)) missing.push(END_IN_PAST_MESSAGE);
@@ -1232,24 +1232,24 @@ export function restoredStandaloneStep(
 }
 
 /** Ana Envanter is saved only for "Kendisi" (an inventory period is a self evaluation). */
-export const INVENTORY_SUBJECT_NOTE = "Ana Envanter yalnız “Öz değerlendirme” ilişkisiyle kaydedilir.";
+export const INVENTORY_SUBJECT_NOTE = "Ana envanter yalnız “Öz değerlendirme” ilişkisiyle kaydedilir.";
 export const PREVIEW_ONLY_HINT = "Yalnız önizleme";
 export const SEND_UNAVAILABLE_NOTE =
   "Envanter dönemi taslak olarak kaydedilir; cevaplar aktarılınca dönem sayfasından başlatılır.";
 
 export const CUSTOM_SUBJECT_NOTE = "Özel form yalnız Öz ve Akran ilişkileriyle kaydedilir.";
 export const CUSTOM_AUDIENCE_NOTE =
-  "Özel form squad'ların sprint dönemine yazılır: “Sprint seç” ya da “Squad seç” ile seçin.";
+  "Özel form ekiplerin sprint dönemine yazılır: “Sprint seç” ya da “Ekip seç” ile seç.";
 
 /** "2 squad için envanter dönemi oluşturulur. …" under the buttons of a savable Ana Envanter (083). */
 export function inventorySaveNote(pairCount: number): string {
-  return `${pairCount} squad için envanter dönemi oluşturulur. ${SEND_UNAVAILABLE_NOTE}`;
+  return `${pairCount} ekip için envanter dönemi oluşturulur. ${SEND_UNAVAILABLE_NOTE}`;
 }
 
 /** "2 squad için dönem oluşturulur. …" under the buttons of a savable custom form. */
 export function customSaveNote(pairCount: number, questionCount: number): string {
   return (
-    `${pairCount} squad için dönem oluşturulur, özel formun ${questionCount} sorusu her birine eklenir. ` +
+    `${pairCount} ekip için dönem oluşturulur, özel formun ${questionCount} sorusu her birine eklenir. ` +
     "“Formu gönder” dönemleri başlatır, “Taslak kaydet” taslak bırakır."
   );
 }
@@ -1259,7 +1259,7 @@ export function customSaveNote(pairCount: number, questionCount: number): string
  * since every new save would open the next round and send the form once more.
  */
 export const SAVED_LOCK_NOTE =
-  "Bu değerlendirme kaydedildi. Aynı form ikinci kez gönderilmesin diye bu ekrandan yeniden kaydedilemez; yeni bir değerlendirme için sayfayı yeniden açın.";
+  "Bu değerlendirme kaydedildi. Aynı form ikinci kez gönderilmesin diye bu ekrandan yeniden kaydedilemez; yeni bir değerlendirme için sayfayı yeniden aç.";
 
 /**
  * True when a save made at least one period (068). The screen then locks: saving
@@ -1661,7 +1661,7 @@ export interface LoadStandaloneCreateDeps {
 }
 
 export const STANDALONE_MESSAGES = {
-  unexpected: "Değerlendirme bilgileri yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Değerlendirme bilgileri yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export async function loadStandaloneCreate(
@@ -1866,7 +1866,7 @@ export function buildStandaloneCreateData(input: {
   const forms: StandaloneForm[] = [
     {
       id: INVENTORY_FORM_ID,
-      name: "Ana Envanter",
+      name: "Ana envanter",
       description: "Dönemin envanter soru seti",
       questionCount: input.inventoryCount,
       questionTypes: unique(input.inventoryQuestionTypes ?? []),

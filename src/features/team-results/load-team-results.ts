@@ -26,7 +26,7 @@ import { buildTeamScores, type TeamScore } from "./team-scores";
 import { buildSprintTrend, buildTeamCompetencyAverages, previousSprintDelta, type TeamCompetencyAverage, buildSprintComparison, type SprintComparisonRow } from "./team-results-extras";
 
 export const TEAM_RESULTS_MESSAGES = {
-  loadFailed: "Ekip sonuçları yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Ekip sonuçları yüklenemedi. Lütfen sayfayı yenile.",
   noPublished: "Henüz sonucu yayımlanmış bir ekip dönemi yok.",
 } as const;
 

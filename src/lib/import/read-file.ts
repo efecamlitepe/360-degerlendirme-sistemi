@@ -69,7 +69,7 @@ async function readXlsx(bytes: Uint8Array, limits: ImportLimits): Promise<ReadIm
     console.error("XLSX read failed", error);
     return {
       ok: false,
-      issues: [fileIssue("Excel dosyası okunamadı. Dosyanın bozuk olmadığından emin olun.")],
+      issues: [fileIssue("Excel dosyası okunamadı. Dosyanın bozuk olmadığından emin ol.")],
     };
   }
   return gridToTable(grid, limits);

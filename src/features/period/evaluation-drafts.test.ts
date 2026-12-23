@@ -136,8 +136,8 @@ describe("saveEvaluationDraft", () => {
   });
 
   it("checks the permission before anything and refuses a bad payload", async () => {
-    const d = deps({ authorize: async () => ({ ok: false, message: "Yetkiniz yok." }) });
-    expect(await saveEvaluationDraft(input, d)).toEqual({ ok: false, reason: "denied", message: "Yetkiniz yok." });
+    const d = deps({ authorize: async () => ({ ok: false, message: "Yetkin yok." }) });
+    expect(await saveEvaluationDraft(input, d)).toEqual({ ok: false, reason: "denied", message: "Yetkin yok." });
     expect(d.insert).not.toHaveBeenCalled();
 
     const bad = deps();
@@ -240,8 +240,8 @@ describe("deleteEvaluationDraft", () => {
     });
     const denied = vi.fn();
     expect(
-      await deleteEvaluationDraft({ id: ID }, { authorize: async () => ({ ok: false, message: "Yetkiniz yok." }), remove: denied }),
-    ).toEqual({ ok: false, message: "Yetkiniz yok." });
+      await deleteEvaluationDraft({ id: ID }, { authorize: async () => ({ ok: false, message: "Yetkin yok." }), remove: denied }),
+    ).toEqual({ ok: false, message: "Yetkin yok." });
     expect(denied).not.toHaveBeenCalled();
   });
 });

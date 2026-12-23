@@ -16,12 +16,12 @@ import { RAISE_EXCEPTION } from "./start-period";
 export const INVENTORY_SEND_MESSAGES = {
   notFound: "Envanter dönemi bulunamadı.",
   notDraft: "Form yalnızca taslak durumundaki envantere atanabilir.",
-  noQuestions: "En az bir soru seçin.",
-  notMembers: "Seçilen kişilerden bazıları artık bu squad'ın üyesi değil. Sayfayı yenileyip tekrar deneyin.",
+  noQuestions: "En az bir soru seç.",
+  notMembers: "Seçilen kişilerden bazıları artık bu ekibin üyesi değil. Sayfayı yenileyip tekrar dene.",
   /** submit_response stores one option per question; several options need a database change. */
   multipleChoice:
     "Soru setinde birden çok seçenek işaretlenen soru var; bu sorular uygulamada doldurulamadığı için form gönderilemez.",
-  unexpected: "Form katılımcılara atanamadı. Lütfen tekrar deneyin.",
+  unexpected: "Form katılımcılara atanamadı. Lütfen tekrar dene.",
 } as const;
 
 const inputSchema = z.object({

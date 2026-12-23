@@ -102,12 +102,12 @@ describe("StandaloneCreateView", () => {
     expect(html).toContain("Sprint ilerlemesini sorar · soru yok");
     expect(html).not.toContain("Sprint ilerlemesini sorar · 6 soru");
     // Four audience modes (053: no "Bütün katılımcılar"), "Sprint seç" pressed.
-    for (const label of ["Sprint seç", "Squad seç", "Kişi seç", "Mentorlar"]) {
+    for (const label of ["Sprint seç", "Ekip seç", "Kişi seç", "Mentorlar"]) {
       expect(html).toContain(label);
     }
     expect(html).not.toContain("Bütün katılımcılar");
     expect(html).toMatch(/aria-pressed="true"[^>]*>Sprint seç/);
-    expect(html).toContain("Aynı squad&#x27;dan en fazla 4 kişi");
+    expect(html).toContain("Aynı ekipten en fazla 4 kişi");
     expect(html).toContain("0 kişi");
     expect(html).toContain("Yalnız program ekibi");
   });
@@ -125,12 +125,12 @@ describe("StandaloneCreateView", () => {
     expect(buttons).toHaveLength(2);
     for (const button of buttons) expect(button).toMatch(/ disabled=""/);
     expect(html).toContain("Eksikler");
-    expect(html).toContain("Form seçin.");
-    expect(html).toContain("En az bir sprint seçin.");
-    expect(html).toContain("Açılış tarihini seçin.");
+    expect(html).toContain("Form seç.");
+    expect(html).toContain("En az bir sprint seç.");
+    expect(html).toContain("Açılış tarihini seç.");
   });
 
-  it("enables only 'Taslak kaydet' for Ana Envanter + Kendisi for one squad", () => {
+  it("enables only 'Taslak kaydet' for Ana envanter + Kendisi for one squad", () => {
     const html = renderToStaticMarkup(
       <StandaloneCreateView
         data={DATA}
@@ -141,7 +141,7 @@ describe("StandaloneCreateView", () => {
           sprintIds: [9],
           squadIds: [1],
           subjects: ["self"],
-          name: "Ana Envanter · Güz 2026",
+          name: "Ana envanter · Güz 2026",
           startsOn: "2026-11-24",
           endsOn: "2026-11-26",
         }}
@@ -153,7 +153,7 @@ describe("StandaloneCreateView", () => {
     expect(html).not.toContain("Eksikler");
     expect(html).toContain("dönem sayfasından başlatılır");
     expect(html).toContain("24 Kas – 26 Kas");
-    expect(html).toMatch(/data-checked="true"[^>]*>.*Ana Envanter/);
+    expect(html).toMatch(/data-checked="true"[^>]*>.*Ana envanter/);
   });
 
   it("explains a preview-only combination", () => {
@@ -165,7 +165,7 @@ describe("StandaloneCreateView", () => {
           formIds: ["inventory"],
           audienceMode: "mentors",
           subjects: ["program"],
-          name: "Ana Envanter · Güz 2026",
+          name: "Ana envanter · Güz 2026",
           startsOn: "2026-12-23",
           endsOn: "2026-12-25",
         }}
@@ -177,7 +177,7 @@ describe("StandaloneCreateView", () => {
       expect(button).toContain('title="Yalnız önizleme"');
     }
     // 075 EK: ready type forms are saved now; Ana Envanter still only for "Kendisi".
-    expect(html).toContain("Ana Envanter yalnız “Öz değerlendirme” ilişkisiyle kaydedilir.");
+    expect(html).toContain("Ana envanter yalnız “Öz değerlendirme” ilişkisiyle kaydedilir.");
     expect(html).not.toContain("kayıt sonraki sürümde");
   });
 });
@@ -232,7 +232,7 @@ describe("StandaloneCreateView · 053", () => {
     const buttons = summaryButtons(html);
     expect(buttons).toHaveLength(2);
     for (const button of buttons) expect(button).not.toMatch(/ disabled=""/);
-    expect(html).toContain("1 squad için dönem oluşturulur, özel formun 1 sorusu her birine eklenir.");
+    expect(html).toContain("1 ekip için dönem oluşturulur, özel formun 1 sorusu her birine eklenir.");
   });
 
   it("lists the questions the relation does not ask, and refuses a form with none (068)", () => {
@@ -359,7 +359,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
     expect(cardOf(html, "self")).not.toContain("form-action-strip");
   });
 
-  it("applies to every form: Ana Envanter, the type forms and the custom form", () => {
+  it("applies to every form: Ana envanter, the type forms and the custom form", () => {
     const custom = addCustomForm(INITIAL_STANDALONE_STATE, DATA, { name: "Sunum formu", questionIds: [Q1] });
     for (const formId of [INVENTORY_FORM_ID, "progress_survey", "self", "teammate", "lead", "technical_lead", "mentor", C1]) {
       const html = renderToStaticMarkup(
@@ -431,7 +431,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
         initialPreviewFormId={INVENTORY_FORM_ID}
       />,
     );
-    expect(inventory).toContain("Ana Envanter: Bu form için önizleme yok.");
+    expect(inventory).toContain("Ana envanter: Bu form için önizleme yok.");
   });
 
   it("'Önizle' of a custom form loads its picked questions (060), not 'önizleme yok'", () => {
@@ -451,7 +451,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
     expect(html).not.toContain('value="lead"');
     expect(html).not.toContain("Lead değerlendirmesi");
     expect(html).not.toContain("form-action-strip");
-    expect(html).toContain("Form seçin.");
+    expect(html).toContain("Form seç.");
   });
 
   describe("Ad ve süre (055)", () => {
@@ -491,7 +491,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
     }
 
     it("shows the heading with its icon and description, and the name counter", () => {
-      const card = render({ name: "Ana Envanter · Güz 2026" });
+      const card = render({ name: "Ana envanter · Güz 2026" });
       expect(card).toMatch(/<h2[^>]*>Ad ve süre<\/h2>/);
       expect(card).toContain("Değerlendirmenin adı ve açık kalacağı tarihler");
       expect(card).toContain("lucide-calendar-days");
@@ -503,7 +503,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
     });
 
     it("offers '+ Başlangıç', '+ Bitiş' and the program's sprints; a word already in the name is disabled", () => {
-      const card = render({ name: "Ana Envanter · Güz 2026 · Başlangıç", startsOn: "2026-12-08" });
+      const card = render({ name: "Ana envanter · Güz 2026 · Başlangıç", startsOn: "2026-12-08" });
       expect(card).toContain("Öneri:");
       expect(card).toMatch(/<button[^>]*aria-label="Ada “Başlangıç” ekle"[^>]*disabled=""/);
       expect(card).toMatch(/<button[^>]*aria-label="Ada “Bitiş” ekle"(?![^>]*disabled)[^>]*>/);
@@ -520,7 +520,7 @@ describe("StandaloneCreateView · 054 form card strip", () => {
     });
 
     it("selects the sprint already in the name", () => {
-      const card = render({ name: "Ana Envanter · Sprint 3 · Marketplace" });
+      const card = render({ name: "Ana envanter · Sprint 3 · Marketplace" });
       expect(card).toMatch(/<span aria-hidden="true">Sprint 3 · Marketplace<\/span>/);
       expect(card).toMatch(/<option value="12" selected="">/);
     });
@@ -627,7 +627,7 @@ describe("StandaloneCreateView · 068 save lock and open evaluation warning", ()
     expect(html).toContain("1 dönem başlatıldı, formlar gönderildi.");
     expect(html).toContain('href="/donemler/p1"');
     expect(html).toContain("bu ekrandan yeniden kaydedilemez");
-    expect(html).not.toContain("1 squad için dönem oluşturulur");
+    expect(html).not.toContain("1 ekip için dönem oluşturulur");
   });
 
   it("shows no open-evaluation warning, like the sprint wizard since d7ef0f9", () => {
@@ -787,8 +787,8 @@ describe("StandaloneCreateView · 072 steps", () => {
     for (const id of ["form", "audience", "relation"]) {
       expect(buttonsNamed(stepHtml(html, id), "Devam et")[0]).toMatch(/ disabled=""/);
     }
-    expect(stepHtml(html, "form")).toContain("Form seçin.");
-    expect(stepHtml(html, "relation")).toContain("Değerlendirme ilişkisini seçin.");
+    expect(stepHtml(html, "form")).toContain("Form seç.");
+    expect(stepHtml(html, "relation")).toContain("Değerlendirme ilişkisini seç.");
 
     const complete = renderToStaticMarkup(<StandaloneCreateView data={DATA} initialState={SAVABLE} />);
     for (const id of ["form", "audience", "relation"]) {
@@ -938,7 +938,7 @@ describe("StandaloneCreateView · 079 review fixes", () => {
     expect(stepOf(html, "form")).not.toMatch(/<button[^>]*disabled=""[^>]*>Devam et<\/button>/);
   });
 
-  it("counts a type form's card by its bank questions; Ana Envanter's card says it is selected alone (080)", () => {
+  it("counts a type form's card by its bank questions; Ana envanter's card says it is selected alone (080)", () => {
     const html = renderToStaticMarkup(
       <StandaloneCreateView data={banked} initialState={{ ...filled, formIds: ["inventory"] }} />,
     );
@@ -996,29 +996,29 @@ describe("StandaloneCreateView · 076 sprint before squad", () => {
   it("shows the sprint chips first and keeps the squads off until a sprint is chosen", () => {
     const html = audience({});
     expect(html).toContain(">Sprint</p>");
-    expect(html).toContain(">Squad</p>");
-    expect(html.indexOf('aria-label="Sprint"')).toBeLessThan(html.indexOf('aria-label="Squad"'));
-    const squads = buttonsNamed(group(html, "Squad"), "·");
+    expect(html).toContain(">Ekip</p>");
+    expect(html.indexOf('aria-label="Sprint"')).toBeLessThan(html.indexOf('aria-label="Ekip"'));
+    const squads = buttonsNamed(group(html, "Ekip"), "·");
     expect(squads).toHaveLength(2);
     for (const chip of squads) expect(chip).toMatch(/ disabled=""/);
-    expect(html).toContain("Önce bir sprint seçin.");
+    expect(html).toContain("Önce bir sprint seç.");
     expect(buttonsNamed(html, "Devam et")[0]).toMatch(/ disabled=""/);
   });
 
   it("lists only the chosen sprints' squads, on", () => {
     const html = audience({ sprintIds: [10] });
-    const squads = group(html, "Squad");
+    const squads = group(html, "Ekip");
     expect(squads).toContain("Marketplace · 1");
     expect(squads).not.toContain("Divizyon Günlüğü · 1");
     for (const chip of buttonsNamed(squads, "·")) expect(chip).not.toMatch(/ disabled=""/);
-    expect(html).not.toContain("Önce bir sprint seçin.");
-    expect(html).toContain("En az bir squad seçin.");
+    expect(html).not.toContain("Önce bir sprint seç.");
+    expect(html).toContain("En az bir squad seç.");
   });
 
   it("keeps an older draft's squads shown but asks for a sprint", () => {
     const html = audience({ squadIds: [1] });
-    expect(group(html, "Squad")).toMatch(/aria-pressed="true"[^>]*disabled=""|disabled=""[^>]*aria-pressed="true"/);
-    expect(html).toContain("Önce bir sprint seçin.");
+    expect(group(html, "Ekip")).toMatch(/aria-pressed="true"[^>]*disabled=""|disabled=""[^>]*aria-pressed="true"/);
+    expect(html).toContain("Önce bir sprint seç.");
   });
 });
 
@@ -1049,7 +1049,7 @@ describe("StandaloneCreateView · 082 step missing above 'Devam et'", () => {
     expect(box).not.toBeNull();
     expect(box).toContain('data-variant="warning"');
     expect(box).toContain("Devam etmek için:");
-    expect(box).toContain("<li>Değerlendirilecek kişiyi seçin.</li>");
+    expect(box).toContain("<li>Değerlendirilecek kişiyi seç.</li>");
     // Under the card, above the footer's "Devam et" (still off, its small hint kept).
     const boxAt = relation.indexOf('data-slot="step-missing"');
     expect(boxAt).toBeGreaterThan(relation.indexOf("Değerlendirme ilişkisi"));
@@ -1059,8 +1059,8 @@ describe("StandaloneCreateView · 082 step missing above 'Devam et'", () => {
 
   it("shows a box on each step with something missing, every line listed; none when complete or on Ad ve süre", () => {
     const html = renderToStaticMarkup(<StandaloneCreateView data={DATA} initialState={INITIAL_STANDALONE_STATE} />);
-    expect(missingBox(stepOf(html, "form"))).toContain("<li>Form seçin.</li>");
-    expect(missingBox(stepOf(html, "relation"))).toContain("<li>Değerlendirme ilişkisini seçin.</li>");
+    expect(missingBox(stepOf(html, "form"))).toContain("<li>Form seç.</li>");
+    expect(missingBox(stepOf(html, "relation"))).toContain("<li>Değerlendirme ilişkisini seç.</li>");
     // Ad ve süre keeps "Devam et" on and lists its fields after a click (055); Kontrol has its own list.
     expect(missingBox(stepOf(html, "details"))).toBeNull();
     expect(missingBox(stepOf(html, "review"))).toBeNull();
@@ -1073,7 +1073,7 @@ describe("StandaloneCreateView · 082 step missing above 'Devam et'", () => {
   });
 });
 
-describe("StandaloneCreateView · 083 Ana Envanter for several squads", () => {
+describe("StandaloneCreateView · 083 Ana envanter for several squads", () => {
   const TWO_SQUADS = buildStandaloneCreateData({
     iteration: { id: 8, name: "Güz 2026 Dönemi" },
     sprintRows: [
@@ -1106,7 +1106,7 @@ describe("StandaloneCreateView · 083 Ana Envanter for several squads", () => {
           ...INITIAL_STANDALONE_STATE,
           formIds: [INVENTORY_FORM_ID],
           subjects: ["self"],
-          name: "Ana Envanter · Güz 2026",
+          name: "Ana envanter · Güz 2026",
           startsOn: "2026-11-24",
           endsOn: "2026-11-26",
           ...patch,
@@ -1119,7 +1119,7 @@ describe("StandaloneCreateView · 083 Ana Envanter for several squads", () => {
     const [send, draft] = summaryButtons(html);
     expect(send).toMatch(/ disabled=""/);
     expect(draft).not.toMatch(/ disabled=""/);
-    expect(html).toContain("3 squad için envanter dönemi oluşturulur.");
+    expect(html).toContain("3 ekip için envanter dönemi oluşturulur.");
     expect(html).toContain("dönem sayfasından başlatılır");
     expect(html).not.toContain("Yalnız önizleme. Envanter");
   });
@@ -1127,14 +1127,14 @@ describe("StandaloneCreateView · 083 Ana Envanter for several squads", () => {
   it("saves the chosen squads from Squad seç", () => {
     const html = inventory({ audienceMode: "squad", sprintIds: [9], squadIds: [1, 2] });
     expect(summaryButtons(html)[1]).not.toMatch(/ disabled=""/);
-    expect(html).toContain("2 squad için envanter dönemi oluşturulur.");
+    expect(html).toContain("2 ekip için envanter dönemi oluşturulur.");
   });
 
   it("stays a preview for Kişi seç and Mentorlar", () => {
     for (const patch of [{ audienceMode: "person" as const, personIds: ["a"] }, { audienceMode: "mentors" as const }]) {
       const html = inventory(patch);
       for (const button of summaryButtons(html)) expect(button).toMatch(/ disabled=""/);
-      expect(html).toContain("Envanter dönemi sprint ya da squad seçimiyle kaydedilir.");
+      expect(html).toContain("Envanter dönemi sprint ya da ekip seçimiyle kaydedilir.");
     }
   });
 });

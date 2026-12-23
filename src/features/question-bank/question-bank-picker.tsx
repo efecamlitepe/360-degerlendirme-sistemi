@@ -30,7 +30,7 @@ import {
 } from "./question-bank-picker-data";
 import { EDITABLE_QUESTION_TYPES, QUESTION_TYPE_LABELS, RELATION_LABELS, type Relation } from "./schemas";
 
-export const PICKER_LOAD_FAILED = "Soru havuzu yüklenemedi. Lütfen tekrar deneyin.";
+export const PICKER_LOAD_FAILED = "Soru havuzu yüklenemedi. Lütfen tekrar dene.";
 
 export type QuestionBankPickerProps = {
   open: boolean;

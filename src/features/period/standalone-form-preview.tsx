@@ -47,7 +47,7 @@ import {
 } from "./standalone-form-preview-rules";
 
 export const NO_COMPACT_PREVIEW_LABEL = "Bu form için önizleme yok.";
-const PREVIEW_FAILED_MESSAGE = "Önizleme yüklenemedi. Lütfen tekrar deneyin.";
+const PREVIEW_FAILED_MESSAGE = "Önizleme yüklenemedi. Lütfen tekrar dene.";
 
 /** Visible box stays small; the clickable area is 44px high (design rules §5, Dokunma hedefi). */
 const HIT_AREA = "relative after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2";

@@ -126,7 +126,7 @@ describe("parseOptions", () => {
     ["Her zaman=4.5", '"Her zaman" seçeneğinin puanı 1 ile 5 arasında bir tam sayı olmalıdır. Biçim: Seçenek=Puan.'],
     ["=5", '"=5" seçeneğinin adı boş. Biçim: Seçenek=Puan.'],
     ["Evet=5; evet =4", '"evet" seçeneği birden fazla kez yazılmış.'],
-    ["Evet=5; Değerlendiremiyorum=1", '"Değerlendiremiyorum" seçeneği otomatik eklenir, dosyaya yazmayın.'],
+    ["Evet=5; Değerlendiremiyorum=1", '"Değerlendiremiyorum" seçeneği otomatik eklenir, dosyaya yazma.'],
   ])("rejects %s", (input, message) => {
     expect(parseOptions(input)).toBe(message);
   });

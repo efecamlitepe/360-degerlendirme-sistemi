@@ -94,7 +94,7 @@ describe("getRaterTasks (Efe rev43)", () => {
   });
 
   it("returns no tasks without permission or without participants", async () => {
-    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkiniz yok" } as AuthResult);
+    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkin yok" } as AuthResult);
     await expect(getRaterTasks("p1", ["u1"])).resolves.toEqual({});
     await expect(getRaterTasks("p1", [])).resolves.toEqual({});
     expect(mocks.requireRole).toHaveBeenCalledTimes(1);

@@ -21,7 +21,7 @@ export const INVENTORY_RESULTS_MESSAGES = {
   empty: "Envanter sonucu yok",
   emptyDescription: "Kapanmış bir başlangıç ya da bitiş envanteri olduğunda sonuçlar burada görünür.",
   emptyTeamDescription: "Bu ekipte bu dönem için kapanmış bir envanter yok.",
-  loadFailed: "Envanter sonuçları yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Envanter sonuçları yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export type InventoryAudience = "program" | "director";

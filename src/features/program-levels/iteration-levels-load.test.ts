@@ -63,8 +63,8 @@ describe("loadIterationLevelsPage", () => {
     const result = await loadIterationLevelsPage(null, "program", loadDeps(dir));
     expect(result.ok && result.data.canEdit).toBe(false);
 
-    const denied = loadDeps({ ok: false, message: "Bu işlem için yetkiniz yok." });
-    expect(await loadIterationLevelsPage(null, "program", denied)).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    const denied = loadDeps({ ok: false, message: "Bu işlem için yetkin yok." });
+    expect(await loadIterationLevelsPage(null, "program", denied)).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(denied.listIterations).not.toHaveBeenCalled();
   });
 
@@ -78,7 +78,7 @@ describe("loadIterationLevelsPage", () => {
     const deps = { ...loadDeps(pe), listLevels: vi.fn(async () => Promise.reject(new Error("db"))) };
     expect(await loadIterationLevelsPage(null, "program", deps)).toEqual({
       ok: false,
-      message: "Seviyeler yüklenemedi. Lütfen sayfayı yenileyin.",
+      message: "Seviyeler yüklenemedi. Lütfen sayfayı yenile.",
     });
     expect(deps.logError).toHaveBeenCalled();
   });

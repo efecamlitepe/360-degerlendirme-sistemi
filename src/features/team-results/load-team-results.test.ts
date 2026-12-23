@@ -184,11 +184,11 @@ describe("loadTeamResults kapsamı: dönem → sprint → ekip (Efe, 22 Ara)", (
 
 describe("loadTeamResults", () => {
   it("yetki yoksa veri okumadan reddeder (AC1)", async () => {
-    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) });
+    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) });
 
     const result = await loadTeamResults(null, deps);
 
-    expect(result).toEqual({ ok: false, message: "Yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Yetkin yok." });
     expect(deps.listPublishedPeriods).not.toHaveBeenCalled();
   });
 

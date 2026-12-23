@@ -41,7 +41,7 @@ export const REMOVE_NOTE =
   "Çıkar, soruyu bu değerlendirmenin tüm türlerinden çıkarır; soru havuzundan silinmez.";
 export const REVIEW_LOADING_LABEL = "Sorular yükleniyor…";
 export const REVIEW_EMPTY_LABEL = "Bu tür için soru yok. Soru seç ile ekleyebilirsin.";
-const REVIEW_FAILED_MESSAGE = "Sorular yüklenemedi. Lütfen tekrar deneyin.";
+const REVIEW_FAILED_MESSAGE = "Sorular yüklenemedi. Lütfen tekrar dene.";
 export const INCLUDED_LABEL = "Puanlamaya dahil";
 export const EXCLUDED_LABEL = "Puanlama dışı";
 export const SCORING_NOTE =

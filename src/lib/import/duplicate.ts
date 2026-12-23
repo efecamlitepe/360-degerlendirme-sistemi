@@ -4,7 +4,7 @@
 // different hash and goes through, so "update" flows upload the new file.
 
 export const DUPLICATE_IMPORT_MESSAGE =
-  "Bu dosya bu dönem için daha önce aktarıldı. Değişiklik yaptıysanız güncel dosyayı yükleyin.";
+  "Bu dosya bu dönem için daha önce aktarıldı. Değişiklik yaptıysan güncel dosyayı yükle.";
 
 const UNIQUE_VIOLATION = "23505";
 const DUPLICATE_INDEX = "imports_same_file_once";

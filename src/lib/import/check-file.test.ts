@@ -13,7 +13,7 @@ const spec: ImportSpec<"email" | "score" | "note", { email: string; score: numbe
     note: { header: "Not", required: false },
   },
   schema: z.object({
-    email: z.email({ error: "Geçerli bir e-posta yazın." }),
+    email: z.email({ error: "Geçerli bir e-posta yaz." }),
     score: z.coerce.number().int().min(1).max(5, { error: "Puan 1–5 arasında olmalı." }),
     note: z.string().optional(),
   }),

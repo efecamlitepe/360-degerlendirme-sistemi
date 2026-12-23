@@ -106,7 +106,7 @@ describe("SprintWizardAssignmentsStep", () => {
   it("lists every squad that does not fit when several do not", () => {
     const html = render({ peerCount: 15, peerCountText: "15" });
     expect(textOf(html).replaceAll("&#x27;", "'")).toContain(
-      "Kişi başına 15 ekip arkadaşı şu squad'larda ekip büyüklüğünü aşıyor: Divizyon Günlüğü (13 kişi), 360° Değerlendirme (10 kişi). Bu squad'larda herkes herkesi değerlendirir.",
+      "Kişi başına 15 ekip arkadaşı şu ekiplerde ekip büyüklüğünü aşıyor: Divizyon Günlüğü (13 kişi), 360° Değerlendirme (10 kişi). Bu ekiplerde herkes herkesi değerlendirir.",
     );
   });
 

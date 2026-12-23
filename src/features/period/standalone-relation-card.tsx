@@ -84,7 +84,7 @@ export function StandaloneRelationCard({
                 onChange={(event) => onChange({ subjectPersonId: event.target.value || null })}
                 className="h-[var(--button-height)] w-full rounded-[var(--radius-field)] border-0 bg-[var(--bg-card)] px-3.5 text-base text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-default)]"
               >
-                <option value="">Kişi seçin</option>
+                <option value="">Kişi seç</option>
                 {everyone.map((person) => (
                   <option key={person.id} value={person.id}>
                     {person.squadName ? `${person.name} · ${person.squadName}` : `${person.name} · Mentor`}

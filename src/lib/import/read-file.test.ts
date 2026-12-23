@@ -97,7 +97,7 @@ describe("readImportFile", () => {
     const result = await readImportFile({ name: "a.xlsx", bytes: utf8("not a zip") }, limits);
 
     expect(!result.ok && result.issues[0].message).toBe(
-      "Excel dosyası okunamadı. Dosyanın bozuk olmadığından emin olun.",
+      "Excel dosyası okunamadı. Dosyanın bozuk olmadığından emin ol.",
     );
   });
 });

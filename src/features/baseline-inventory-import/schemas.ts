@@ -277,13 +277,13 @@ export function pickAnswers(parsed: Record<string, unknown>, items: readonly Inv
 
 /** AC4: aynı katılımcı tekrar yüklenirse ne yapılacağı. */
 export const duplicateModeSchema = z.enum(["update", "skip"], {
-  error: "Mevcut kayıtlar için güncelle ya da atla seçeneğini seçin.",
+  error: "Mevcut kayıtlar için güncelle ya da atla seçeneğini seç.",
 });
 export type DuplicateMode = z.infer<typeof duplicateModeSchema>;
 
-const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seçin.";
-export const NO_PERIOD = "Dosyanın ait olduğu dönemi seçin.";
-export const PERIOD_NOT_FOUND = "Seçilen envanter dönemi bulunamadı. Sayfayı yenileyip dönemi yeniden seçin.";
+const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seç.";
+export const NO_PERIOD = "Dosyanın ait olduğu dönemi seç.";
+export const PERIOD_NOT_FOUND = "Seçilen envanter dönemi bulunamadı. Sayfayı yenileyip dönemi yeniden seç.";
 
 export const inventoryPeriodIdSchema = z.guid({ error: NO_PERIOD });
 

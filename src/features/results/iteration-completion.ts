@@ -275,7 +275,7 @@ export async function loadIterationCompletion(
     };
   } catch (error) {
     console.error("Failed to load program period completion", error);
-    return { ok: false, message: "Tamamlama oranı yüklenemedi. Lütfen tekrar deneyin." };
+    return { ok: false, message: "Tamamlama oranı yüklenemedi. Lütfen tekrar dene." };
   }
 }
 

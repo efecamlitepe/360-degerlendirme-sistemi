@@ -61,7 +61,7 @@ export function IterationPicker({
           <AlertDialogHeader>
             <AlertDialogTitle>Kaydedilmemiş değişiklikler var</AlertDialogTitle>
             <AlertDialogDescription>
-              Başka bir döneme geçerseniz bu dönemde yaptığınız değişiklikler kaybolur.
+              Başka bir döneme geçersen bu dönemde yaptığın değişiklikler kaybolur.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

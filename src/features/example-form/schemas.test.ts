@@ -73,7 +73,7 @@ describe("exampleFormSchema", () => {
       if (!result.success) {
         const fieldErrors = result.error.flatten().fieldErrors;
         expect(fieldErrors.email).toEqual([
-          "Geçerli bir e-posta adresi girin.",
+          "Geçerli bir e-posta adresi gir.",
         ]);
         expect(fieldErrors.fullName).toBeUndefined();
       }

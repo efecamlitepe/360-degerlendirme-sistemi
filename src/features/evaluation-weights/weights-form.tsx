@@ -56,7 +56,7 @@ export function savedFeedback(recalculation: WeightsSaveSummary["recalculation"]
   if (recalculation === "failed") {
     return {
       type: "error",
-      message: "Ağırlıklar kaydedildi ama puanlar yeniden hesaplanamadı. Lütfen tekrar kaydedin.",
+      message: "Ağırlıklar kaydedildi ama puanlar yeniden hesaplanamadı. Lütfen tekrar kaydet.",
     };
   }
   return { type: "success", message: "Ağırlıklar kaydedildi." };
@@ -93,7 +93,7 @@ export function WeightsForm({
       const result = await onSave(toWeightsInput(values.rows));
       setFeedback(result.ok ? savedFeedback(result.data?.recalculation) : { type: "error", message: result.message });
     } catch {
-      setFeedback({ type: "error", message: "Ağırlıklar kaydedilemedi. Lütfen tekrar deneyin." });
+      setFeedback({ type: "error", message: "Ağırlıklar kaydedilemedi. Lütfen tekrar dene." });
     }
   }
 
@@ -102,7 +102,7 @@ export function WeightsForm({
       <CardHeader>
         <CardTitle as="h2">Genel puan ağırlıkları</CardTitle>
         <CardDescription>
-          Genel puana girecek değerlendirme türlerini seçin ve her birinin yüzdesini yazın. Toplam %100 olmalıdır.
+          Genel puana girecek değerlendirme türlerini seç ve her birinin yüzdesini yaz. Toplam %100 olmalıdır.
         </CardDescription>
       </CardHeader>
       <form noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -226,7 +226,7 @@ function InventorySourceSelect({ id, label, options, selected, disabled, error, 
           aria-describedby={hintId}
           {...field}
         >
-          <option value="">Envanter dönemi seçin</option>
+          <option value="">Envanter dönemi seç</option>
           {options.map((option) => (
             <option key={option.id} value={option.id}>
               {option.label}

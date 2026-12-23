@@ -132,7 +132,7 @@ export type AssignmentStatusRow = {
 export const MISSING_NAME = "—";
 
 export const LIST_MESSAGES = {
-  unexpected: "Dönemler yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Dönemler yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export interface LoadPeriodListDeps {

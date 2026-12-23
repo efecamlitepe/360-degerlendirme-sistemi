@@ -70,7 +70,7 @@ describe("processQuestionFile", () => {
     if (!result.ok) throw new Error(JSON.stringify(result.errors));
     expect(result.rows).toEqual([]);
     expect(result.errors.map((error) => error.message)).toEqual([
-      '"İlişkiler" sütunu dosyada yok. Şablondaki başlıkları değiştirmeyin.',
+      '"İlişkiler" sütunu dosyada yok. Şablondaki başlıkları değiştirme.',
     ]);
   });
 });

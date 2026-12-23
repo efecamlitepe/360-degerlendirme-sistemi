@@ -15,7 +15,7 @@ export const CORRECTION_MESSAGES = {
   reasonTooLong: `Gerekçe en fazla ${MAX_REASON_LENGTH} karakter olabilir.`,
   textTooLong: `Cevap en fazla ${MAX_TEXT_LENGTH} karakter olabilir.`,
   invalidResponse: "Düzeltilecek cevap bulunamadı.",
-  invalidOption: "Geçerli bir seçenek seçin.",
+  invalidOption: "Geçerli bir seçenek seç.",
 } as const;
 
 /** Boş ya da yalnız boşluk olan metin "cevap yok" (null) sayılır. */

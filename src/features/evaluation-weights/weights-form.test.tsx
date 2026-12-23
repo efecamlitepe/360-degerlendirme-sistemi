@@ -56,7 +56,7 @@ describe("WeightsForm inventory source select (karar #94)", () => {
     );
     expect(html).toContain('id="weight-baseline_inventory-source"');
     expect(html).toContain("Başlangıç envanteri · Ekim");
-    expect(html).toContain(">Envanter dönemi seçin</option>");
+    expect(html).toContain(">Envanter dönemi seç</option>");
     expect(html).toContain("Zorunlu:");
     // Unchecked inventory type: no select.
     expect(html).not.toContain('id="weight-end_inventory-source"');

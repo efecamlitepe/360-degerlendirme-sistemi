@@ -21,7 +21,7 @@ const QUESTION_ROWS = [
   {
     id: "q-open",
     position: 3,
-    body: "Eklemek istedikleriniz",
+    body: "Eklemek istediklerin",
     question_type: "open_ended",
     question_options: [],
   },

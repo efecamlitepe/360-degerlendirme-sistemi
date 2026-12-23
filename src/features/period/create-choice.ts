@@ -109,7 +109,7 @@ export function requestedIterationId(params: SearchParams): number | undefined {
 }
 
 export const CREATE_CHOICE_MESSAGES = {
-  unexpected: "Dönem bilgisi yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Dönem bilgisi yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export interface LoadCreateChoiceDeps {

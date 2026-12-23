@@ -51,28 +51,28 @@ describe("previewInventoryUpload", () => {
     const loadContext = vi.fn();
     const result = await previewInventoryUpload(
       form(),
-      deps(["E-posta;M1"], { authorize: async () => ({ ok: false, message: "Yetkiniz yok." }), loadContext }),
+      deps(["E-posta;M1"], { authorize: async () => ({ ok: false, message: "Yetkin yok." }), loadContext }),
     );
 
-    expect(result).toEqual({ status: "error", message: "Yetkiniz yok.", issueList: null });
+    expect(result).toEqual({ status: "error", message: "Yetkin yok.", issueList: null });
     expect(loadContext).not.toHaveBeenCalled();
   });
 
   it("asks for an uploaded file and a duplicate choice", async () => {
     const noFile = await previewInventoryUpload(form(null), deps([]));
-    expect(noFile).toMatchObject({ status: "error", message: "Yüklenecek CSV ya da XLSX dosyasını seçin." });
+    expect(noFile).toMatchObject({ status: "error", message: "Yüklenecek CSV ya da XLSX dosyasını seç." });
 
     const noMode = await previewInventoryUpload(form(PATH, null), deps([]));
     expect(noMode).toMatchObject({
       status: "error",
-      message: "Mevcut kayıtlar için güncelle ya da atla seçeneğini seçin.",
+      message: "Mevcut kayıtlar için güncelle ya da atla seçeneğini seç.",
     });
   });
 
   it("asks for a period and loads the lists of the chosen one", async () => {
     const loadContext = vi.fn(async () => context);
     const missing = await previewInventoryUpload(form(PATH, "skip", null), deps([], { loadContext }));
-    expect(missing).toMatchObject({ status: "error", message: "Dosyanın ait olduğu dönemi seçin." });
+    expect(missing).toMatchObject({ status: "error", message: "Dosyanın ait olduğu dönemi seç." });
     expect(loadContext).not.toHaveBeenCalled();
 
     await previewInventoryUpload(form(), deps(["E-posta;M1", "ayse@example.com;4"], { loadContext }));
@@ -242,10 +242,10 @@ describe("prepareInventoryUpload", () => {
     const prepare = vi.fn();
     const result = await prepareInventoryUpload(
       { fileName: "envanter.csv", sizeBytes: 10 },
-      prepareDeps({ authorize: async () => ({ ok: false, message: "Yetkiniz yok." }), prepare }),
+      prepareDeps({ authorize: async () => ({ ok: false, message: "Yetkin yok." }), prepare }),
     );
 
-    expect(result).toEqual({ ok: false, message: "Yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Yetkin yok." });
     expect(prepare).not.toHaveBeenCalled();
   });
 

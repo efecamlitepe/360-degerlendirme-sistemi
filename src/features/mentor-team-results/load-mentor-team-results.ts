@@ -29,9 +29,9 @@ import {
 import { joinLabelParts } from "@/features/period/label-parts";
 
 export const MENTOR_TEAM_RESULTS_MESSAGES = {
-  forbidden: "Erişim yetkiniz yok",
-  noPublishedPeriods: "Henüz sonucu yayımlanmış bir ekip döneminiz yok.",
-  loadFailed: "Ekip sonuçları yüklenemedi. Lütfen sayfayı yenileyin.",
+  forbidden: "Erişim yetkin yok",
+  noPublishedPeriods: "Henüz sonucu yayımlanmış bir ekip dönemin yok.",
+  loadFailed: "Ekip sonuçları yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export type MentorTeamPeriodOption = {

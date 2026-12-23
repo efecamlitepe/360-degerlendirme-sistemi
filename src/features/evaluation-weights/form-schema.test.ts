@@ -86,7 +86,7 @@ describe("inventory with a saved weight", () => {
 
   it("cannot be saved without its source inventory period; the error is under the select", () => {
     expect(issues(form({ mentor: "80", baseline_inventory: "20" }, { noSource: true }))).toEqual([
-      ["rows.3.sourcePeriodId", "Envanter dönemi seçin."],
+      ["rows.3.sourcePeriodId", "Envanter dönemi seç."],
     ]);
   });
 });
@@ -128,7 +128,7 @@ describe("weightFormSchema", () => {
   });
 
   it("asks for at least one type", () => {
-    expect(issues(toFormValues())).toEqual([["rows", "En az bir değerlendirme türü seçin."]]);
+    expect(issues(toFormValues())).toEqual([["rows", "En az bir değerlendirme türü seç."]]);
   });
 });
 

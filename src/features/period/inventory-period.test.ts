@@ -14,8 +14,8 @@ const ID = "5eed3000-0000-4000-8000-0000000000a1";
 
 describe("inventoryPeriodTitle / inventoryPeriodSubtitle", () => {
   it("names the start and end inventory", () => {
-    expect(inventoryPeriodTitle("baseline_inventory")).toBe("Program geneli • Başlangıç Envanteri");
-    expect(inventoryPeriodTitle("end_inventory")).toBe("Program geneli • Bitiş Envanteri");
+    expect(inventoryPeriodTitle("baseline_inventory")).toBe("Program geneli • Başlangıç envanteri");
+    expect(inventoryPeriodTitle("end_inventory")).toBe("Program geneli • Bitiş envanteri");
     expect(inventoryPeriodSubtitle("baseline_inventory")).toBe("Program başı envanteri");
     expect(inventoryPeriodSubtitle("end_inventory")).toBe("Program sonu envanteri");
   });

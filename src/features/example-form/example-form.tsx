@@ -38,7 +38,7 @@ export function ExampleForm() {
       <CardHeader>
         <CardTitle as="h1">Örnek form</CardTitle>
         <CardDescription>
-          Alanları boş ya da hatalı bırakıp göndererek doğrulamayı deneyin.
+          Alanları boş ya da hatalı bırakıp göndererek doğrulamayı dene.
         </CardDescription>
       </CardHeader>
       <form noValidate onSubmit={handleSubmit(onSubmit)}>

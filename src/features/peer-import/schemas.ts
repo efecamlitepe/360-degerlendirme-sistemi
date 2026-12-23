@@ -103,8 +103,8 @@ export function createPeerRowSchema(
     );
 }
 
-const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seçin.";
-const NO_PERIOD = "Dosyanın ait olduğu dönemi seçin.";
+const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seç.";
+const NO_PERIOD = "Dosyanın ait olduğu dönemi seç.";
 
 /**
  * Önizleme isteği: dönem, Storage'daki dosyanın yolu ve zaten kayıtlı

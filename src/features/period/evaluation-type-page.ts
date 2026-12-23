@@ -22,7 +22,7 @@ import { periodDetailPath, periodSprintLabel } from "./period-detail";
 import { isInventorySource } from "./schemas";
 
 export const TYPE_PAGE_MESSAGES = {
-  loadFailed: "Değerlendirme türü yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Değerlendirme türü yüklenemedi. Lütfen sayfayı yenile.",
   noResponses: "Henüz yanıt yok.",
 } as const;
 

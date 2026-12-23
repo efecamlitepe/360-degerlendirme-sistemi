@@ -48,7 +48,7 @@ export function BankQuestionPicker({ periodId, picker }: { periodId: string; pic
           setFeedback({ type: "error", message: result.message });
         }
       } catch {
-        setFeedback({ type: "error", message: "Sorular döneme eklenemedi. Lütfen tekrar deneyin." });
+        setFeedback({ type: "error", message: "Sorular döneme eklenemedi. Lütfen tekrar dene." });
       }
     });
   }
@@ -121,7 +121,7 @@ export function BankQuestionPicker({ periodId, picker }: { periodId: string; pic
                       {question.isAdded && <span className="text-muted-foreground">Eklendi</span>}
                       {!question.isAdded && question.hasInactiveCompetency && (
                         <span className="text-muted-foreground">
-                          Yetkinliği kullanılmıyor; önce havuzda değiştirin.
+                          Yetkinliği kullanılmıyor; önce havuzda değiştir.
                         </span>
                       )}
                       </label>

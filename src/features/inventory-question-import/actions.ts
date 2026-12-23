@@ -28,8 +28,8 @@ import {
   questionImportPath,
 } from "./upload";
 
-const FAILED_MESSAGE = "İşlem tamamlanamadı. Biraz sonra yeniden deneyin.";
-const FILE_NOT_FOUND_MESSAGE = "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin.";
+const FAILED_MESSAGE = "İşlem tamamlanamadı. Biraz sonra yeniden dene.";
+const FILE_NOT_FOUND_MESSAGE = "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle.";
 
 export type InventoryUploadTicket = { importId: string; uploadUrl: string; contentType: string };
 

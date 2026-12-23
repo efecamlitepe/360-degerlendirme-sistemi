@@ -92,7 +92,7 @@ export function ImportFixRowForm({ row, columns, onFix }: ImportFixRowFormProps)
                   >
                     {/* The file's value stays selectable until a person is picked. */}
                     {!column.options.some((option) => option.value === value) && (
-                      <option value={value}>{value === "" ? "Seçin" : `${value} (dosyadaki değer)`}</option>
+                      <option value={value}>{value === "" ? "Seç" : `${value} (dosyadaki değer)`}</option>
                     )}
                     {column.options.map((option) => (
                       <option key={option.value} value={option.value}>

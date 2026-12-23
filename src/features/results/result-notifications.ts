@@ -34,13 +34,13 @@ export function formatResultNotification(
 ): Pick<ResultNotificationItem, "title" | "description"> {
   if (republished) {
     return {
-      title: `${periodTitle} değerlendirme sonuçlarınız yeniden yayımlandı.`,
-      description: "Güncel sonuçlarınızı inceleyebilirsiniz.",
+      title: `${periodTitle} değerlendirme sonuçların yeniden yayımlandı.`,
+      description: "Güncel sonuçlarını inceleyebilirsin.",
     };
   }
   return {
-    title: `${periodTitle} değerlendirme sonuçlarınız yayımlandı.`,
-    description: "Sonuçlarınızı inceleyebilirsiniz.",
+    title: `${periodTitle} değerlendirme sonuçların yayımlandı.`,
+    description: "Sonuçlarını inceleyebilirsin.",
   };
 }
 

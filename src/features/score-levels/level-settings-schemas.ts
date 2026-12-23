@@ -50,7 +50,7 @@ export const LEVEL_SETTINGS_MESSAGES = {
   invalidRaterType: "Geçersiz değerlendirme türü.",
   labelRequired: "Seviye adı boş olamaz.",
   labelTooLong: `Seviye adı en fazla ${LEVEL_LABEL_MAX_LENGTH} karakter olabilir.`,
-  scoreInvalid: "Geçerli bir puan girin.",
+  scoreInvalid: "Geçerli bir puan gir.",
   scorePrecision: "Puan en fazla iki ondalık basamak içerebilir.",
   scoreRange: `Puan ${SCORE_MIN} ile ${SCORE_MAX} arasında olmalıdır.`,
   minGreaterThanMax: "En düşük puan, en yüksek puandan büyük olamaz.",

@@ -5,12 +5,12 @@ import { z } from "zod";
 import type { NotificationRow } from "./rpc-types";
 
 export const NOTIFICATION_MESSAGES = {
-  loadFailed: "Bildirimler yüklenemedi. Lütfen sayfayı yenileyin.",
-  markFailed: "Bildirim güncellenemedi. Lütfen tekrar deneyin.",
+  loadFailed: "Bildirimler yüklenemedi. Lütfen sayfayı yenile.",
+  markFailed: "Bildirim güncellenemedi. Lütfen tekrar dene.",
   invalidId: "Geçersiz bildirim.",
   allRead: "Tüm bildirimler okundu olarak işaretlendi.",
-  preferencesLoadFailed: "Ayarlar yüklenemedi. Lütfen sayfayı yenileyin.",
-  preferencesSaveFailed: "Ayarlar kaydedilemedi. Lütfen tekrar deneyin.",
+  preferencesLoadFailed: "Ayarlar yüklenemedi. Lütfen sayfayı yenile.",
+  preferencesSaveFailed: "Ayarlar kaydedilemedi. Lütfen tekrar dene.",
   preferencesSaved: "Bildirim tercihlerin kaydedildi.",
 } as const;
 

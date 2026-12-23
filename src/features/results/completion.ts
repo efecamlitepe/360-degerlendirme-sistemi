@@ -722,7 +722,7 @@ export async function loadOverallCompletion(
     console.error("Failed to load overall completion rate", error);
     return {
       ok: false,
-      message: "Tamamlama oranı yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Tamamlama oranı yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

@@ -41,7 +41,7 @@ const TOTAL_WEIGHT = 100;
 const WEIGHT_TOLERANCE = 1e-9;
 
 const weightMessage = "Ağırlık 0'dan büyük, en fazla 100 olmalıdır.";
-const requiredMessage = "En az bir değerlendirme türü seçin.";
+const requiredMessage = "En az bir değerlendirme türü seç.";
 
 const typeWeightSchema = z.object({
   evaluationType: z

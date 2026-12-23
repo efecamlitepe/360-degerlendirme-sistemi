@@ -61,12 +61,12 @@ describe("parsePeriodParam", () => {
 describe("loadMyFeedback", () => {
   it("rol reddinde hiçbir RPC çağırmaz", async () => {
     const deps = makeDeps({
-      authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." })),
+      authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." })),
     });
 
     const result = await loadMyFeedback(null, deps);
 
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(deps.listFeedbackPeriods).not.toHaveBeenCalled();
     expect(deps.getFeedbackSummary).not.toHaveBeenCalled();
     expect(deps.recordScopeDenied).not.toHaveBeenCalled();

@@ -271,7 +271,7 @@ describe("saveLevelSettings", () => {
 
     expect(result).toEqual({ ok: false, message: LEVEL_SETTINGS_MESSAGES.levelUsedByProgram });
     expect(LEVEL_SETTINGS_MESSAGES.levelUsedByProgram).toBe(
-      "Bu seviye program seviyesi olarak seçilmiş. Önce Program seviyesi sayfasından değiştirin.",
+      "Bu seviye program seviyesi olarak seçilmiş. Önce Program seviyesi sayfasından değiştir.",
     );
     expect(deps.logError).not.toHaveBeenCalled();
   });

@@ -48,7 +48,7 @@ const choiceQuestion: FormQuestionRow = {
 };
 const textQuestion: FormQuestionRow = {
   id: textId,
-  body: "Eklemek istediğiniz görüşler nelerdir?",
+  body: "Eklemek istediğin görüşler nelerdir?",
   position: 2,
   question_type: "open_ended",
   rater_types: ["teammate"],
@@ -329,7 +329,7 @@ describe("submitEvaluation when the period ends (US 1.4.4 AC1)", () => {
       { assignmentId },
       makeDeps({
         fetchPeriod,
-        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme izniniz yok."); },
+        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme iznin yok."); },
       }),
     );
 
@@ -340,7 +340,7 @@ describe("submitEvaluation when the period ends (US 1.4.4 AC1)", () => {
     const result = await submitEvaluation(
       { assignmentId },
       makeDeps({
-        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme izniniz yok."); },
+        submitAssignment: async () => { throw dbError("42501", "Bu formu gönderme iznin yok."); },
       }),
     );
 

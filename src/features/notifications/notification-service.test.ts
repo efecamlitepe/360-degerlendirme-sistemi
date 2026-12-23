@@ -13,7 +13,7 @@ import { BELL_LIMIT, NOTIFICATION_MESSAGES as M, PAGE_LIMIT } from "./notificati
 
 const ID = "11111111-1111-4111-8111-111111111111";
 const allow = vi.fn(async () => ({ ok: true as const, userId: "u1" }));
-const deny = vi.fn(async () => ({ ok: false as const, message: "Oturum açmanız gerekiyor." }));
+const deny = vi.fn(async () => ({ ok: false as const, message: "Oturum açman gerekiyor." }));
 
 const rows = [
   {
@@ -45,7 +45,7 @@ describe("loadBell", () => {
     const list = vi.fn();
     expect(await loadBell({ authorize: deny, countUnread: vi.fn(), list })).toEqual({
       ok: false,
-      message: "Oturum açmanız gerekiyor.",
+      message: "Oturum açman gerekiyor.",
     });
     expect(list).not.toHaveBeenCalled();
   });
@@ -78,7 +78,7 @@ describe("loadUnreadCount", () => {
     const countUnread = vi.fn();
     expect(await loadUnreadCount({ authorize: deny, countUnread })).toEqual({
       ok: false,
-      message: "Oturum açmanız gerekiyor.",
+      message: "Oturum açman gerekiyor.",
     });
     expect(countUnread).not.toHaveBeenCalled();
   });

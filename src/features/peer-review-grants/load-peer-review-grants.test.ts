@@ -99,12 +99,12 @@ describe("loadPeerReviewGrants", () => {
   it("returns the denial without reading data", async () => {
     const listGrants = vi.fn();
     const result = await loadPeerReviewGrants({
-      authorize: async () => ({ ok: false, message: "Bu işlem için yetkiniz yok." }),
+      authorize: async () => ({ ok: false, message: "Bu işlem için yetkin yok." }),
       listProgramTeamRoleRows: vi.fn(),
       listGrants,
       listUsersByIds: vi.fn(),
     });
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(listGrants).not.toHaveBeenCalled();
   });
 

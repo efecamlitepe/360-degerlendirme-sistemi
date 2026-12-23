@@ -342,9 +342,9 @@ describe("getOverallCompletion access denial log (US 3.2.3 AC3)", () => {
   it("gates with requireRole('program_ekibi') using audit resource completion_page and reads no data on denial", async () => {
     const { client, from } = fakeRpcClient();
     mocks.createClient.mockResolvedValue(client);
-    mocks.requireRole.mockResolvedValue({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    mocks.requireRole.mockResolvedValue({ ok: false, message: "Bu işlem için yetkin yok." });
 
-    expect(await getOverallCompletion(PERIOD_ID)).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(await getOverallCompletion(PERIOD_ID)).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(mocks.requireRole).toHaveBeenCalledExactlyOnceWith(["program_ekibi"], {
       supabase: client,
       audit: { resource: "completion_page", periodId: PERIOD_ID },

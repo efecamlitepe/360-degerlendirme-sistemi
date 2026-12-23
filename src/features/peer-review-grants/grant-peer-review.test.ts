@@ -7,7 +7,7 @@ const VIEWER = "00000000-0000-4000-8000-0000000000aa";
 const OTHER = "00000000-0000-4000-8000-0000000000bb";
 
 const allow = async () => ({ ok: true as const, userId: VIEWER });
-const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." });
+const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." });
 const dbError = (code: string) => Object.assign(new Error("db"), { code });
 
 describe("grantPeerReview", () => {
@@ -21,7 +21,7 @@ describe("grantPeerReview", () => {
   it("checks permission before reading the input", async () => {
     const grant = vi.fn(async () => {});
     const result = await grantPeerReview({ userId: "abc" }, { authorize: deny, grant });
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(grant).not.toHaveBeenCalled();
   });
 

@@ -106,8 +106,8 @@ function parseInventoryLabel(label: string): {
   return { title, subtitle, status, statusVariant };
 }
 
-const UPLOAD_ERROR = "Dosya yüklenemedi. Lütfen tekrar deneyin.";
-const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seçin.";
+const UPLOAD_ERROR = "Dosya yüklenemedi. Lütfen tekrar dene.";
+const NO_FILE = "Yüklenecek CSV ya da XLSX dosyasını seç.";
 
 /**
  * Dosyayı sunucunun verdiği yola yükler ve önizleme için yolu döndürür.
@@ -208,7 +208,7 @@ export function InventoryUploadForm({
     <div className="flex flex-col gap-6">
       <PageHeader
         title={config.title}
-        description="Tek katılımcının ya da birden çok katılımcının cevaplarını CSV veya XLSX dosyasıyla yükleyin. Satırlar katılımcıyla e-posta adresinden eşleşir."
+        description="Tek katılımcının ya da birden çok katılımcının cevaplarını CSV veya XLSX dosyasıyla yükle. Satırlar katılımcıyla e-posta adresinden eşleşir."
       />
 
       <Stepper
@@ -296,7 +296,7 @@ export function InventoryUploadForm({
                       )}
                     </>
                   ) : (
-                    <span className="flex-1 text-sm text-[var(--text-secondary)]">Dönem seçin</span>
+                    <span className="flex-1 text-sm text-[var(--text-secondary)]">Dönem seç</span>
                   )}
                   <ChevronDown
                     aria-hidden="true"

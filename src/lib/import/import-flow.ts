@@ -91,7 +91,7 @@ export type PreviewImportResult<T> = {
 const PATH_ISSUE: ImportIssue = {
   rowNumber: null,
   column: null,
-  message: "Dosya bulunamadı. Dosyayı yeniden yükleyin.",
+  message: "Dosya bulunamadı. Dosyayı yeniden yükle.",
   severity: "error",
 };
 

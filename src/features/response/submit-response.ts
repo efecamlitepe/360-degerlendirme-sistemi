@@ -15,8 +15,8 @@ export const RESPONSE_MESSAGES = {
   invalid: "Cevap bilgileri geçersiz.",
   questionNotFound: "Soru bulunamadı ya da bu dönemde cevaplanamıyor.",
   optionNotInQuestion: "Seçilen seçenek bu soruya ait değil.",
-  forbidden: "Bu cevabı kaydetme yetkiniz yok ya da dönem açık değil.",
-  saveFailed: "Cevap kaydedilemedi. Lütfen tekrar deneyin.",
+  forbidden: "Bu cevabı kaydetme yetkin yok ya da dönem açık değil.",
+  saveFailed: "Cevap kaydedilemedi. Lütfen tekrar dene.",
 } as const;
 
 /** Postgres error code raised by submit_response when the person may not answer. */

@@ -180,7 +180,7 @@ export function noQuestionsBlocker(types: readonly EvaluationTypeKey[]): string 
   const unpickable = types.filter((key) => !canPickQuestions(key)).map((key) => evaluationTypeOf(key).label);
   return unpickable.length === 0
     ? text
-    : `${text} ${unpickable.join(", ")} için soru seçilemez; Türler adımında seçimini kaldırın.`;
+    : `${text} ${unpickable.join(", ")} için soru seçilemez; Türler adımında seçimini kaldır.`;
 }
 
 /** "12 soru · Soru havuzu" / "3 soru · Seçilen sorular" / "Soru yok · Soru havuzu". */
@@ -302,7 +302,7 @@ export function removeQuestionFromEvaluation(
 }
 
 export const SPRINT_WIZARD_FORMS_MESSAGES = {
-  unexpected: "Soru havuzu yüklenemedi. Sayfayı yenileyip tekrar deneyin.",
+  unexpected: "Soru havuzu yüklenemedi. Sayfayı yenileyip tekrar dene.",
 } as const;
 
 export type LoadSprintWizardQuestionPoolDeps = {
@@ -368,7 +368,7 @@ export type SprintWizardFormPreviewInput = z.infer<typeof sprintWizardFormPrevie
 
 export const SPRINT_WIZARD_FORM_PREVIEW_MESSAGES = {
   invalid: "Bu formun önizlemesi açılamadı.",
-  unexpected: "Önizleme yüklenemedi. Lütfen tekrar deneyin.",
+  unexpected: "Önizleme yüklenemedi. Lütfen tekrar dene.",
 } as const;
 
 export type LoadSprintWizardFormPreviewDeps = {

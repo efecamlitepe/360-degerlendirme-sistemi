@@ -68,7 +68,7 @@ describe("relation options", () => {
     expect(RELATION_ORDER).toEqual(["self", "each_other", "person", "program"]);
     expect(RELATION_OPTIONS).toEqual({
       self: { title: "Öz değerlendirme", description: "Herkes kendini değerlendirir" },
-      each_other: { title: "Akran değerlendirmesi", description: "Aynı squad'dan en fazla 4 kişi" },
+      each_other: { title: "Akran değerlendirmesi", description: "Aynı ekipten en fazla 4 kişi" },
       person: { title: "Belirli bir kişi", description: "Seçtiğin kişi hakkında yanıt toplanır" },
       program: { title: "Program ya da etkinlik", description: "Bir kişi değil, deneyim değerlendirilir" },
     });
@@ -146,7 +146,7 @@ describe("relationPreview", () => {
   it("peer, big squad: 4 given and 4 received each, anonymous with the 3-person threshold", () => {
     const preview = relationPreview(state({ ...BIG_SQUAD, subjects: ["each_other"] }), DATA, "each_other");
     expect(sentenceText(preview.sentence)).toBe(
-      "Ada Kaya, squad'ından 4 kişiyi değerlendirir. Onu da 4 kişi değerlendirir.",
+      "Ada Kaya, ekibinden 4 kişiyi değerlendirir. Onu da 4 kişi değerlendirir.",
     );
     expect(preview.sentence.filter((part) => part.strong).map((part) => part.text)).toEqual(["Ada Kaya", "4 kişiyi"]);
     expect(preview.from.label).toBe("Ada Kaya");
@@ -159,7 +159,7 @@ describe("relationPreview", () => {
   it("peer, small squad: everyone evaluates everyone else", () => {
     const preview = relationPreview(state({ ...SMALL_SQUAD, subjects: ["each_other"] }), DATA, "each_other");
     expect(sentenceText(preview.sentence)).toBe(
-      "İlker Öz, squad'ından 2 kişiyi değerlendirir. Onu da 2 kişi değerlendirir.",
+      "İlker Öz, ekibinden 2 kişiyi değerlendirir. Onu da 2 kişi değerlendirir.",
     );
     expect(preview.taskCount).toBe(6);
   });
@@ -170,7 +170,7 @@ describe("relationPreview", () => {
 
   it("peer, one person alone in the selection: nobody to evaluate", () => {
     const preview = relationPreview(state({ audienceMode: "person", personIds: ["a1"], subjects: ["each_other"] }), DATA, "each_other");
-    expect(sentenceText(preview.sentence)).toBe("Ada Kaya için squad'da değerlendirecek başka kişi yok.");
+    expect(sentenceText(preview.sentence)).toBe("Ada Kaya için ekipte değerlendirecek başka kişi yok.");
     expect(preview.taskCount).toBe(0);
   });
 
@@ -181,7 +181,7 @@ describe("relationPreview", () => {
   it("peer with nobody chosen: general sentence", () => {
     const preview = relationPreview(state({ ...NOBODY, subjects: ["each_other"] }), DATA, "each_other");
     expect(sentenceText(preview.sentence)).toBe(
-      "Herkes squad'ından en fazla 4 kişiyi değerlendirir. Onu da en fazla 4 kişi değerlendirir.",
+      "Herkes ekibinden en fazla 4 kişiyi değerlendirir. Onu da en fazla 4 kişi değerlendirir.",
     );
     expect(preview.to.people).toEqual([]);
     expect(preview.tags).toEqual(["0 görev", "Anonim"]);

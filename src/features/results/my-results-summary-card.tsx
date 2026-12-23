@@ -40,10 +40,10 @@ export function MyResultsSummaryCard({
       <div className="flex flex-col justify-between gap-6">
         <div className="flex flex-col gap-3">
           <h2 id="my-summary-heading" className="text-h2">
-            {latestTitle} puanınız
+            {latestTitle} puanın
           </h2>
           {summary.latest === null ? (
-            <p>Bu dönemin genel puanı gösterilmiyor. Ayrıntıyı dönemin sonuç sayfasında görebilirsiniz.</p>
+            <p>Bu dönemin genel puanı gösterilmiyor. Ayrıntıyı dönemin sonuç sayfasında görebilirsin.</p>
           ) : (
             <>
               <p className="flex items-baseline gap-2">
@@ -75,13 +75,13 @@ export function MyResultsSummaryCard({
 }
 
 function Change({ value }: { value: number }) {
-  if (value === 0) return <p>Önceki döneminizle aynı.</p>;
+  if (value === 0) return <p>Önceki döneminle aynı.</p>;
   const Icon = value > 0 ? TrendingUp : TrendingDown;
   return (
     <p className="flex items-center gap-2">
       <Icon className="size-5 shrink-0 text-[var(--accent-on-inverse)]" aria-hidden="true" />
       <span>
-        Önceki döneminizden{" "}
+        Önceki döneminden{" "}
         <strong className="font-semibold tabular-nums">{formatScore(Math.abs(value))} puan</strong>{" "}
         {value > 0 ? "yüksek." : "düşük."}
       </span>
@@ -104,7 +104,7 @@ function lineSegments(points: readonly GrowthPoint[]) {
 function GrowthLine({ points }: { points: readonly GrowthPoint[] }) {
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <h3 className="text-h3">Gelişim çizginiz</h3>
+      <h3 className="text-h3">Gelişim çizgin</h3>
       <div className="relative pl-6">
         {/* Çizim alanı: üstte puan yazısı, altta dönem adı için yer kalır. */}
         <div aria-hidden="true" className="absolute top-8 right-0 bottom-8 left-6">

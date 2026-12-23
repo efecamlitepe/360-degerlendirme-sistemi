@@ -32,7 +32,7 @@ export function FixableRows({ rows, onFix }: FixableRowsProps) {
           Sorunlu satırlar
         </h2>
         <p className="text-sm text-muted-foreground">
-          Bu satırlar aktarılamadı. Eksik alanı doldurun ya da kişiyi listeden seçin; satır yeniden kontrol
+          Bu satırlar aktarılamadı. Eksik alanı doldurun ya da kişiyi listeden seç; satır yeniden kontrol
           edilir ve geçerliyse aktarılır.
         </p>
       </div>

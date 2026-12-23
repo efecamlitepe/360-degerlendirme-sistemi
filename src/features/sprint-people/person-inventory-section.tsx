@@ -7,7 +7,7 @@ import type { MemberStatus } from "@/features/mentor-inventory-progress/inventor
 import type { PersonInventory } from "./person-inventory";
 
 export const NO_INVENTORY_TEXT = "Envanter sonucu yok";
-export const INVENTORY_LOAD_FAILED = "Envanter sonuçları okunamadı. Sayfayı yenileyip tekrar deneyin.";
+export const INVENTORY_LOAD_FAILED = "Envanter sonuçları okunamadı. Sayfayı yenileyip tekrar dene.";
 
 const STATUS_NOTES: Record<Exclude<MemberStatus, "compared">, string> = {
   no_end: "Bitiş envanteri sonucu yok; fark hesaplanamadı.",

@@ -25,7 +25,7 @@ const periods: PeriodListItem[] = [
   {
     id: "inv",
     sprintId: null,
-    sprintName: "Ana Envanter · dönem başı",
+    sprintName: "Ana envanter · dönem başı",
     teamName: "—",
     teamId: null,
     startsAt: "2026-12-14T06:00:00Z",
@@ -81,7 +81,7 @@ describe("PeriodOverviewTable (038 EK 3: timeline)", () => {
     const inventoryAt = html.indexOf(">Geçmiş akran aktarımı<");
     expect(inventoryAt).toBeGreaterThan(-1);
     expect(inventoryAt).toBeLessThan(html.indexOf(">Sprint 1</span>"));
-    expect(html).not.toContain("Ana Envanter · dönem başı");
+    expect(html).not.toContain("Ana envanter · dönem başı");
 
     // Closed import: program wide, days + hours, participants, "Detay".
     expect(html).toContain("Program geneli · sprintten bağımsız");
@@ -96,7 +96,7 @@ describe("PeriodOverviewTable (038 EK 3: timeline)", () => {
     expect(html).toContain("360° değerlendirme · kapanışa 3 gün");
     expect(html).toContain("%33 tamamlandı");
     expect(html).toContain("width:33%");
-    expect(html).toContain("1 squad · 3 kişi");
+    expect(html).toContain("1 ekip · 3 kişi");
     expect(html).toMatch(/aria-label="Sprint 1: Takip et"[^>]*href="\/donemler\/sprint\/11\?donem=7"/);
     expect(html).toContain('data-tone="open"');
     expect(html).toContain("border-[var(--accent-default)]");
@@ -154,7 +154,7 @@ describe("PeriodOverviewTable (038 EK 3: timeline)", () => {
     expect(cards[1]).toMatch(/<a data-slot="row-link" aria-label="Sprint 1: Takip et"[^>]*href="\/donemler\/sprint\/11\?donem=7"/);
     expect(cards[0]).toMatch(/<a data-slot="row-link" aria-label="Geçmiş akran aktarımı: Detay"[^>]*href="\/donemler\/inv"/);
     // The scope pill stays.
-    expect(cards[1]).toContain("1 squad · 3 kişi");
+    expect(cards[1]).toContain("1 ekip · 3 kişi");
   });
 
   it("colours the line after a closed item and names each node's status (Efe 23 Ara)", () => {

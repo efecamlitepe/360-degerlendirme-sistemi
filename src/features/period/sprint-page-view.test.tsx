@@ -78,10 +78,10 @@ describe("SprintPageView", () => {
   it("shows the four squad cards with Sprinti yönet", () => {
     const html = render();
     expect([...html.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((match) => match[1])).toEqual([
-      "Squad 1 · Divizyon Günlüğü",
-      "Squad 2 · 360° Değerlendirme",
-      "Squad 3 · Marketplace",
-      "Squad 4 · Program İzleme",
+      "Ekip 1 · Divizyon Günlüğü",
+      "Ekip 2 · 360° Değerlendirme",
+      "Ekip 3 · Marketplace",
+      "Ekip 4 · Program İzleme",
     ]);
     expect(html.match(/>Sprinti yönet<\/a>/g)).toHaveLength(4);
     expect(html).toContain('href="/donemler/s3-gunluk"');
@@ -117,23 +117,23 @@ describe("SprintPageView with inventories", () => {
   it("shows an inventory once, after the squads, with a way into its records", () => {
     const html = view();
     expect(html.match(/>Başlangıç envanteri<\/h3>/g)).toHaveLength(1);
-    expect(html.indexOf(">Envanter testleri</h2>")).toBeGreaterThan(html.indexOf("Squad 4 · Program İzleme</h2>"));
+    expect(html.indexOf(">Envanter testleri</h2>")).toBeGreaterThan(html.indexOf("Ekip 4 · Program İzleme</h2>"));
     expect(html).toContain("Kayıtları yönet (2)");
     expect(html).toContain('href="/donemler/inv-360"');
   });
 
   it("shows the tabs and the squads first; types only in the 360 view", () => {
     const html = view();
-    expect(selected(html)).toEqual(["Tümü", "Tüm squadlar"]);
+    expect(selected(html)).toEqual(["Tümü", "Tüm ekipler"]);
     expect(html).toContain('href="/donemler/sprint/3?donem=7&amp;degerlendirme=envanter"');
     expect(html).not.toContain("Filtrele</button>");
   });
 
   it("filters by squad inside the 360 view", () => {
     const html = view("donem=7&squad=1");
-    expect(selected(html)).toEqual(["360° değerlendirme", "Squad 1 · Divizyon Günlüğü"]);
-    expect(html).toContain("Squad 1 · Divizyon Günlüğü</h2>");
-    expect(html).not.toContain("Squad 2 · 360° Değerlendirme</h2>");
+    expect(selected(html)).toEqual(["360° değerlendirme", "Ekip 1 · Divizyon Günlüğü"]);
+    expect(html).toContain("Ekip 1 · Divizyon Günlüğü</h2>");
+    expect(html).not.toContain("Ekip 2 · 360° Değerlendirme</h2>");
     expect(html).not.toContain(">Envanter testleri</h2>");
   });
 
@@ -141,13 +141,13 @@ describe("SprintPageView with inventories", () => {
     const trigger = (html: string) =>
       [...html.matchAll(/data-filter-trigger=""[^>]*>[\s\S]*?<span class="truncate[^"]*">([^<]*)</g)].map((m) => m[1]);
     const plain = view();
-    expect(trigger(plain)).toEqual(["Tüm squadlar"]);
+    expect(trigger(plain)).toEqual(["Tüm ekipler"]);
     expect(plain).not.toContain("Filtreleri temizle");
     // No row of squad buttons any more: the squad links are only the no-script fallback.
-    expect(plain).not.toMatch(/<a[^>]*rounded-full[^>]*>Squad 1 · Divizyon Günlüğü<\/a>/);
+    expect(plain).not.toMatch(/<a[^>]*rounded-full[^>]*>Ekip 1 · Divizyon Günlüğü<\/a>/);
 
     const one = view("donem=7&squad=1");
-    expect(trigger(one)).toEqual(["Squad 1 · Divizyon Günlüğü"]);
+    expect(trigger(one)).toEqual(["Ekip 1 · Divizyon Günlüğü"]);
     const clear = one.match(/<a href="([^"]*)"[^>]*>Filtreleri temizle<\/a>/);
     expect(clear?.[1]).toBeDefined();
     expect(clear?.[1]).not.toContain("squad=");
@@ -168,7 +168,7 @@ describe("SprintPageView with inventories", () => {
     const one = view("donem=7&squad=1");
     // The chosen squad's button is highlighted with the accent.
     expect(one).toMatch(/data-filter-trigger="" data-active="true"[^>]*border-\[var\(--accent-default\)\] bg-\[var\(--accent-subtle\)\]/);
-    expect(summary(one)).toMatch(/^\d+ \/ \d+ değerlendirme gösteriliyor · Squad 1 · Divizyon Günlüğü$/);
+    expect(summary(one)).toMatch(/^\d+ \/ \d+ değerlendirme gösteriliyor · Ekip 1 · Divizyon Günlüğü$/);
     // "Filtreleri temizle" looks like the page's small outline buttons.
     expect(one).toMatch(/<a href="[^"]*" class="[^"]*h-9[^"]*">Filtreleri temizle<\/a>/);
     // The sections are redrawn for each choice (keyed wrapper with a short fade).
@@ -179,7 +179,7 @@ describe("SprintPageView with inventories", () => {
     const html = view("squad=1&degerlendirme=envanter");
     expect(selected(html)).toEqual(["Envanter testi"]);
     expect(html).toContain(">Envanter testleri</h2>");
-    expect(html).not.toContain("Tüm squadlar");
-    expect(html).not.toContain("Squad 1 · Divizyon Günlüğü</h2>");
+    expect(html).not.toContain("Tüm ekipler");
+    expect(html).not.toContain("Ekip 1 · Divizyon Günlüğü</h2>");
   });
 });

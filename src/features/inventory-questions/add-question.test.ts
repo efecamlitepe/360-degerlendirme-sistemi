@@ -62,8 +62,8 @@ describe("addQuestionToSet", () => {
   });
 
   it("checks access and the iteration first", async () => {
-    const denied = deps({ authorize: async () => ({ ok: false, message: "Yetkiniz yok." }) });
-    expect(await addQuestionToSet(2, { questions: [question] }, denied)).toEqual({ ok: false, message: "Yetkiniz yok." });
+    const denied = deps({ authorize: async () => ({ ok: false, message: "Yetkin yok." }) });
+    expect(await addQuestionToSet(2, { questions: [question] }, denied)).toEqual({ ok: false, message: "Yetkin yok." });
     expect(await addQuestionToSet("x", { questions: [question] }, deps())).toEqual({
       ok: false,
       message: ADD_QUESTION_MESSAGES.noIteration,

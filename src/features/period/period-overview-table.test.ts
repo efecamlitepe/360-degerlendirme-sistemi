@@ -126,8 +126,8 @@ describe("commonStatus", () => {
 
 describe("scope texts", () => {
   it("writes squads and people of a sprint", () => {
-    expect(sprintScopeText(4, 46)).toBe("4 squad · 46 kişi");
-    expect(sprintScopeText(2, null)).toBe("2 squad");
+    expect(sprintScopeText(4, 46)).toBe("4 ekip · 46 kişi");
+    expect(sprintScopeText(2, null)).toBe("2 ekip");
   });
 
   it("writes participants of a period without a sprint", () => {
@@ -145,7 +145,7 @@ describe("buildOverviewRows", () => {
     period({
       id: "inv-start",
       sprintId: null,
-      sprintName: "Ana Envanter · dönem başı",
+      sprintName: "Ana envanter · dönem başı",
       teamId: null,
       source: "peer_import",
       startsAt: "2026-12-14T06:00:00Z",
@@ -182,7 +182,7 @@ describe("buildOverviewRows", () => {
       "inv-end": { assigned: 3, completed: 0, participantIds: ["u1"] },
     };
     const sprintRow = buildOverviewRows(withDraft, sprints, 7, draftParticipation).find((row) => row.key === "sprint-11");
-    expect(sprintRow).toMatchObject({ assigned: 8, completed: 4, scopeText: "3 squad · 3 kişi" });
+    expect(sprintRow).toMatchObject({ assigned: 8, completed: 4, scopeText: "3 ekip · 3 kişi" });
     const endRow = buildOverviewRows(withDraft, sprints, 7, draftParticipation).find((row) => row.key === "inv-end");
     expect(endRow).toMatchObject({ assigned: 0, completed: 0 });
   });
@@ -200,14 +200,14 @@ describe("buildOverviewRows", () => {
       subtitle: "360° değerlendirme",
       startsAt: "2026-12-21T06:00:00Z",
       endsAt: "2026-12-26T10:00:00Z",
-      scopeText: "2 squad · 3 kişi",
+      scopeText: "2 ekip · 3 kişi",
       status: "active",
       assigned: 8,
       completed: 4,
       periodId: null,
       iterationId: 7,
     });
-    expect(rows[2]).toMatchObject({ scopeText: "1 squad · 0 kişi", status: "draft" });
+    expect(rows[2]).toMatchObject({ scopeText: "1 ekip · 0 kişi", status: "draft" });
   });
 
   it("shows a peer import as program wide, named by its type (038 EK 3)", () => {
@@ -284,7 +284,7 @@ describe("buildOverviewRows", () => {
   });
 
   it("leaves people out without loaded participation", () => {
-    expect(buildOverviewRows(periods, sprints, 7, undefined)[1]?.scopeText).toBe("2 squad");
+    expect(buildOverviewRows(periods, sprints, 7, undefined)[1]?.scopeText).toBe("2 ekip");
   });
 
   it("filters by sprint and by status", () => {
@@ -392,7 +392,7 @@ describe("buildOverviewRows with more than one evaluation in a sprint (Efe, 21 A
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
       kind: "sprint",
-      scopeText: "2 squad · 3 kişi",
+      scopeText: "2 ekip · 3 kişi",
       assigned: 10,
       completed: 7,
       status: "active",
@@ -420,7 +420,7 @@ describe("buildOverviewRows with an inventory tied to a sprint", () => {
       kind: "sprint",
       title: "Sprint 1",
       startsAt: "2026-12-21T06:00:00Z",
-      scopeText: "1 squad · 2 kişi",
+      scopeText: "1 ekip · 2 kişi",
       subtitle: "360° değerlendirme · Envanter testi",
       status: "active",
       assigned: 5,
@@ -431,7 +431,7 @@ describe("buildOverviewRows with an inventory tied to a sprint", () => {
   it("describes a sprint that has only the inventory by that inventory", () => {
     const rows = buildOverviewRows(periods.slice(0, 2), sprints.slice(0, 1), 7, participation);
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ kind: "sprint", subtitle: "Envanter testi", scopeText: "2 squad · 3 kişi", status: "closed", assigned: 3 });
+    expect(rows[0]).toMatchObject({ kind: "sprint", subtitle: "Envanter testi", scopeText: "2 ekip · 3 kişi", status: "closed", assigned: 3 });
     expect(rows[0]?.hasEvaluations).not.toBe(false);
   });
 });

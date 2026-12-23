@@ -39,7 +39,7 @@ export const DRAFTS_EMPTY_DESCRIPTION =
 export const DRAFT_DELETE_CONFIRM_TEXT =
   "Bu taslak kalıcı olarak silinecek. Daha önce oluşturulmuş değerlendirmeler etkilenmez.";
 export const DRAFT_DELETED_MESSAGE = "Taslak silindi.";
-export const DRAFT_DELETE_FAILED_MESSAGE = "Taslak silinemedi. Lütfen tekrar deneyin.";
+export const DRAFT_DELETE_FAILED_MESSAGE = "Taslak silinemedi. Lütfen tekrar dene.";
 
 /** "Ayşe Yılmaz" → "Ayşe Y."; "Ayşe Nur Yılmaz" → "Ayşe Nur Y."; one word stays as it is. */
 export function shortPersonName(fullName: string): string {

@@ -89,7 +89,7 @@ export function SprintSectionsView({
         <EmptyState
           icon={<SearchX />}
           title="Bu filtreye uyan değerlendirme yok"
-          description="Başka bir squad ya da tür seçin."
+          description="Başka bir ekip ya da tür seç."
           action={filtered ? <ClearFiltersLink href={clearHref} /> : undefined}
         />
       )}
@@ -142,12 +142,12 @@ function SprintFilter({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           {showSquads && (
             <FilterSelect
-              label="Squad"
+              label="Ekip"
               selectedValue={teamId === undefined ? ALL_VALUE : String(teamId)}
               options={[
                 {
                   value: ALL_VALUE,
-                  label: "Tüm squadlar",
+                  label: "Tüm ekipler",
                   description: countText({ evaluation: typeChoice }),
                   href: link({ evaluation }),
                 },

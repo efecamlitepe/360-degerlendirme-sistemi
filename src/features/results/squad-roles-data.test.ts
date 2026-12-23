@@ -82,7 +82,7 @@ describe("getSquadRoles (Efe rev41)", () => {
     mocks.requireRole.mockRejectedValueOnce(new Error("network"));
     await expect(getSquadRoles(["u1"])).resolves.toEqual({});
 
-    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkiniz yok" } as AuthResult);
+    mocks.requireRole.mockResolvedValueOnce({ ok: false, message: "Yetkin yok" } as AuthResult);
     await expect(getSquadRoles(["u1"])).resolves.toEqual({});
   });
 

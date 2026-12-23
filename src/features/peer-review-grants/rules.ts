@@ -11,17 +11,17 @@ export const PEER_REVIEW_GRANTS_RESOURCE = "peer_review_grants";
 export const REVOKE_REASON_MAX_LENGTH = 500;
 
 export const PEER_REVIEW_GRANT_MESSAGES = {
-  userRequired: "Yetki verilecek kişiyi seçin.",
+  userRequired: "Yetki verilecek kişiyi seç.",
   userInvalid: "Geçersiz kişi kimliği.",
   reasonTooLong: `Gerekçe en fazla ${REVOKE_REASON_MAX_LENGTH} karakter olabilir.`,
-  selfGrant: "Kendinize hesap yetkisi veremezsiniz.",
-  forbidden: "Bu işlem için yetkiniz yok.",
+  selfGrant: "Kendine hesap yetkisi veremezsin.",
+  forbidden: "Bu işlem için yetkin yok.",
   grantRejected:
-    "Yetki verilemedi. Kişi program ekibinde olmayabilir ya da zaten yetkili olabilir. Sayfayı yenileyip tekrar deneyin.",
-  noActiveGrant: "Bu kişinin aktif hesap yetkisi yok. Sayfayı yenileyip tekrar deneyin.",
-  loadFailed: "Hesap yetkileri yüklenemedi. Lütfen sayfayı yenileyin.",
-  grantFailed: "Yetki verilemedi. Lütfen tekrar deneyin.",
-  revokeFailed: "Yetki geri alınamadı. Lütfen tekrar deneyin.",
+    "Yetki verilemedi. Kişi program ekibinde olmayabilir ya da zaten yetkili olabilir. Sayfayı yenileyip tekrar dene.",
+  noActiveGrant: "Bu kişinin aktif hesap yetkisi yok. Sayfayı yenileyip tekrar dene.",
+  loadFailed: "Hesap yetkileri yüklenemedi. Lütfen sayfayı yenile.",
+  grantFailed: "Yetki verilemedi. Lütfen tekrar dene.",
+  revokeFailed: "Yetki geri alınamadı. Lütfen tekrar dene.",
   granted: "Hesap yetkisi verildi.",
   revoked: "Hesap yetkisi geri alındı.",
 } as const;

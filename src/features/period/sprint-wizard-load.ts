@@ -50,7 +50,7 @@ export type SprintWizardData = {
 };
 
 export const SPRINT_WIZARD_MESSAGES = {
-  unexpected: "Sprint listesi yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Sprint listesi yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export async function loadSprintWizard(
@@ -181,7 +181,7 @@ export function buildWizardSprints(input: {
         const mentorIds = raters && raters.mentor.size > 0 ? raters.mentor : (mentorIdsBySquad.get(teamId) ?? new Set());
         return {
           teamId,
-          teamName: squadName.get(teamId) ?? `Squad ${teamId}`,
+          teamName: squadName.get(teamId) ?? `Ekip ${teamId}`,
           participantCount: participantsBySquad.get(teamId) ?? 0,
           leadCount: raters?.lead.size ?? 0,
           mentorNames: [...mentorIds]

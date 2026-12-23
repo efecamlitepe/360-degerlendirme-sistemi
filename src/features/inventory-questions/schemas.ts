@@ -27,18 +27,18 @@ const SCORE_MAX = 5;
 const MIN_OPTIONS = 2;
 
 export const FIELD_MESSAGES = {
-  noQuestions: "En az bir soru ekleyin.",
+  noQuestions: "En az bir soru ekle.",
   section: "Bölüm adı zorunludur.",
   body: "Soru metni zorunludur.",
   bodyDuplicate:
     "Bu metin başka bir soruda var ya da dosyadaki “E-posta” sütunuyla aynı. Aktarımda sütunlar soru metniyle eşleştiği için her metin farklı olmalıdır.",
-  kind: "Cevap türünü seçin.",
+  kind: "Cevap türünü seç.",
   option: "Seçenek boş olamaz.",
   optionDuplicate: "Bu seçenek zaten var.",
   optionReserved: `“${CANNOT_EVALUATE_LABEL}” seçeneği sistem tarafından eklenir.`,
   optionAmbiguous:
-    "Bu seçenek, virgül yüzünden diğer seçeneklerin birlikte işaretlenmesiyle karışıyor. Virgülü kaldırın.",
-  optionsTooFew: `En az ${MIN_OPTIONS} seçenek girin.`,
+    "Bu seçenek, virgül yüzünden diğer seçeneklerin birlikte işaretlenmesiyle karışıyor. Virgülü kaldır.",
+  optionsTooFew: `En az ${MIN_OPTIONS} seçenek gir.`,
   score: `Puan ${SCORE_MIN} ile ${SCORE_MAX} arasında olmalı, en fazla iki ondalık basamak içermelidir.`,
 } as const;
 

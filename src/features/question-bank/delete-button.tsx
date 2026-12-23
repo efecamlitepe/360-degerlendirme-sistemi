@@ -50,7 +50,7 @@ export function DeleteButton({ questionId, questionBody, iconOnly = false, onDel
         onDeleted?.();
       } catch {
         setOpen(false);
-        setError("Soru silinemedi. Lütfen tekrar deneyin.");
+        setError("Soru silinemedi. Lütfen tekrar dene.");
       }
     });
   }

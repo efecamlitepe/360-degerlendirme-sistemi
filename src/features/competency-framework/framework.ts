@@ -29,7 +29,7 @@ export const COMPETENCY_TYPE_LABELS: Record<CompetencyType, string> = {
 };
 
 export const FRAMEWORK_MESSAGES = {
-  loadFailed: "Yetkinlik çerçevesi yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Yetkinlik çerçevesi yüklenemedi. Lütfen sayfayı yenile.",
   noRelations: "İlişkisi tanımlı olmadığı için eklenemez.",
 } as const;
 

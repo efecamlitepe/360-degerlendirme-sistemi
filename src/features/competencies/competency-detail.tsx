@@ -107,7 +107,7 @@ export function CompetencyDetail({ detail }: { detail: CompetencyDetailData }) {
             <EmptyState
               icon={<CircleHelp />}
               title="Bu yetkinliğe bağlı soru yok"
-              description="Soru havuzunda yeni soru eklerken bu yetkinliği seçebilirsiniz."
+              description="Soru havuzunda yeni soru eklerken bu yetkinliği seçebilirsin."
             />
           ) : (
             <ul className="flex flex-col divide-y divide-[var(--border-default)]">

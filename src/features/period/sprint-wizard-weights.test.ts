@@ -173,8 +173,8 @@ describe("saveSprintWizardWeights", () => {
   });
 
   it("checks the permission before anything else", async () => {
-    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) });
-    expect(await saveSprintWizardWeights(PERIOD, input, d)).toEqual({ ok: false, message: "Yetkiniz yok." });
+    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) });
+    expect(await saveSprintWizardWeights(PERIOD, input, d)).toEqual({ ok: false, message: "Yetkin yok." });
     expect(d.readPeriod).not.toHaveBeenCalled();
   });
 

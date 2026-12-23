@@ -104,7 +104,7 @@ const questions: FormQuestionRow[] = [
   },
   {
     id: "q-text",
-    body: "Eklemek istediğiniz görüşler nelerdir?",
+    body: "Eklemek istediğin görüşler nelerdir?",
     position: 3,
     question_type: "open_ended",
     rater_types: ["teammate"],

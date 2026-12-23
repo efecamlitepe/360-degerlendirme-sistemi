@@ -39,9 +39,9 @@ const sizeMessage = "Dosya en fazla 5 MB olabilir.";
 export const importUploadSchema = z.object({
   kind: z.enum(IMPORT_KINDS, { error: "Geçersiz aktarım türü." }),
   fileName: z
-    .string({ error: "Dosya seçin." })
+    .string({ error: "Dosya seç." })
     .trim()
-    .min(1, { error: "Dosya seçin." })
+    .min(1, { error: "Dosya seç." })
     .max(255, { error: "Dosya adı çok uzun." })
     .refine((name) => importExtension(name) !== null, {
       error: "Yalnızca .csv ve .xlsx dosyaları yüklenebilir.",

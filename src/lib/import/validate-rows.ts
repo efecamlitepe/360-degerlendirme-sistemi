@@ -40,7 +40,7 @@ export function validateRows<Key extends string, T>(
       issues: missing.map(([, column]) => ({
         rowNumber: 1,
         column: column.header,
-        message: `"${column.header}" sütunu dosyada yok. Şablondaki başlıkları değiştirmeyin.`,
+        message: `"${column.header}" sütunu dosyada yok. Şablondaki başlıkları değiştirme.`,
         severity: "error" as const,
         problem: "invalid" as const,
       })),

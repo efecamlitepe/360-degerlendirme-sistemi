@@ -117,7 +117,7 @@ describe("validateRows", () => {
       {
         rowNumber: 1,
         column: "Puan",
-        message: '"Puan" sütunu dosyada yok. Şablondaki başlıkları değiştirmeyin.',
+        message: '"Puan" sütunu dosyada yok. Şablondaki başlıkları değiştirme.',
         severity: "error",
         problem: "invalid",
       },

@@ -13,8 +13,8 @@ import type { PeriodListStatus } from "./period-status";
 import type { InventorySource } from "./schemas";
 
 const INVENTORY_PERIOD_TEXTS: Record<InventorySource, { name: string; subtitle: string }> = {
-  baseline_inventory: { name: "Başlangıç Envanteri", subtitle: "Program başı envanteri" },
-  end_inventory: { name: "Bitiş Envanteri", subtitle: "Program sonu envanteri" },
+  baseline_inventory: { name: "Başlangıç envanteri", subtitle: "Program başı envanteri" },
+  end_inventory: { name: "Bitiş envanteri", subtitle: "Program sonu envanteri" },
 };
 
 /** "Program geneli • Başlangıç Envanteri" (h1). */

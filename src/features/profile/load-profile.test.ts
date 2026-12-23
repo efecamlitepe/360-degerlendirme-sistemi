@@ -38,12 +38,12 @@ describe("formatFullName", () => {
 describe("loadProfile", () => {
   it("returns authorization error without reading profile tables", async () => {
     const deps = makeDeps({
-      authorize: vi.fn(async () => ({ ok: false as const, message: "Oturum açmanız gerekiyor." })),
+      authorize: vi.fn(async () => ({ ok: false as const, message: "Oturum açman gerekiyor." })),
     });
 
     const result = await loadProfile(deps);
 
-    expect(result).toEqual({ ok: false, message: "Oturum açmanız gerekiyor." });
+    expect(result).toEqual({ ok: false, message: "Oturum açman gerekiyor." });
     expect(deps.getUser).not.toHaveBeenCalled();
     expect(deps.getTeamNames).not.toHaveBeenCalled();
     expect(deps.hasPeerReviewAccess).not.toHaveBeenCalled();

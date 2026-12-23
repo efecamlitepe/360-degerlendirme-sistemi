@@ -30,7 +30,7 @@ export type SprintWizardScheduleErrors = {
 export const SCHEDULE_MESSAGES = {
   startsRequired: "Açılış tarihi zorunludur.",
   endsRequired: "Bitiş tarihi zorunludur.",
-  invalidDate: "Geçerli bir tarih girin.",
+  invalidDate: "Geçerli bir tarih gir.",
   endsBeforeStart: "Bitiş, açılıştan sonra olmalıdır.",
   endsInPast: "Bitiş tarihi geçmişte olamaz.",
 } as const;

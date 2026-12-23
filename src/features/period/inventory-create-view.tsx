@@ -368,7 +368,7 @@ function QuestionsStep({
     const reason =
       phase.source === "end_inventory"
         ? "Bitiş envanterinin soruları başlangıç envanteriyle aynıdır, değiştirilemez."
-        : "Sorular, bu sprintte başlangıç envanteri gönderilen squad'larla aynıdır, değiştirilemez.";
+        : "Sorular, bu sprintte başlangıç envanteri gönderilen ekiplerle aynıdır, değiştirilemez.";
     return (
       <SectionCard
         as="h2"
@@ -392,7 +392,7 @@ function QuestionsStep({
     <SectionCard
       as="h2"
       title="Envanter soruları"
-      description="Bu sprintin başlangıç envanterinde sorulacak soruları seçin. Bitiş envanteri de aynı soruları kullanır."
+      description="Bu sprintin başlangıç envanterinde sorulacak soruları seç. Bitiş envanteri de aynı soruları kullanır."
       action={
         data.iteration ? (
           <Button type="button" variant="outline" onClick={() => setAdding(true)}>
@@ -407,7 +407,7 @@ function QuestionsStep({
           titleAs="h3"
           icon={<ClipboardList />}
           title="Envanter sorusu yok"
-          description="Bu dönemin havuzunda henüz envanter sorusu yok. “Yeni soru ekle” ile ekleyin."
+          description="Bu dönemin havuzunda henüz envanter sorusu yok. “Yeni soru ekle” ile ekle."
         />
       ) : (
         <>
@@ -534,12 +534,12 @@ function ParticipantsStep({
       {data.listsAllSquads && data.squads.length > 0 ? (
         <StatusMessage variant="warning">
           Bu dönemde henüz sprint değerlendirmesi yok; bu yüzden bütün aktif squad&apos;lar listelendi. Döneme ait
-          olmayanların seçimini kaldırın.
+          olmayanların seçimini kaldır.
         </StatusMessage>
       ) : null}
 
       {data.squads.length === 0 ? (
-        <p className="text-sm text-[var(--text-secondary)]">Aktif üyesi olan squad yok.</p>
+        <p className="text-sm text-[var(--text-secondary)]">Aktif üyesi olan ekip yok.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {data.squads.map((squad) => {
@@ -710,8 +710,8 @@ function ReviewStep({
         {notice === "draftFailed" || notice === "sendFailed" ? (
           <StatusMessage variant="error" appearance="box">
             {notice === "draftFailed"
-              ? "Taslak kaydedilemedi. Lütfen tekrar deneyin."
-              : "Form gönderilemedi. Sayfayı yenileyip envanterin oluşup oluşmadığını kontrol edin."}
+              ? "Taslak kaydedilemedi. Lütfen tekrar dene."
+              : "Form gönderilemedi. Sayfayı yenileyip envanterin oluşup oluşmadığını kontrol et."}
           </StatusMessage>
         ) : null}
         {outcome ? (

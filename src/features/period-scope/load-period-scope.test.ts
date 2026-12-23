@@ -168,9 +168,9 @@ describe("loadPeriodScope", () => {
   });
 
   it("denies the page without read permission before touching data", async () => {
-    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." })) });
+    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." })) });
     const result = await loadPeriodScope(PERIOD, deps);
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(deps.getPeriod).not.toHaveBeenCalled();
   });
 

@@ -170,7 +170,7 @@ export function ResultsPeopleList({
           icon={<SearchX />}
           titleAs="h3"
           title="Bu filtreye uyan kişi yok"
-          description="Başka bir isim, durum ya da tür deneyin."
+          description="Başka bir isim, durum ya da tür dene."
           action={<ClearLink href={clearHref} />}
         />
       ) : (

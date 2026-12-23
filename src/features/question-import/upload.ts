@@ -31,14 +31,14 @@ function extensionOf(fileName: string): Extension | null {
 const maxMegabytes = QUESTION_IMPORT_LIMITS.maxFileSizeBytes / (1024 * 1024);
 
 const fileName = z
-  .string({ error: "Bir dosya seçin." })
+  .string({ error: "Bir dosya seç." })
   .trim()
-  .min(1, "Bir dosya seçin.")
+  .min(1, "Bir dosya seç.")
   .refine((name) => extensionOf(name) !== null, "Yalnızca .csv ve .xlsx dosyaları yüklenebilir.");
 
 /** "" in the form means "no period, question bank only". */
 const periodId = z
-  .union([z.literal(""), z.null(), z.uuid({ error: "Geçerli bir dönem seçin." })])
+  .union([z.literal(""), z.null(), z.uuid({ error: "Geçerli bir dönem seç." })])
   .transform((value) => (value === "" ? null : value));
 
 /** Checked in the form before uploading and again in the Server Action. */
@@ -46,7 +46,7 @@ export const questionUploadSchema = z.object({
   periodId,
   fileName,
   fileSize: z
-    .number({ error: "Bir dosya seçin." })
+    .number({ error: "Bir dosya seç." })
     .int()
     .positive("Dosya boş.")
     .max(QUESTION_IMPORT_LIMITS.maxFileSizeBytes, `Dosya en fazla ${maxMegabytes} MB olabilir.`),
@@ -56,7 +56,7 @@ export type QuestionUploadInput = z.input<typeof questionUploadSchema>;
 
 /** After the upload: which file to check. The path is rebuilt on the server. */
 export const questionPreviewSchema = z.object({
-  importId: z.uuid({ error: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin." }),
+  importId: z.uuid({ error: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle." }),
   periodId,
   fileName,
 });

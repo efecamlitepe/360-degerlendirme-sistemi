@@ -47,7 +47,7 @@ const multipleChoiceRow: BankQuestionRow = {
 
 const USER_ID = "66666666-6666-4666-8666-666666666666";
 const allow = async () => ({ ok: true as const, userId: USER_ID });
-const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." });
+const deny = async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." });
 
 describe("loadQuestionBank", () => {
   it("checks permission before reading", async () => {
@@ -57,7 +57,7 @@ describe("loadQuestionBank", () => {
       listCompetencies: vi.fn(),
       listBankQuestions,
     });
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(listBankQuestions).not.toHaveBeenCalled();
   });
 
@@ -250,7 +250,7 @@ describe("updateBankQuestion", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await updateBankQuestion({}, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.getBankQuestion).not.toHaveBeenCalled();
   });
@@ -369,7 +369,7 @@ describe("saveQuestionToBank", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await saveQuestionToBank(PERIOD_QUESTION_ID, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.getPeriodQuestion).not.toHaveBeenCalled();
   });
@@ -464,7 +464,7 @@ describe("setBankQuestionArchived", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await setBankQuestionArchived({ id: QUESTION_ID, archived: true }, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.setArchivedAt).not.toHaveBeenCalled();
   });
@@ -515,7 +515,7 @@ describe("loadNewBankQuestion", () => {
     const listCompetencies = vi.fn();
     expect(await loadNewBankQuestion({ authorize: deny, listCompetencies })).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(listCompetencies).not.toHaveBeenCalled();
   });
@@ -586,7 +586,7 @@ describe("createBankQuestion", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await createBankQuestion(validInput, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.listCompetencies).not.toHaveBeenCalled();
     expect(deps.insertBankQuestion).not.toHaveBeenCalled();
@@ -675,7 +675,7 @@ describe("deleteBankQuestion", () => {
     const deps = makeDeps({ authorize: deny });
     expect(await deleteBankQuestion({ id: QUESTION_ID }, deps)).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(deps.deleteQuestion).not.toHaveBeenCalled();
   });

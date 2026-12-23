@@ -16,7 +16,7 @@ export function isInventoryType(type: string): type is InventoryType {
 }
 
 export const INVENTORY_SOURCE_MESSAGES = {
-  required: "Envanter dönemi seçin.",
+  required: "Envanter dönemi seç.",
   noPeriods: "Bu ekibin bu türde envanter dönemi yok.",
   invalid: "Seçilen envanter dönemi bu türde değil ya da bu dönemin ekibine ait değil.",
   onlyInventory: "Kaynak dönem yalnızca envanter türlerinde seçilir.",

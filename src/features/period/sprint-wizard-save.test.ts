@@ -83,7 +83,7 @@ describe("saveSprintWizard", () => {
     expect(outcome.conflicts.map((item) => item.teamId)).toEqual([1]);
     expect(outcome.problems).toEqual(["Marketplace · C: Geçersiz form."]);
     expect(d.generateAssignments).not.toHaveBeenCalled();
-    expect(saveOutcomeSummary(outcome, "draft")).toBe("0 taslak dönem oluşturuldu. 1 squad'ın dönemi zaten açık, atlandı.");
+    expect(saveOutcomeSummary(outcome, "draft")).toBe("0 taslak dönem oluşturuldu. 1 ekibin dönemi zaten açık, atlandı.");
   });
 });
 
@@ -151,7 +151,7 @@ describe("saveSprintWizard · questions (PR #209 review 2)", () => {
     const outcome = await saveSprintWizard({ ...INPUT, mode: "draft", questionIds: ["q1"] }, d);
     expect(outcome.created).toEqual([]);
     expect(outcome.problems[0]).toBe(
-      "Marketplace · A: sorular kopyalanamadı (Soru eklenemedi.); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından silin.",
+      "Marketplace · A: sorular kopyalanamadı (Soru eklenemedi.); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından sil.",
     );
     expect(onCreated).toHaveBeenCalledTimes(2);
   });

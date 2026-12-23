@@ -26,9 +26,9 @@ import {
 } from "./schemas";
 
 export const INVENTORY_PROGRESS_MESSAGES = {
-  noResults: "Ekibinizin sonucu yayımlanmış bir başlangıç veya bitiş envanteri henüz yok.",
-  memberForbidden: "Bu üyenin envanter sonucunu görme yetkiniz yok.",
-  loadFailed: "Envanter gelişimi yüklenemedi. Lütfen sayfayı yenileyin.",
+  noResults: "Ekibinin sonucu yayımlanmış bir başlangıç veya bitiş envanteri henüz yok.",
+  memberForbidden: "Bu üyenin envanter sonucunu görme yetkin yok.",
+  loadFailed: "Envanter gelişimi yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export type GroupOption = {

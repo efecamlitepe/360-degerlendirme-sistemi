@@ -25,7 +25,7 @@ const rows: CompetencyRow[] = [
 ];
 
 const allowed = async () => ({ ok: true as const, userId: "u1" });
-const denied = async () => ({ ok: false as const, message: "Yetkiniz yok." });
+const denied = async () => ({ ok: false as const, message: "Yetkin yok." });
 
 describe("deriveCompetencyCodes", () => {
   it("numbers by created_at, then name (Turkish), two digits", () => {
@@ -64,7 +64,7 @@ describe("loadCompetencyList", () => {
       listCompetencies,
       listLinks: async () => [],
     });
-    expect(result).toEqual({ ok: false, message: "Yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Yetkin yok." });
     expect(listCompetencies).not.toHaveBeenCalled();
   });
 
@@ -209,7 +209,7 @@ describe("setCompetencyActive", () => {
     const setActive = vi.fn(async () => true);
     expect(await setCompetencyActive({ id: A, isActive: false }, { authorize: denied, setActive })).toEqual({
       ok: false,
-      message: "Yetkiniz yok.",
+      message: "Yetkin yok.",
     });
     expect(setActive).not.toHaveBeenCalled();
     expect(await setCompetencyActive({ id: A, isActive: false }, { authorize: allowed, setActive })).toEqual({

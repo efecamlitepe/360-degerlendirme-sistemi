@@ -30,13 +30,13 @@ export const INVENTORY_TABS = ["baseline", "end", "answers"] as const;
 export type InventoryTab = (typeof INVENTORY_TABS)[number];
 
 export const INVENTORY_RESULT_MESSAGES = {
-  notLoggedIn: "Bu sayfayı görmek için giriş yapın.",
-  forbidden: "Envanter cevaplarını görme yetkiniz yok.",
-  loadFailed: "Envanter sonuçları yüklenemedi. Lütfen sayfayı yenileyin.",
-  noPeriod: "Henüz iterasyonu ve squad'ı olan bir envanter dönemi yok; sonuç oluşmadı.",
-  noBaselinePeriod: "Bu squad için başlangıç envanteri dönemi yok.",
-  noParticipant: "Bu squad'ın başlangıç envanterinde görevi olan katılımcı yok.",
-  noEndPeriod: "Bu squad için bitiş envanteri dönemi yok.",
+  notLoggedIn: "Bu sayfayı görmek için giriş yap.",
+  forbidden: "Envanter cevaplarını görme yetkin yok.",
+  loadFailed: "Envanter sonuçları yüklenemedi. Lütfen sayfayı yenile.",
+  noPeriod: "Henüz iterasyonu ve ekibi olan bir envanter dönemi yok; sonuç oluşmadı.",
+  noBaselinePeriod: "Bu ekip için başlangıç envanteri dönemi yok.",
+  noParticipant: "Bu ekibin başlangıç envanterinde görevi olan katılımcı yok.",
+  noEndPeriod: "Bu ekip için bitiş envanteri dönemi yok.",
   notClosed: "Envanter dönemi henüz kapanmadı; sonuçlar dönem kapanınca görünür.",
   notAssigned: "Bu katılımcının bu envanterde görevi yok; sonuç yok.",
   notCompleted: "Bu katılımcı envanter formunu göndermemiş; sonuç yok.",
@@ -246,7 +246,7 @@ export async function loadInventoryResults(
     const iterationId = pick(iterations, query.iterationId);
     const inIteration = periods.filter((period) => period.iteration_id === iterationId);
     // The default squad is the one with the newest inventory; the list is shown by name.
-    const squadsByNewest = optionsOf(inIteration, (period) => period.team_id, squadNames, "Squad");
+    const squadsByNewest = optionsOf(inIteration, (period) => period.team_id, squadNames, "Ekip");
     const squadId = pick(squadsByNewest, query.squadId);
     const squads = squadsByNewest.toSorted((a, b) => a.label.localeCompare(b.label, "tr"));
     const inSquad = inIteration.filter((period) => period.team_id === squadId);

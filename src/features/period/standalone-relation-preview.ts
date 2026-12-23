@@ -18,7 +18,7 @@ import {
 
 export const RELATION_OPTIONS: Record<Subject, { title: string; description: string }> = {
   self: { title: "Öz değerlendirme", description: "Herkes kendini değerlendirir" },
-  each_other: { title: "Akran değerlendirmesi", description: `Aynı squad'dan en fazla ${DEFAULT_PEER_COUNT} kişi` },
+  each_other: { title: "Akran değerlendirmesi", description: `Aynı ekipten en fazla ${DEFAULT_PEER_COUNT} kişi` },
   person: { title: "Belirli bir kişi", description: "Seçtiğin kişi hakkında yanıt toplanır" },
   program: { title: "Program ya da etkinlik", description: "Bir kişi değil, deneyim değerlendirilir" },
 };
@@ -201,7 +201,7 @@ export function relationPreview(state: StandaloneState, data: StandaloneCreateDa
           from: { people: [], label: "Herkes" },
           to: { people: [], label: "Ekip arkadaşları" },
           sentence: [
-            { text: "Herkes squad'ından " },
+            { text: "Herkes ekibinden " },
             { text: `en fazla ${DEFAULT_PEER_COUNT} kişiyi`, strong: true },
             { text: ` değerlendirir. Onu da en fazla ${DEFAULT_PEER_COUNT} kişi değerlendirir.` },
           ],
@@ -219,10 +219,10 @@ export function relationPreview(state: StandaloneState, data: StandaloneCreateDa
         to: { people: known(peerIds).slice(0, PREVIEW_MAX_AVATARS), label: `${given} ekip arkadaşı` },
         sentence:
           given === 0 && received === 0
-            ? [{ text: first.name, strong: true }, { text: " için squad'da değerlendirecek başka kişi yok." }]
+            ? [{ text: first.name, strong: true }, { text: " için ekipte değerlendirecek başka kişi yok." }]
             : [
                 { text: first.name, strong: true },
-                { text: ", squad'ından " },
+                { text: ", ekibinden " },
                 { text: `${given} kişiyi`, strong: true },
                 { text: ` değerlendirir. Onu da ${received} kişi değerlendirir.` },
               ],

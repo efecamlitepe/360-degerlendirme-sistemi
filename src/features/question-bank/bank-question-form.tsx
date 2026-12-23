@@ -106,7 +106,7 @@ export function BankQuestionForm({ question, competencies }: BankQuestionFormPro
       // An error on a field that is not on screen would otherwise go unseen.
       if (!hasFieldError || hasHiddenFieldError) setFormError(result.message);
     } catch {
-      setFormError("Soru kaydedilemedi. Lütfen tekrar deneyin.");
+      setFormError("Soru kaydedilemedi. Lütfen tekrar dene.");
     }
   }
 
@@ -147,7 +147,7 @@ export function BankQuestionForm({ question, competencies }: BankQuestionFormPro
               aria-describedby={errors.competencyId ? "competencyId-error" : undefined}
               {...register("competencyId")}
             >
-              <option value="">Yetkinlik seçin</option>
+              <option value="">Yetkinlik seç</option>
               {competencies.map((competency) => (
                 <option key={competency.id} value={competency.id}>
                   {competency.isActive ? competency.name : `${competency.name} (kullanılmıyor)`}
@@ -166,7 +166,7 @@ export function BankQuestionForm({ question, competencies }: BankQuestionFormPro
               aria-describedby={errors.questionType ? "questionType-error" : undefined}
               {...register("questionType")}
             >
-              <option value="">Soru türü seçin</option>
+              <option value="">Soru türü seç</option>
               {EDITABLE_QUESTION_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {QUESTION_TYPE_LABELS[type]}
@@ -181,7 +181,7 @@ export function BankQuestionForm({ question, competencies }: BankQuestionFormPro
             aria-describedby={errors.relations ? "relations-error" : undefined}
           >
             <legend className="mb-1 text-sm font-semibold text-[var(--text-primary)]">İlişkiler</legend>
-            <FieldDescription>Soru hangi değerlendirmelerde sorulacak? En az birini seçin.</FieldDescription>
+            <FieldDescription>Soru hangi değerlendirmelerde sorulacak? En az birini seç.</FieldDescription>
             <div className="grid gap-2 sm:grid-cols-2">
               {RELATIONS.map((relation) => (
                 <label key={relation} className="flex items-center gap-2 text-base">
@@ -228,7 +228,7 @@ export function BankQuestionForm({ question, competencies }: BankQuestionFormPro
                 Seçenekler
               </legend>
               <FieldDescription>
-                En az {MIN_OPTIONS} farklı seçenek girin. &quot;{CANNOT_EVALUATE_LABEL}&quot;
+                En az {MIN_OPTIONS} farklı seçenek gir. &quot;{CANNOT_EVALUATE_LABEL}&quot;
                 seçeneğini sistem ekler.
               </FieldDescription>
 

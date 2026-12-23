@@ -94,7 +94,7 @@ describe("createPeriodFormSchema", () => {
 
   it("requires at least one relation group for system periods", () => {
     const errors = fieldErrors({ ...validInput, relationGroups: [] });
-    expect(errors.relationGroups).toEqual(["En az bir değerlendirme ilişkisi seçin."]);
+    expect(errors.relationGroups).toEqual(["En az bir değerlendirme ilişkisi seç."]);
   });
 
   it.each([
@@ -162,8 +162,8 @@ describe("createPeriodFormSchema", () => {
     "fails with 'valid' messages for sprint and team id %j",
     (id) => {
       const errors = fieldErrors({ ...validInput, sprintId: id, teamId: id });
-      expect(errors.sprintId).toEqual(["Geçerli bir sprint seçin."]);
-      expect(errors.teamId).toEqual(["Geçerli bir ekip seçin."]);
+      expect(errors.sprintId).toEqual(["Geçerli bir sprint seç."]);
+      expect(errors.teamId).toEqual(["Geçerli bir ekip seç."]);
     }
   );
 
@@ -186,7 +186,7 @@ describe("createPeriodFormSchema", () => {
 
   it("fails for a date that does not exist", () => {
     const errors = fieldErrors({ ...validInput, startsAt: "2026-02-30T10:00" });
-    expect(errors.startsAt).toEqual(["Geçerli bir tarih ve saat girin."]);
+    expect(errors.startsAt).toEqual(["Geçerli bir tarih ve saat gir."]);
   });
 
   it("fails when the end is before the start", () => {

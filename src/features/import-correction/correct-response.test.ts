@@ -84,7 +84,7 @@ describe("correctImportedResponse", () => {
   });
 
   it("maps a database permission error to the forbidden message", async () => {
-    const deps = makeDeps({ correct: vi.fn(async () => ({ code: "42501", message: "Aktarılmış cevabı düzeltme izniniz yok." })) });
+    const deps = makeDeps({ correct: vi.fn(async () => ({ code: "42501", message: "Aktarılmış cevabı düzeltme iznin yok." })) });
     expect(await correctImportedResponse(VALID_INPUT, deps)).toEqual({ ok: false, message: CORRECT_MESSAGES.forbidden });
   });
 

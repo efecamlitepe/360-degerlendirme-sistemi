@@ -36,7 +36,7 @@ export function resolveDuplicates(
       warnings.push({
         rowNumber: row.rowNumber,
         column: EMAIL_COLUMN.header,
-        message: `Bu katılımcının ${failedRow}. satırı hatalı; satır atlandı. Hatalı satırı düzeltip dosyayı yeniden yükleyin.`,
+        message: `Bu katılımcının ${failedRow}. satırı hatalı; satır atlandı. Hatalı satırı düzeltip dosyayı yeniden yükle.`,
         severity: "warning",
       });
       continue;
@@ -62,7 +62,7 @@ export function resolveDuplicates(
       warnings.push({
         rowNumber: row.rowNumber,
         column: EMAIL_COLUMN.header,
-        message: "Bu katılımcının envanteri zaten kayıtlı; seçiminize göre satır atlandı.",
+        message: "Bu katılımcının envanteri zaten kayıtlı; seçimine göre satır atlandı.",
         severity: "warning",
       });
       continue;

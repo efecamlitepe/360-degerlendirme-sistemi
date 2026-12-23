@@ -12,24 +12,24 @@ export const COMPETENCY_NAME_MAX = 120;
 export const COMPETENCY_DESCRIPTION_MAX = 1000;
 
 export const COMPETENCY_MESSAGES = {
-  loadFailed: "Yetkinlikler yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Yetkinlikler yüklenemedi. Lütfen sayfayı yenile.",
   notFound: "Yetkinlik bulunamadı.",
   invalidForm: "Formda düzeltilmesi gereken alanlar var.",
-  nameRequired: "Yetkinlik adını yazın.",
+  nameRequired: "Yetkinlik adını yaz.",
   nameTooLong: `Yetkinlik adı en fazla ${COMPETENCY_NAME_MAX} karakter olabilir.`,
-  typeRequired: "Yetkinlik türünü seçin.",
+  typeRequired: "Yetkinlik türünü seç.",
   descriptionTooLong: `Açıklama en fazla ${COMPETENCY_DESCRIPTION_MAX} karakter olabilir.`,
   duplicateName: "Bu adda bir yetkinlik zaten var.",
-  forbidden: "Bu işlem için yetkiniz yok.",
-  saveFailed: "Yetkinlik kaydedilemedi. Lütfen tekrar deneyin.",
-  statusFailed: "Yetkinliğin durumu değiştirilemedi. Lütfen tekrar deneyin.",
-  deleteFailed: "Yetkinlik silinemedi. Lütfen tekrar deneyin.",
-  usedInPeriods: "Bu yetkinlik geçmiş değerlendirmelerde kullanıldı; silinemez. Bunun yerine pasif yapabilirsiniz.",
+  forbidden: "Bu işlem için yetkin yok.",
+  saveFailed: "Yetkinlik kaydedilemedi. Lütfen tekrar dene.",
+  statusFailed: "Yetkinliğin durumu değiştirilemedi. Lütfen tekrar dene.",
+  deleteFailed: "Yetkinlik silinemedi. Lütfen tekrar dene.",
+  usedInPeriods: "Bu yetkinlik geçmiş değerlendirmelerde kullanıldı; silinemez. Bunun yerine pasif yapabilirsin.",
   usedInResults: "Geçmiş sonuçlarda kullanılıyor, silmek yerine pasif yapabilirsin.",
   questionDeleteForbidden:
-    "Bu yetkinliğe bağlı sorular var ve soruları silme yetkiniz yok; silinemez. Bunun yerine pasif yapabilirsiniz.",
+    "Bu yetkinliğe bağlı sorular var ve soruları silme yetkin yok; silinemez. Bunun yerine pasif yapabilirsin.",
   partialDelete:
-    "Sorular silindi ancak yetkinlik silinemedi. Lütfen tekrar deneyin ya da yetkinliği pasif yapın.",
+    "Sorular silindi ancak yetkinlik silinemedi. Lütfen tekrar dene ya da yetkinliği pasif yap.",
 } as const;
 
 export const competencyFormSchema = z.object({

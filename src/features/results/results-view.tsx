@@ -215,7 +215,7 @@ function SprintSummary({ data }: { data: ResultsPageData }) {
       <CardContent className="flex flex-col gap-3">
         {sprint === null ? (
           // Bu özellikten önce hesaplanmış dönemlerde kayıt yoktur.
-          <p>Sprint özeti kaydedilmemiş. Görmek için sonuçları yeniden hesaplayın.</p>
+          <p>Sprint özeti kaydedilmemiş. Görmek için sonuçları yeniden hesapla.</p>
         ) : sprint.total === null || sprint.average === null ? (
           <p>Hiçbir katılımcının genel puanı hesaplanamadığı için sprint toplamı ve ortalaması gösterilemiyor.</p>
         ) : (

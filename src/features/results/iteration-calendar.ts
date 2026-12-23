@@ -16,12 +16,12 @@ export type CalendarSource = {
 };
 
 export const CALENDAR_STAGE_TITLES = {
-  baseline: "Ana Envanter",
+  baseline: "Ana envanter",
   firstIteration: "1. iterasyon",
   sprints: "Sprint geliştirme",
   showcase: "Showcase",
   evaluations: "Değerlendirmeler",
-  end: "Ana Envanter",
+  end: "Ana envanter",
 } as const;
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;

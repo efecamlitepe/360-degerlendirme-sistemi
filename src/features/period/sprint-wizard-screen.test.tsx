@@ -92,7 +92,7 @@ describe("SprintWizardScreen", () => {
     const html = render({ initialStepIndex: 2, initialSprintIds: [12] });
     expect(html).toMatch(/<h2[^>]*>Değerlendirme türleri<\/h2>/);
     expect(html.match(/data-checked=""/g)).toHaveLength(6);
-    for (const text of ["Katılımcı → sprint süreci", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Squad lead ↔ katılımcı", "Teknik liderlik ↔ katılımcı", "Mentor ↔ katılımcı"]) {
+    for (const text of ["Katılımcı → sprint süreci", "Katılımcı → kendisi", "Katılımcı ↔ katılımcı", "Ekip lideri ↔ katılımcı", "Teknik liderlik ↔ katılımcı", "Mentor ↔ katılımcı"]) {
       expect(html).toContain(text);
     }
     expect(html).toContain(">Geri<");

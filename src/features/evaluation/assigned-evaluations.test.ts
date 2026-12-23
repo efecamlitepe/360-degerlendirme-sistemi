@@ -330,7 +330,7 @@ describe("loadAssignedEvaluations", () => {
 
     expect(result).toEqual({
       ok: false,
-      message: "Değerlendirme görevleri yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Değerlendirme görevleri yüklenemedi. Lütfen tekrar dene.",
     });
     consoleSpy.mockRestore();
   });

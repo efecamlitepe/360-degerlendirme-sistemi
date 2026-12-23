@@ -18,10 +18,10 @@ import { parseRoundSiblings, withRound } from "@/features/period/period-round-si
 import { joinLabelParts } from "@/features/period/label-parts";
 
 export const MY_FEEDBACK_MESSAGES = {
-  forbidden: "Erişim yetkiniz yok",
-  noFeedback: "Bu dönemde henüz geri bildiriminiz yok",
+  forbidden: "Erişim yetkin yok",
+  noFeedback: "Bu dönemde henüz geri bildirimin yok",
   anonymityNote: "Geri bildirimler anonimdir.",
-  loadFailed: "Geri bildirimler yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Geri bildirimler yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export type FeedbackPeriodOption = {

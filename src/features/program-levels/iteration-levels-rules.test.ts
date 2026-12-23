@@ -97,6 +97,6 @@ describe("roundScore / mapIterationLevelsDbError", () => {
     expect(roundScore(1.005)).toBe(1.01);
     expect(mapIterationLevelsDbError("23514")).toBe("Seviye aralıkları çakışamaz.");
     expect(mapIterationLevelsDbError("40001")).toContain("başka bir oturumda");
-    expect(mapIterationLevelsDbError(undefined)).toBe("Seviyeler kaydedilemedi. Lütfen tekrar deneyin.");
+    expect(mapIterationLevelsDbError(undefined)).toBe("Seviyeler kaydedilemedi. Lütfen tekrar dene.");
   });
 });

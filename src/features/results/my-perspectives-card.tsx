@@ -17,8 +17,8 @@ import { SelfGapBadge } from "./result-pieces";
 import { SELF_GAP_LABELS, type SelfGapLabel } from "./self-gap";
 
 const SELF_GAP_HELP: Record<SelfGapLabel, string> = {
-  blindSpot: "kendinize, akranlarınızın ve mentorunuzun verdiğinden belirgin biçimde yüksek puan verdiniz.",
-  hiddenStrength: "akranlarınız ve mentorunuz size, kendinize verdiğinizden belirgin biçimde yüksek puan verdi.",
+  blindSpot: "kendine, akranlarının ve mentorunun verdiğinden belirgin biçimde yüksek puan verdin.",
+  hiddenStrength: "akranların ve mentorun size, kendine verdiğinden belirgin biçimde yüksek puan verdi.",
 };
 
 export function MyPerspectivesCard({ data }: { data: MyPeriodResultView }) {
@@ -38,10 +38,10 @@ export function MyPerspectivesCard({ data }: { data: MyPeriodResultView }) {
     <section aria-labelledby="my-perspectives-heading" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id="my-perspectives-heading">Sizin gözünüzden, çevrenizin gözünden</h2>
+          <h2 id="my-perspectives-heading">Senin gözünden, çevrenin gözünden</h2>
           <p className="max-w-[65ch] text-sm text-[var(--text-secondary)]">
-            {data.period.title} yetkinlik puanlarınız.
-            {hasMap && " Alan dışa doğru genişledikçe puan yükselir. Kendinizi kiminle karşılaştıracağınızı seçin."}
+            {data.period.title} yetkinlik puanların.
+            {hasMap && " Alan dışa doğru genişledikçe puan yükselir. Kendini kiminle karşılaştıracağını seç."}
           </p>
         </div>
         <Link href={`/sonuclarim/${data.period.id}`} className={buttonVariants({ variant: "ghost", size: "sm" })}>

@@ -6,7 +6,7 @@
 import type { Relation } from "./calculate-results";
 import type { MyResultPeriodListItem, MyPeriodResultView } from "./load-my-results";
 
-export const BASELINE_INVENTORY_TITLE = "Başlangıç Envanteri";
+export const BASELINE_INVENTORY_TITLE = "Başlangıç envanteri";
 
 export type BaselineCompetencyScore = {
   periodId: string;

@@ -717,7 +717,7 @@ describe("loadOverallCompletion", () => {
 
     expect(result).toEqual({
       ok: false,
-      message: "Tamamlama oranı yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Tamamlama oranı yüklenemedi. Lütfen tekrar dene.",
     });
     consoleSpy.mockRestore();
   });

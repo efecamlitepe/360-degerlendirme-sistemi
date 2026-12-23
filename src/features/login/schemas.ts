@@ -12,7 +12,7 @@ export const emailStepSchema = z.object({
     .string({ error: "E-posta zorunludur." })
     .trim()
     .min(1, { error: "E-posta zorunludur.", abort: true })
-    .pipe(z.email({ error: "Geçerli bir e-posta adresi girin." })),
+    .pipe(z.email({ error: "Geçerli bir e-posta adresi gir." })),
 });
 
 export const codeStepSchema = z.object({
@@ -22,7 +22,7 @@ export const codeStepSchema = z.object({
     .overwrite((value) => value.replace(/\s/g, ""))
     .min(1, { error: "Kod zorunludur.", abort: true })
     .regex(new RegExp(`^\\d{${OTP_LENGTH}}$`), {
-      error: `Kod ${OTP_LENGTH} haneli bir sayı olmalı. E-postanızdaki kodu girin.`,
+      error: `Kod ${OTP_LENGTH} haneli bir sayı olmalı. E-postandaki kodu gir.`,
     }),
 });
 

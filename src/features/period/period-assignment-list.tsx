@@ -143,7 +143,7 @@ export function PeriodAssignmentList({
           title={SYSTEM_MESSAGES.noAssignments}
           description={
             canGenerate
-              ? "Henüz atama oluşturulmadı. Dönem ayarlarına göre atamaları oluşturmak için yukarıdaki düğmeyi kullanın."
+              ? "Henüz atama oluşturulmadı. Dönem ayarlarına göre atamaları oluşturmak için yukarıdaki düğmeyi kullan."
               : "Bu dönem için kayıtlı atama bulunmuyor."
           }
         />

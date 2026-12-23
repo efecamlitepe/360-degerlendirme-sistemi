@@ -146,7 +146,7 @@ export function QuestionBankTable({
           title={isFiltered ? "Bu filtreye uyan soru yok" : "Havuzda henüz soru yok"}
           description={
             isFiltered
-              ? "Başka bir yetkinlik, soru türü ya da ilişki seçin."
+              ? "Başka bir yetkinlik, soru türü ya da ilişki seç."
               : "Döneme eklenen sorular havuza kaydedildikçe burada listelenir."
           }
         />

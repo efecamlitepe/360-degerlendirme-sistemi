@@ -320,12 +320,12 @@ export type SaveDraftInput = z.input<typeof saveDraftInputSchema>;
 
 export const DRAFT_MESSAGES = {
   invalid: "Taslak kaydedilemedi: bilgiler okunamadı.",
-  unexpected: "Taslak kaydedilemedi. Lütfen tekrar deneyin.",
+  unexpected: "Taslak kaydedilemedi. Lütfen tekrar dene.",
   conflict: "Bu taslak başka biri tarafından güncellendi.",
   notFound: "Bu taslak silinmiş.",
-  deleteFailed: "Taslak silinemedi. Lütfen tekrar deneyin.",
+  deleteFailed: "Taslak silinemedi. Lütfen tekrar dene.",
   openFailed: "Taslak açılamadı. Silinmiş ya da başka bir değerlendirme türüne ait olabilir.",
-  listFailed: "Taslaklar yüklenemedi. Sayfayı yenileyip tekrar deneyin.",
+  listFailed: "Taslaklar yüklenemedi. Sayfayı yenileyip tekrar dene.",
 } as const;
 
 export type DraftSaveOutcome =

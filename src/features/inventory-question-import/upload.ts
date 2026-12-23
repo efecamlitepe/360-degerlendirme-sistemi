@@ -15,18 +15,18 @@ export {
 const maxMegabytes = INVENTORY_IMPORT_LIMITS.maxFileSizeBytes / (1024 * 1024);
 
 const fileName = z
-  .string({ error: "Bir dosya seçin." })
+  .string({ error: "Bir dosya seç." })
   .trim()
-  .min(1, "Bir dosya seçin.")
+  .min(1, "Bir dosya seç.")
   .refine((name) => /\.(csv|xlsx)$/i.test(name), "Yalnızca .csv ve .xlsx dosyaları yüklenebilir.");
 
-const iterationId = z.coerce.number({ error: "Dönem seçin." }).int().positive("Dönem seçin.");
+const iterationId = z.coerce.number({ error: "Dönem seç." }).int().positive("Dönem seç.");
 
 export const inventoryUploadSchema = z.object({
   iterationId,
   fileName,
   fileSize: z
-    .number({ error: "Bir dosya seçin." })
+    .number({ error: "Bir dosya seç." })
     .int()
     .positive("Dosya boş.")
     .max(INVENTORY_IMPORT_LIMITS.maxFileSizeBytes, `Dosya en fazla ${maxMegabytes} MB olabilir.`),
@@ -34,7 +34,7 @@ export const inventoryUploadSchema = z.object({
 
 /** After the upload: which file to check. The Storage path is rebuilt on the server from the id. */
 export const inventoryPreviewSchema = z.object({
-  importId: z.uuid({ error: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin." }),
+  importId: z.uuid({ error: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle." }),
   iterationId,
   fileName,
 });

@@ -52,7 +52,7 @@ export function GivenFeedbackView({ data }: { data: GivenFeedbackData }) {
         icon={<ClipboardList />}
         titleAs="h2"
         title="Atanmış değerlendirme görevi yok"
-        description="Başkalarına yapmanız gereken açık veya geçmiş bir değerlendirme görevi bulunmuyor."
+        description="Başkalarına yapman gereken açık veya geçmiş bir değerlendirme görevi bulunmuyor."
       />
     );
   }
@@ -131,7 +131,7 @@ export function GivenFeedbackView({ data }: { data: GivenFeedbackData }) {
                 name="ara"
                 type="search"
                 defaultValue={params.searchQuery}
-                placeholder="Ad soyad yazın"
+                placeholder="Ad soyad yaz"
               />
             </div>
 
@@ -198,7 +198,7 @@ export function GivenFeedbackView({ data }: { data: GivenFeedbackData }) {
                       icon={<SearchX />}
                       titleAs="h3"
                       title="Eşleşen görev yok"
-                      description="Filtreleri değiştirip tekrar deneyin."
+                      description="Filtreleri değiştirip tekrar dene."
                     />
                   </TableCell>
                 </TableRow>

@@ -148,8 +148,8 @@ export function QuestionForm({ periodId, competencies, question, onDone }: Quest
       setFeedback({
         type: "error",
         message: isEdit
-          ? "Soru güncellenemedi. Lütfen tekrar deneyin."
-          : "Soru kaydedilemedi. Lütfen tekrar deneyin.",
+          ? "Soru güncellenemedi. Lütfen tekrar dene."
+          : "Soru kaydedilemedi. Lütfen tekrar dene.",
       });
     }
   }
@@ -161,7 +161,7 @@ export function QuestionForm({ periodId, competencies, question, onDone }: Quest
         <CardDescription>
           {isEdit
             ? "Ekleme sırasındaki kurallar burada da geçerlidir."
-            : "Soru metnini, yetkinliği, türü ve sorulacağı ilişkileri seçin."}
+            : "Soru metnini, yetkinliği, türü ve sorulacağı ilişkileri seç."}
         </CardDescription>
       </CardHeader>
       <form noValidate onSubmit={handleSubmit(onSubmit, () => setFeedback(null))}>
@@ -187,7 +187,7 @@ export function QuestionForm({ periodId, competencies, question, onDone }: Quest
               aria-describedby={errors.competencyId ? `${fieldId("competencyId")}-error` : undefined}
               {...register("competencyId")}
             >
-              <option value="">Yetkinlik seçin</option>
+              <option value="">Yetkinlik seç</option>
               {competencies.map((competency) => (
                 <option key={competency.id} value={competency.id}>
                   {competency.name}
@@ -205,7 +205,7 @@ export function QuestionForm({ periodId, competencies, question, onDone }: Quest
               aria-describedby={errors.questionType ? `${fieldId("questionType")}-error` : undefined}
               {...register("questionType")}
             >
-              <option value="">Tür seçin</option>
+              <option value="">Tür seç</option>
               {QUESTION_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {QUESTION_TYPE_LABELS[type]}

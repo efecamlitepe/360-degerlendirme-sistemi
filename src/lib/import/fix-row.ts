@@ -40,9 +40,9 @@ export type FixableRow = {
 
 export const FIX_ROW_MESSAGES = {
   notFound: "Kayıt bulunamadı.",
-  notFixable: "Bu kayıt zaten düzeltilmiş ya da düzeltilecek bir sorunu yok. Listeyi yenileyin.",
+  notFixable: "Bu kayıt zaten düzeltilmiş ya da düzeltilecek bir sorunu yok. Listeyi yenile.",
   importNotDone: "Aktarım tamamlanmadığı için kayıt düzeltilemez.",
-  stillInvalid: "Kayıt hâlâ sorunlu. Aşağıdaki alanları düzeltin.",
+  stillInvalid: "Kayıt hâlâ sorunlu. Aşağıdaki alanları düzelt.",
   tooLong: "Hücre değeri en fazla 1000 karakter olabilir.",
   noteTooLong: "Not en fazla 500 karakter olabilir.",
 } as const;

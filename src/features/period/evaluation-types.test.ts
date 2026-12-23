@@ -18,7 +18,7 @@ describe("EVALUATION_TYPES", () => {
       ["progress_survey", "İlerleme anketi", "Katılımcı → sprint süreci"],
       ["self", "Öz", "Katılımcı → kendisi"],
       ["teammate", "Akran", "Katılımcı ↔ katılımcı"],
-      ["lead", "Lead", "Squad lead ↔ katılımcı"],
+      ["lead", "Lead", "Ekip lideri ↔ katılımcı"],
       ["technical", "Teknik", "Teknik liderlik ↔ katılımcı"],
       ["mentor", "Mentor", "Mentor ↔ katılımcı"],
     ]);

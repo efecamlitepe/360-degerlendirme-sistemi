@@ -44,7 +44,7 @@ describe("importUploadSchema", () => {
   });
 
   it("rejects a missing file name", () => {
-    expect(messages({ ...valid, fileName: "  " })).toContain("Dosya seçin.");
+    expect(messages({ ...valid, fileName: "  " })).toContain("Dosya seç.");
   });
 
   it("rejects an unknown import kind", () => {

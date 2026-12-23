@@ -53,9 +53,9 @@ const sections = buildSprintSections(periods, 3, participation);
 describe("buildSprintSections", () => {
   it("numbers the program period's squads in order and keeps one without an evaluation", () => {
     expect(sections.squads.map((squad) => [squad.label, squad.name, squad.cards.map((card) => card.periodId)])).toEqual([
-      ["Squad 1", "Divizyon Günlüğü", ["gunluk"]],
-      ["Squad 2", "360° Değerlendirme", []],
-      ["Squad 3", "Program İzleme", ["izleme-1", "izleme-2"]],
+      ["Ekip 1", "Divizyon Günlüğü", ["gunluk"]],
+      ["Ekip 2", "360° Değerlendirme", []],
+      ["Ekip 3", "Program İzleme", ["izleme-1", "izleme-2"]],
     ]);
   });
 
@@ -83,7 +83,7 @@ describe("filters", () => {
     const values = (list: { value: string }[]) => list.map((option) => option.value);
     const options = sprintFilterOptions(sections);
     expect(values(options.views)).toEqual(["360", "envanter"]);
-    expect(options.squads[0]).toEqual({ value: "22", label: "Squad 1 · Divizyon Günlüğü" });
+    expect(options.squads[0]).toEqual({ value: "22", label: "Ekip 1 · Divizyon Günlüğü" });
     expect(values(options.types)).toEqual(["self", "teammate"]);
     expect(options.inventoryKinds).toEqual([]);
     // One view only: nothing to choose between.

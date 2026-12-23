@@ -37,7 +37,7 @@ export type SprintRow = {
 export type TeamRow = { id: number; name: string };
 
 export const OPTIONS_MESSAGES = {
-  unexpected: "Sprint ve ekip listesi yüklenemedi. Lütfen sayfayı yenileyin.",
+  unexpected: "Sprint ve ekip listesi yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export interface LoadPeriodFormOptionsDeps {

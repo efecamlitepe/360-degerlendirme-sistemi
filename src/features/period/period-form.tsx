@@ -167,9 +167,9 @@ export function PeriodForm({ sprints, teams, period }: PeriodFormProps) {
         <CardDescription>
           {isEdit
             ? isSystem
-              ? "Taslak dönemin sprint, ekip, atama ayarları ve tarih aralığını değiştirebilirsiniz."
-              : `${PERIOD_SOURCE_LABELS[source]} döneminin sprint, ekip ve tarih aralığını değiştirebilirsiniz.`
-            : "Dönem kaynağını, sprint ve ekibi (ya da aktarım döneminin adını), atama ayarlarını ve tarih aralığını seçin. Dönem Taslak olarak oluşur."}
+              ? "Taslak dönemin sprint, ekip, atama ayarları ve tarih aralığını değiştirebilirsin."
+              : `${PERIOD_SOURCE_LABELS[source]} döneminin sprint, ekip ve tarih aralığını değiştirebilirsin.`
+            : "Dönem kaynağını, sprint ve ekibi (ya da aktarım döneminin adını), atama ayarlarını ve tarih aralığını seç. Dönem Taslak olarak oluşur."}
         </CardDescription>
       </CardHeader>
       <form
@@ -238,7 +238,7 @@ export function PeriodForm({ sprints, teams, period }: PeriodFormProps) {
                 },
               })}
             >
-              <option value="">Sprint seçin</option>
+              <option value="">Sprint seç</option>
               {sprints.map((sprint) => (
                 <option key={sprint.id} value={sprint.id}>
                   {sprint.name}
@@ -258,7 +258,7 @@ export function PeriodForm({ sprints, teams, period }: PeriodFormProps) {
               aria-describedby={errors.teamId ? "teamId-error" : undefined}
               {...register("teamId")}
             >
-              <option value="">Ekip seçin</option>
+              <option value="">Ekip seç</option>
               {teams.map((team) => (
                 <option key={team.id} value={team.id}>
                   {team.name}

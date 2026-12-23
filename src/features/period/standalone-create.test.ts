@@ -170,13 +170,13 @@ const COMPLETE = state({
   sprintIds: [9],
   squadIds: [1],
   subjects: ["self"],
-  name: "Ana Envanter · Güz 2026",
+  name: "Ana envanter · Güz 2026",
   startsOn: "2026-11-24",
   endsOn: "2026-11-26",
 });
 
 describe("buildStandaloneCreateData", () => {
-  it("lists Ana Envanter first, then the type forms with the questions they are saved with", () => {
+  it("lists Ana envanter first, then the type forms with the questions they are saved with", () => {
     // 079: a type form counts its bank questions (none loaded here), not the sprint periods' count.
     expect(DATA.forms.map((form) => [form.id, form.questionCount])).toEqual([
       ["inventory", 53],
@@ -230,8 +230,8 @@ describe("names and labels", () => {
   it("shortens the iteration name and suggests '<form> · <iteration>'", () => {
     expect(iterationShortName("Güz 2026 Dönemi")).toBe("Güz 2026");
     expect(iterationShortName("Demo arşivi")).toBe("Demo arşivi");
-    expect(suggestedEvaluationName({ name: "Ana Envanter" }, "Güz 2026 Dönemi")).toBe("Ana Envanter · Güz 2026");
-    expect(suggestedEvaluationName({ name: "Ana Envanter" }, null)).toBe("Ana Envanter");
+    expect(suggestedEvaluationName({ name: "Ana envanter" }, "Güz 2026 Dönemi")).toBe("Ana envanter · Güz 2026");
+    expect(suggestedEvaluationName({ name: "Ana envanter" }, null)).toBe("Ana envanter");
     expect(suggestedEvaluationName(null, "Güz 2026 Dönemi")).toBe("");
   });
 
@@ -303,12 +303,12 @@ describe("standaloneSummary", () => {
 describe("missingFields and standaloneSaveability", () => {
   it("lists every missing field of an empty form", () => {
     expect(missingFields(state(), DATA)).toEqual([
-      "Form seçin.",
-      "En az bir sprint seçin.",
-      "Değerlendirme ilişkisini seçin.",
-      "Değerlendirme adını yazın.",
-      "Açılış tarihini seçin.",
-      "Bitiş tarihini seçin.",
+      "Form seç.",
+      "En az bir sprint seç.",
+      "Değerlendirme ilişkisini seç.",
+      "Değerlendirme adını yaz.",
+      "Açılış tarihini seç.",
+      "Bitiş tarihini seç.",
     ]);
   });
 
@@ -318,13 +318,13 @@ describe("missingFields and standaloneSaveability", () => {
       DATA,
     );
     expect(missing).toEqual([
-      "En az bir sprint seçin.",
-      "Değerlendirilecek kişiyi seçin.",
+      "En az bir sprint seç.",
+      "Değerlendirilecek kişiyi seç.",
       "Bitiş, açılıştan sonra olmalı.",
     ]);
   });
 
-  it("saves only Ana Envanter + Kendisi for one squad inside a sprint", () => {
+  it("saves only Ana envanter + Kendisi for one squad inside a sprint", () => {
     expect(standaloneSaveability(COMPLETE, DATA)).toEqual({
       kind: "inventory",
       pairs: [{ sprintId: 9, squadId: 1, sprintLabel: "Sprint 1 · Divizyon Günlüğü", squadName: "Divizyon Günlüğü" }],
@@ -358,7 +358,7 @@ describe("missingFields and standaloneSaveability", () => {
 
   it("is incomplete while anything is missing", () => {
     const result = standaloneSaveability({ ...COMPLETE, name: "  " }, DATA);
-    expect(result).toEqual({ kind: "incomplete", missing: ["Değerlendirme adını yazın."] });
+    expect(result).toEqual({ kind: "incomplete", missing: ["Değerlendirme adını yaz."] });
   });
 
   it("builds the createPeriodAction input in Turkey time", () => {
@@ -391,14 +391,14 @@ describe("name and dates card (055)", () => {
   });
 
   it("counts the name like the database and allows at most 60 characters", () => {
-    expect(nameCounterLabel("Ana Envanter · Güz 2026")).toBe("23 / 60");
+    expect(nameCounterLabel("Ana envanter · Güz 2026")).toBe("23 / 60");
     expect(nameCounterLabel("")).toBe("0 / 60");
     // An emoji is one character (code points), as char_length counts.
     expect(nameCounterLabel("😀😀")).toBe("2 / 60");
     expect(evaluationNameSchema.safeParse("a".repeat(60)).success).toBe(true);
     expect(evaluationNameError("a".repeat(61))).toBe(STANDALONE_NAME_MESSAGES.tooLong);
     expect(STANDALONE_NAME_MESSAGES.tooLong).toBe("Değerlendirme adı en fazla 60 karakter olabilir.");
-    expect(evaluationNameError("   ")).toBe("Değerlendirme adını yazın.");
+    expect(evaluationNameError("   ")).toBe("Değerlendirme adını yaz.");
     expect(evaluationNameError("😀".repeat(60))).toBeNull();
     expect(missingFields({ ...COMPLETE, name: "a".repeat(61) }, DATA)).toEqual([STANDALONE_NAME_MESSAGES.tooLong]);
   });
@@ -409,8 +409,8 @@ describe("name and dates card (055)", () => {
   });
 
   it("'+ Başlangıç' and '+ Bitiş' add the word once and never pass 60", () => {
-    const name = "Ana Envanter · Güz 2026";
-    expect(appendNameSuggestion(name, "Başlangıç")).toBe("Ana Envanter · Güz 2026 · Başlangıç");
+    const name = "Ana envanter · Güz 2026";
+    expect(appendNameSuggestion(name, "Başlangıç")).toBe("Ana envanter · Güz 2026 · Başlangıç");
     expect(appendNameSuggestion(`${name} · Başlangıç`, "Başlangıç")).toBe(`${name} · Başlangıç`);
     expect(canAppendNameSuggestion(`${name} · Başlangıç`, "Başlangıç")).toBe(false);
     expect(appendNameSuggestion(`${name} · Başlangıç`, "Bitiş")).toBe(`${name} · Başlangıç · Bitiş`);
@@ -436,14 +436,14 @@ describe("name and dates card (055)", () => {
   it("adds a sprint to the name and replaces an earlier one", () => {
     const [first, second] = DATA.sprints;
     if (!first || !second) throw new Error("expected two sprints");
-    const name = "Ana Envanter · Güz 2026";
+    const name = "Ana envanter · Güz 2026";
     const withSecond = applySprintSuggestion(name, second, DATA.sprints);
-    expect(withSecond).toBe("Ana Envanter · Güz 2026 · Sprint 2 · 360°");
+    expect(withSecond).toBe("Ana envanter · Güz 2026 · Sprint 2 · 360°");
     expect(nameSprint(withSecond, DATA.sprints)?.id).toBe(second.id);
     // The same sprint again changes nothing; another one takes its place.
     expect(applySprintSuggestion(withSecond, second, DATA.sprints)).toBe(withSecond);
     expect(applySprintSuggestion(`${withSecond} · Başlangıç`, first, DATA.sprints)).toBe(
-      "Ana Envanter · Güz 2026 · Başlangıç · Sprint 1 · Günlük",
+      "Ana envanter · Güz 2026 · Başlangıç · Sprint 1 · Günlük",
     );
     expect(nameSprint(name, DATA.sprints)).toBeNull();
     // Never past 60.
@@ -487,8 +487,8 @@ describe("name and dates card (055)", () => {
       "Bitiş, açılıştan sonra olmalı.",
     ]);
     expect(missingFields({ ...COMPLETE, startsTime: "", endsTime: "25:00" }, DATA)).toEqual([
-      "Açılış saatini seçin.",
-      "Bitiş saatini seçin.",
+      "Açılış saatini seç.",
+      "Bitiş saatini seç.",
     ]);
   });
 });
@@ -519,8 +519,8 @@ describe("loadStandaloneCreate", () => {
   }
 
   it("checks permission before reading anything", async () => {
-    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) });
-    expect(await loadStandaloneCreate(d, undefined)).toEqual({ ok: false, message: "Yetkiniz yok." });
+    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) });
+    expect(await loadStandaloneCreate(d, undefined)).toEqual({ ok: false, message: "Yetkin yok." });
     expect(d.listIterations).not.toHaveBeenCalled();
   });
 
@@ -574,7 +574,7 @@ describe("loadStandaloneCreate", () => {
       deps({ listSprints: vi.fn(async () => Promise.reject(new Error("db"))), logError }),
       undefined,
     );
-    expect(failed).toEqual({ ok: false, message: "Değerlendirme bilgileri yüklenemedi. Lütfen sayfayı yenileyin." });
+    expect(failed).toEqual({ ok: false, message: "Değerlendirme bilgileri yüklenemedi. Lütfen sayfayı yenile." });
     expect(logError).toHaveBeenCalled();
   });
 });
@@ -637,7 +637,7 @@ describe("custom form", () => {
     const forms = standaloneForms(added, DATA);
     expect(forms.at(-1)).toEqual({ id: C1, name: "Sunum formu", description: "Özel form", questionCount: 2 });
     expect(standaloneSummary(added, DATA).form).toBe("Sunum formu · 2 soru");
-    expect(missingFields(added, DATA)).not.toContain("Form seçin.");
+    expect(missingFields(added, DATA)).not.toContain("Form seç.");
 
     const removed = removeCustomForm(added, C1);
     expect(removed).toMatchObject({ customForms: [], formIds: [], name: "" });
@@ -795,7 +795,7 @@ describe("saving a custom form", () => {
     const outcome = await saveStandaloneCustomForm(CUSTOM, target, "send", deps);
     // The shared save's text (dev, K-2); no delete action is given, so the draft stays.
     expect(outcome.problems).toEqual([
-      "Sprint 1 · Divizyon Günlüğü · Divizyon Günlüğü: sorular kopyalanamadı (Sorular döneme eklenemedi.); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından silin.",
+      "Sprint 1 · Divizyon Günlüğü · Divizyon Günlüğü: sorular kopyalanamadı (Sorular döneme eklenemedi.); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından sil.",
     ]);
     expect(outcome.started).toHaveLength(1);
     // That draft still exists: the screen locks on both periods, so a retry makes no second one.
@@ -849,7 +849,7 @@ describe("form card actions (054)", () => {
   it("'Düzenle' starts from the ready form's name and questions, or from its copy", () => {
     const start = state();
     expect(formEditStart(start, WITH_SOURCES, "self")).toEqual({ name: "Öz değerlendirme", questionIds: [Q1, Q2] });
-    expect(formEditStart(start, WITH_SOURCES, INVENTORY_FORM_ID)).toEqual({ name: "Ana Envanter", questionIds: [] });
+    expect(formEditStart(start, WITH_SOURCES, INVENTORY_FORM_ID)).toEqual({ name: "Ana envanter", questionIds: [] });
     expect(formEditStart(start, WITH_SOURCES, C1)).toBeNull();
     expect(formEditStart(start, WITH_SOURCES, "unknown")).toBeNull();
     const custom = addCustomForm(start, WITH_SOURCES, { name: "Sunum", questionIds: [Q3] });
@@ -914,7 +914,7 @@ describe("form card actions (054)", () => {
     const removed = removeStandaloneForm(edited, "lead");
     expect(removed).toMatchObject({ formIds: [], name: "", hiddenFormIds: ["lead"], formEdits: {} });
     expect(standaloneForms(removed, WITH_SOURCES).map((item) => item.id)).not.toContain("lead");
-    expect(missingFields(removed, WITH_SOURCES)).toContain("Form seçin.");
+    expect(missingFields(removed, WITH_SOURCES)).toContain("Form seç.");
     expect(WITH_SOURCES.forms.map((item) => item.id)).toContain("lead");
     // A hidden form can no longer be selected (it is not in the list).
     expect(standaloneSummary(selectStandaloneForm(removed, WITH_SOURCES, "lead"), WITH_SOURCES).form).toBe("Seçilmedi");
@@ -1170,7 +1170,7 @@ describe("form card actions (054)", () => {
       ]);
     });
 
-    it("gives each form its questions: own, the copy's or the ready form's bank questions; Ana Envanter none", () => {
+    it("gives each form its questions: own, the copy's or the ready form's bank questions; Ana envanter none", () => {
       const custom = addCustomForm(filled, WITH_SOURCES, { name: "Sunum", questionIds: [Q3, Q1] });
       expect(formQuestions(custom, WITH_SOURCES, "custom:1")).toEqual([Q3, Q1]);
       expect(formQuestions(custom, WITH_SOURCES, "self")).toEqual([Q1, Q2]);
@@ -1224,10 +1224,10 @@ describe("form card actions (054)", () => {
       });
       expect(missingFields(pick(filled, "mentor"), WITH_SOURCES)).toEqual([NO_FORM_QUESTIONS_MESSAGE]);
       expect(standaloneSaveability(pick(filled, "mentor", "self"), WITH_SOURCES)).toMatchObject({ kind: "custom" });
-      expect(missingFields(filled, WITH_SOURCES)).toContain("Form seçin.");
+      expect(missingFields(filled, WITH_SOURCES)).toContain("Form seç.");
     });
 
-    it("keeps Ana Envanter on its own path, selected alone (080)", () => {
+    it("keeps Ana envanter on its own path, selected alone (080)", () => {
       const inventoryOnly = pick(filled, INVENTORY_FORM_ID);
       expect(standaloneSaveability(inventoryOnly, WITH_SOURCES)).toMatchObject({ kind: "inventory", pairs: [{ squadId: 1 }] });
       expect(missingFields(inventoryOnly, WITH_SOURCES)).toEqual([]);
@@ -1669,13 +1669,13 @@ describe("072 steps", () => {
   it("splits the missing fields by step; Kontrol lists them all, in the old order", () => {
     const empty = state();
     expect(standaloneStepMissing("details", empty, DATA)).toEqual([
-      "Değerlendirme adını yazın.",
-      "Açılış tarihini seçin.",
-      "Bitiş tarihini seçin.",
+      "Değerlendirme adını yaz.",
+      "Açılış tarihini seç.",
+      "Bitiş tarihini seç.",
     ]);
-    expect(standaloneStepMissing("form", empty, DATA)).toEqual(["Form seçin."]);
-    expect(standaloneStepMissing("audience", empty, DATA)).toEqual(["En az bir sprint seçin."]);
-    expect(standaloneStepMissing("relation", empty, DATA)).toEqual(["Değerlendirme ilişkisini seçin."]);
+    expect(standaloneStepMissing("form", empty, DATA)).toEqual(["Form seç."]);
+    expect(standaloneStepMissing("audience", empty, DATA)).toEqual(["En az bir sprint seç."]);
+    expect(standaloneStepMissing("relation", empty, DATA)).toEqual(["Değerlendirme ilişkisini seç."]);
     expect(standaloneStepMissing("review", empty, DATA)).toEqual(missingFields(empty, DATA));
     for (const step of STANDALONE_STEPS) expect(standaloneStepMissing(step.id, COMPLETE, DATA)).toEqual([]);
   });
@@ -1735,8 +1735,8 @@ describe("077 · several relations", () => {
   });
 
   it("asks for a relation, and for the person while 'Belirli bir kişi' is among them", () => {
-    expect(missingFields(state({ ...COMPLETE, subjects: [] }), DATA)).toEqual(["Değerlendirme ilişkisini seçin."]);
-    expect(missingFields(state({ ...COMPLETE, subjects: ["self", "person"] }), DATA)).toEqual(["Değerlendirilecek kişiyi seçin."]);
+    expect(missingFields(state({ ...COMPLETE, subjects: [] }), DATA)).toEqual(["Değerlendirme ilişkisini seç."]);
+    expect(missingFields(state({ ...COMPLETE, subjects: ["self", "person"] }), DATA)).toEqual(["Değerlendirilecek kişiyi seç."]);
     expect(missingFields(state({ ...COMPLETE, subjects: ["self", "person"], subjectPersonId: "m1" }), DATA)).toEqual([]);
   });
 
@@ -1759,7 +1759,7 @@ describe("077 · several relations", () => {
     expect(CUSTOM_SUBJECT_NOTE).toBe("Özel form yalnız Öz ve Akran ilişkileriyle kaydedilir.");
   });
 
-  it("saves Ana Envanter only with Öz alone", () => {
+  it("saves Ana envanter only with Öz alone", () => {
     expect(standaloneSaveability(COMPLETE, DATA).kind).toBe("inventory");
     expect(standaloneSaveability({ ...COMPLETE, subjects: ["self", "each_other"] }, DATA)).toEqual({
       kind: "preview",
@@ -1790,15 +1790,15 @@ describe("076 · a sprint before the squads in 'Squad seç'", () => {
   });
 
   it("asks for a sprint first, then a squad (Eksikler and the audience step)", () => {
-    expect(SPRINT_FIRST_MESSAGE).toBe("Önce bir sprint seçin.");
-    expect(missingFields(squadMode({}), DATA)).toEqual(["Önce bir sprint seçin."]);
+    expect(SPRINT_FIRST_MESSAGE).toBe("Önce bir sprint seç.");
+    expect(missingFields(squadMode({}), DATA)).toEqual(["Önce bir sprint seç."]);
     // An older draft: squads chosen, no sprint. They stay; the sprint is asked for.
     const older = squadMode({ squadIds: [1] });
-    expect(missingFields(older, DATA)).toEqual(["Önce bir sprint seçin."]);
+    expect(missingFields(older, DATA)).toEqual(["Önce bir sprint seç."]);
     expect(older.squadIds).toEqual([1]);
-    expect(standaloneStepMissing("audience", older, DATA)).toEqual(["Önce bir sprint seçin."]);
-    expect(missingFields(squadMode({ sprintIds: [9] }), DATA)).toEqual(["En az bir squad seçin."]);
-    expect(missingFields(squadMode({ sprintIds: [10], squadIds: [1] }), DATA)).toEqual(["En az bir squad seçin."]);
+    expect(standaloneStepMissing("audience", older, DATA)).toEqual(["Önce bir sprint seç."]);
+    expect(missingFields(squadMode({ sprintIds: [9] }), DATA)).toEqual(["En az bir squad seç."]);
+    expect(missingFields(squadMode({ sprintIds: [10], squadIds: [1] }), DATA)).toEqual(["En az bir squad seç."]);
     expect(missingFields(squadMode({ sprintIds: [10], squadIds: [2] }), DATA)).toEqual([]);
   });
 
@@ -1823,7 +1823,7 @@ describe("076 · a sprint before the squads in 'Squad seç'", () => {
     expect(pairsOf({ sprintIds: [10], squadIds: [2], startsOn: "2027-06-01", endsOn: "2027-06-02" })).toEqual([[10, 2]]);
   });
 
-  it("saves Ana Envanter for the chosen sprint and squad", () => {
+  it("saves Ana envanter for the chosen sprint and squad", () => {
     expect(standaloneSaveability(squadMode({ sprintIds: [10], squadIds: [2] }), DATA)).toEqual({
       kind: "inventory",
       pairs: [{ sprintId: 10, squadId: 2, sprintLabel: "Sprint 2 · 360° Değerlendirme", squadName: "Marketplace" }],
@@ -1831,7 +1831,7 @@ describe("076 · a sprint before the squads in 'Squad seç'", () => {
   });
 });
 
-describe("083 · Ana Envanter for several squads", () => {
+describe("083 · Ana envanter for several squads", () => {
   const pairsOf = (patch: Partial<StandaloneState>) => {
     const target = standaloneSaveability(state({ ...COMPLETE, ...patch }), DATA);
     if (target.kind !== "inventory") throw new Error(`expected inventory, got ${target.kind}`);
@@ -1857,7 +1857,7 @@ describe("083 · Ana Envanter for several squads", () => {
   });
 
   it("stays a preview for Kişi seç and Mentorlar, and for any relation but Öz alone", () => {
-    expect(INVENTORY_SCOPE_NOTE).toBe("Envanter dönemi sprint ya da squad seçimiyle kaydedilir.");
+    expect(INVENTORY_SCOPE_NOTE).toBe("Envanter dönemi sprint ya da ekip seçimiyle kaydedilir.");
     expect(standaloneSaveability({ ...COMPLETE, audienceMode: "person", personIds: ["a", "b"] }, DATA)).toEqual({
       kind: "preview",
       reason: INVENTORY_SCOPE_NOTE,
@@ -1869,7 +1869,7 @@ describe("083 · Ana Envanter for several squads", () => {
   });
 
   it("tells how many periods the save makes; 'Formu gönder' stays off (SEND_UNAVAILABLE_NOTE)", () => {
-    expect(inventorySaveNote(3)).toBe(`3 squad için envanter dönemi oluşturulur. ${SEND_UNAVAILABLE_NOTE}`);
+    expect(inventorySaveNote(3)).toBe(`3 ekip için envanter dönemi oluşturulur. ${SEND_UNAVAILABLE_NOTE}`);
     expect(inventorySavedMessage(2)).toBe("2 envanter dönemi taslak olarak kaydedildi.");
   });
 
@@ -1910,7 +1910,7 @@ describe("083 · Ana Envanter for several squads", () => {
 
     const fieldError = await saveStandaloneInventory(COMPLETE, target, async () => ({
       ok: false,
-      message: "Formu kontrol edin.",
+      message: "Formu kontrol et.",
       fieldErrors: { endsAt: ["Bitiş, açılıştan sonra olmalı."] },
     }));
     expect(fieldError.createdIds).toEqual([]);

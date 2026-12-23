@@ -91,7 +91,7 @@ describe("InventoryCreateScreen", () => {
   it("step 1 turns İleri off without a picked question", () => {
     const html = render({ state: { questionBodies: [] } });
     expect(buttons(html).at(-1)).toMatch(/ disabled=""/);
-    expect(html).toContain("En az bir soru seçin.");
+    expect(html).toContain("En az bir soru seç.");
     expect(render({ questions: [] })).toContain("Envanter sorusu yok");
   });
 
@@ -117,7 +117,7 @@ describe("InventoryCreateScreen", () => {
     const html = render({ phase, state: { questionBodies: [] } });
     expect(textOf(html)).toContain("taslak kaldı");
     expect(html).toContain('aria-label="Divizyon Günlüğü başlangıç envanteri taslağını sil"');
-    expect(textOf(html)).toContain("1 soru · Sorular, bu sprintte başlangıç envanteri gönderilen squad");
+    expect(textOf(html)).toContain("1 soru · Sorular, bu sprintte başlangıç envanteri gönderilen ekip");
     expect(html).not.toContain('type="checkbox"');
   });
 

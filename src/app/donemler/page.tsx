@@ -17,7 +17,7 @@ import {
 import { PageHeader } from "@/components/ui-kit/page-header";
 
 export const metadata: Metadata = {
-  title: "Değerlendirme Dönemleri",
+  title: "Dönemler",
 };
 
 const PAGE_TITLE = "Değerlendirme Dönemleri";

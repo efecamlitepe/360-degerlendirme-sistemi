@@ -221,7 +221,7 @@ function QuestionScoringCard({ control, index, question, editable, staleErrors }
               </p>
               {editable && (
                 <FieldDescription>
-                  Eksik puanla kaydedebilirsiniz; dönem başlatılmadan önce tamamlanmalıdır.
+                  Eksik puanla kaydedebilirsin; dönem başlatılmadan önce tamamlanmalıdır.
                 </FieldDescription>
               )}
             </div>

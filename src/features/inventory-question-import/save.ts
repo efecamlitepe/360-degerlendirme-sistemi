@@ -20,12 +20,12 @@ const UNIQUE_VIOLATION = "23505";
 const SAME_FILE_INDEX = "imports_same_file_once";
 
 export const INVENTORY_SAVE_MESSAGES = {
-  fileNotFound: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin.",
-  fileUnreadable: "Dosya okunamadı. Dosyayı düzeltip yeniden yükleyin.",
-  nothingToAdd: "Eklenebilecek soru yok. Dosyadaki sorunları düzeltip yeniden yükleyin.",
+  fileNotFound: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle.",
+  fileUnreadable: "Dosya okunamadı. Dosyayı düzeltip yeniden yükle.",
+  nothingToAdd: "Eklenebilecek soru yok. Dosyadaki sorunları düzeltip yeniden yükle.",
   alreadySaved: "Bu dosyadaki sorular zaten kaydedildi.",
-  sameFile: "Bu dosya daha önce aktarıldı. Değişiklik yaptıysanız güncel dosyayı yükleyin.",
-  unexpected: "Sorular kaydedilemedi. Biraz sonra yeniden deneyin.",
+  sameFile: "Bu dosya daha önce aktarıldı. Değişiklik yaptıysan güncel dosyayı yükle.",
+  unexpected: "Sorular kaydedilemedi. Biraz sonra yeniden dene.",
 } as const;
 
 export type InventorySaveSummary = { added: number; failedRows: number; skippedRows: number };

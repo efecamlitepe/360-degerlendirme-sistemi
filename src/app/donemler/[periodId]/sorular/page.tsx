@@ -85,7 +85,7 @@ async function PeriodQuestionsContent({ params }: { params: Promise<{ periodId: 
         <div className="flex flex-col items-start gap-2.5">
           <p className="text-sm text-muted-foreground">
             {canEdit && questions.length > 0
-              ? "Bu dönemde elle eklenmiş sorular var. Envanter soruları iterasyon için tanımlanır; önce buradaki soruları kaldırın."
+              ? "Bu dönemde elle eklenmiş sorular var. Envanter soruları iterasyon için tanımlanır; önce buradaki soruları kaldır."
               : "Bu dönemin soruları iterasyonun envanter sorularından gelir; buradan değiştirilemez."}
           </p>
           <LinkButton href={iterationId === null ? QUESTION_SET_PATH : questionSetHref(iterationId)} arrow>

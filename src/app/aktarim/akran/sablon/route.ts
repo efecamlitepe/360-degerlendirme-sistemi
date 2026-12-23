@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   if (!auth.ok) return new Response(auth.message, { status: 403 });
 
   const periodId = periodIdSchema.safeParse(request.nextUrl.searchParams.get("periodId"));
-  if (!periodId.success) return new Response("Önce dönemi seçin.", { status: 400 });
+  if (!periodId.success) return new Response("Önce dönemi seç.", { status: 400 });
 
   try {
     const items = await loadPeerItems(auth.supabase, periodId.data);

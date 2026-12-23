@@ -125,7 +125,7 @@ export function MyResultsListView({
       {periods.length === 0 ? (
         <EmptyState
           icon={<Hourglass />}
-          title="Henüz yayımlanmış sonucunuz yok"
+          title="Henüz yayımlanmış sonucun yok"
           description={SYSTEM_MESSAGES.resultsVisibleWhenPublished}
         />
       ) : (

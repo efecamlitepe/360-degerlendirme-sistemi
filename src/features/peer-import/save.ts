@@ -89,8 +89,8 @@ export type PeerSaveDeps = {
 
 export const PERIOD_NOT_FOUND = "Seçilen dönem bulunamadı ya da akran aktarımı dönemi değil.";
 export const NO_QUESTIONS = "Seçilen dönemde soru yok. Önce döneme sorular eklenmeli.";
-const GENERIC_ERROR = "Kayıt sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
-const WRITE_ERROR = "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar deneyin.";
+const GENERIC_ERROR = "Kayıt sırasında beklenmeyen bir hata oluştu. Lütfen tekrar dene.";
+const WRITE_ERROR = "Cevaplar kaydedilemedi; hiçbir cevap yazılmadı. Lütfen tekrar dene.";
 
 function fail(message: string, issues: ImportIssue[] | null = null): PeerSaveState {
   return { status: "error", message, issueList: issues === null ? null : toIssueListData(issues) };
@@ -133,7 +133,7 @@ export async function savePeerUpload(formData: FormData, deps: PeerSaveDeps): Pr
     if (!saved.ok) {
       return saved.reason === "duplicate"
         ? fail(saved.message)
-        : fail("Dosya aktarılamadı. Sorunları düzeltip tekrar yükleyin.", saved.issues);
+        : fail("Dosya aktarılamadı. Sorunları düzeltip tekrar yükle.", saved.issues);
     }
     importId = saved.importId;
 

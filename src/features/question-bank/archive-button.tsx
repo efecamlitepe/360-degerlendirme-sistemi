@@ -35,7 +35,7 @@ export function ArchiveButton({
         const result = await setBankQuestionArchivedAction({ id: questionId, archived: !isArchived });
         if (!result.ok) setError(result.message);
       } catch {
-        setError("Sorunun arşiv durumu değiştirilemedi. Lütfen tekrar deneyin.");
+        setError("Sorunun arşiv durumu değiştirilemedi. Lütfen tekrar dene.");
       }
     });
   }

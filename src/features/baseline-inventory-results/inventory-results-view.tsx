@@ -142,7 +142,7 @@ function FilterBand({ page, people }: { page: InventoryResultsPage; people: Pick
               options={page.sprints}
             />
           )}
-          <SelectField id="inventory-squad" label="Squad" name={SQUAD_PARAM} value={query.squadId} options={page.squads} />
+          <SelectField id="inventory-squad" label="Ekip" name={SQUAD_PARAM} value={query.squadId} options={page.squads} />
           <input type="hidden" name={VIEW_PARAM} value={VIEW_VALUE} />
           {query.tab !== "baseline" && <input type="hidden" name={TAB_PARAM} value={TAB_SLUGS[query.tab]} />}
           {/* A filter uses the ghost button (design-rules §5). */}

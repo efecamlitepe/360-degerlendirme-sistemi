@@ -9,17 +9,17 @@ import { checkScoringEditable } from "./rules";
 import { periodScoringSchema, type PeriodScoringInput, type QuestionType } from "./schemas";
 
 export const SCORING_MESSAGES = {
-  notSignedIn: "Bu işlem için giriş yapmalısınız.",
-  forbidden: "Bu işlem için yetkiniz yok.",
-  questionNotFound: "Soru bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+  notSignedIn: "Bu işlem için giriş yapmalısın.",
+  forbidden: "Bu işlem için yetkin yok.",
+  questionNotFound: "Soru bulunamadı. Sayfayı yenileyip tekrar dene.",
   periodNotFound: "Dönem bulunamadı.",
-  invalidForm: "Hatalı sorular var; hiçbir soru kaydedilmedi. İşaretli soruları düzeltin.",
+  invalidForm: "Hatalı sorular var; hiçbir soru kaydedilmedi. İşaretli soruları düzelt.",
   notScored: "Açık uçlu sorular puanlanmaz.",
-  typeChanged: "Sorunun türü değişmiş. Sayfayı yenileyip tekrar deneyin.",
-  optionsStale: "Seçenekler değişmiş. Sayfayı yenileyip tekrar deneyin.",
-  stale: "Bazı sorular siz sayfayı açtıktan sonra değişti; hiçbir soru kaydedilmedi.",
-  saveFailed: "Puanlama kaydedilemedi. Lütfen tekrar deneyin.",
-  loadFailed: "Puanlama yüklenemedi. Lütfen sayfayı yenileyin.",
+  typeChanged: "Sorunun türü değişmiş. Sayfayı yenileyip tekrar dene.",
+  optionsStale: "Seçenekler değişmiş. Sayfayı yenileyip tekrar dene.",
+  stale: "Bazı sorular sen sayfayı açtıktan sonra değişti; hiçbir soru kaydedilmedi.",
+  saveFailed: "Puanlama kaydedilemedi. Lütfen tekrar dene.",
+  loadFailed: "Puanlama yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 /** The scored state of a period as it is saved now. */

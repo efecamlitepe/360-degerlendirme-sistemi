@@ -24,9 +24,9 @@ export type FixRowActionResult =
   | Exclude<FixRowResult, { ok: true }>
   | Extract<ActionResult<never>, { ok: false }>;
 
-const GENERIC_ERROR = "Kayıt düzeltilemedi. Lütfen tekrar deneyin.";
+const GENERIC_ERROR = "Kayıt düzeltilemedi. Lütfen tekrar dene.";
 const RESULTS_WARNING =
-  "Kayıt aktarıldı ama sonuçlar güncellenemedi. Sonuçları dönemin sonuç ekranından yeniden hesaplayın.";
+  "Kayıt aktarıldı ama sonuçlar güncellenemedi. Sonuçları dönemin sonuç ekranından yeniden hesapla.";
 
 /**
  * Düzeltilen satır geçerliyse aktarımın kendi kuralıyla yazılır (görev, cevap) ve

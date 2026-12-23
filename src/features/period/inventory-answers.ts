@@ -20,7 +20,7 @@ import {
 
 export const INVENTORY_ANSWERS_MESSAGES = {
   notFound: "Envanter dönemi bulunamadı.",
-  systemError: "Aktarılan cevaplar yüklenemedi. Lütfen sayfayı yenileyin.",
+  systemError: "Aktarılan cevaplar yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 const IMPORT_PATHS: Record<InventorySource, string> = {

@@ -62,9 +62,9 @@ export function clampStepIndex(index: number): number {
 }
 
 export const CONTINUE_MESSAGES = {
-  noSprint: "En az bir sprint seçin.",
-  noType: "En az bir değerlendirme türü seçin.",
-  noSquad: "Her sprintte en az bir ekip seçin.",
+  noSprint: "En az bir sprint seç.",
+  noType: "En az bir değerlendirme türü seç.",
+  noSquad: "Her sprintte en az bir ekip seç.",
 } as const;
 
 type StepInput = {
@@ -337,10 +337,10 @@ export function buildSavePlan(sprints: readonly WizardSprint[]): SavePlan {
 }
 
 export const SAVE_BLOCKER_MESSAGES = {
-  noSprint: "En az bir sprint seçin.",
+  noSprint: "En az bir sprint seç.",
   noRealType:
-    "Seçili türlerin hiçbiri bu sürümde kaydedilemiyor. Öz, Akran ya da Mentor türünden en az birini seçin.",
-  nothingToCreate: "Seçili sprintlerde değerlendirilecek squad yok.",
+    "Seçili türlerin hiçbiri bu sürümde kaydedilemiyor. Öz, Akran ya da Mentor türünden en az birini seç.",
+  nothingToCreate: "Seçili sprintlerde değerlendirilecek ekip yok.",
 } as const;
 
 /** Why the draft cannot be saved yet; empty when it can. */

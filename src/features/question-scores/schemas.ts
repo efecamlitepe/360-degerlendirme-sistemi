@@ -50,9 +50,9 @@ export const QUESTION_SCORE_MESSAGES = {
   scoreRange: `Puan ${SCORE_MIN} ile ${SCORE_MAX} arasında olmalıdır.`,
   descriptionInvalid: "Davranış tanımı metin olmalıdır.",
   levelsTooMany: `En fazla ${SCALE_LEVELS.length} seviye olabilir.`,
-  optionsRequired: "Seçenek bulunamadı. Sayfayı yenileyip tekrar deneyin.",
-  optionInvalid: "Seçenek bulunamadı. Sayfayı yenileyip tekrar deneyin.",
-  optionDuplicate: "Seçenekler değişmiş. Sayfayı yenileyip tekrar deneyin.",
+  optionsRequired: "Seçenek bulunamadı. Sayfayı yenileyip tekrar dene.",
+  optionInvalid: "Seçenek bulunamadı. Sayfayı yenileyip tekrar dene.",
+  optionDuplicate: "Seçenekler değişmiş. Sayfayı yenileyip tekrar dene.",
 } as const;
 
 const MESSAGES = QUESTION_SCORE_MESSAGES;

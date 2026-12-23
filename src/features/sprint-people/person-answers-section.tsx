@@ -27,7 +27,7 @@ function DurationNote({ ms }: { ms: number | null }) {
 }
 import { SegmentTabs } from "./segment-tabs";
 
-export const ANSWERS_LOAD_FAILED = "Yanıtlar okunamadı. Sayfayı yenileyip tekrar deneyin.";
+export const ANSWERS_LOAD_FAILED = "Yanıtlar okunamadı. Sayfayı yenileyip tekrar dene.";
 export const NO_ANSWERS_TEXT = "Bu değerlendirmede tamamlanmış yanıt yok.";
 
 const SHORT_LABELS: Record<string, string> = { self: "Öz", teammate: "Akran", mentor: "Mentor", program_team: "Program ekibi" };

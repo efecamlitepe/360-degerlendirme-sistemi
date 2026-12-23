@@ -451,7 +451,7 @@ export async function deleteCompetency(input: unknown, deps: DeleteCompetencyDep
 
 /** The dialog text (and the refusal without "Devam et") when only bank questions are linked. */
 export function hasQuestionsText(count: number): string {
-  return `Bu yetkinliğe bağlı ${count} soru var. Devam ederseniz bu sorular da soru havuzundan kalıcı olarak silinecek. Dönemlere kopyalanmış sorular etkilenmez.`;
+  return `Bu yetkinliğe bağlı ${count} soru var. Devam edersen bu sorular da soru havuzundan kalıcı olarak silinecek. Dönemlere kopyalanmış sorular etkilenmez.`;
 }
 
 function errorCode(error: unknown): string | undefined {

@@ -125,8 +125,8 @@ describe("loadSprintWizard", () => {
   const NOW = new Date("2026-12-20T09:00:00.000Z");
 
   it("checks permission before any data", async () => {
-    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkiniz yok." })) });
-    expect(await loadSprintWizard(d, undefined, NOW)).toEqual({ ok: false, message: "Yetkiniz yok." });
+    const d = deps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Yetkin yok." })) });
+    expect(await loadSprintWizard(d, undefined, NOW)).toEqual({ ok: false, message: "Yetkin yok." });
     expect(d.listIterations).not.toHaveBeenCalled();
     expect(d.listSprints).not.toHaveBeenCalled();
   });

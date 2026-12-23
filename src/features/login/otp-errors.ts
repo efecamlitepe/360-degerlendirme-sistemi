@@ -2,16 +2,16 @@ import { AUTH_MESSAGES } from "@/lib/auth/roles";
 
 export const OTP_MESSAGES = {
   noAccount:
-    "Bu e-postayla kayıtlı hesap yok. E-posta adresinizi kontrol edin.",
+    "Bu e-postayla kayıtlı hesap yok. E-posta adresini kontrol et.",
   sendRateLimited:
-    "Yeni kod için kısa bir süre beklemek gerekiyor. Bir dakika sonra tekrar deneyin.",
-  sendFailed: "Kod gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+    "Yeni kod için kısa bir süre beklemek gerekiyor. Bir dakika sonra tekrar dene.",
+  sendFailed: "Kod gönderilemedi. Lütfen biraz sonra tekrar dene.",
   invalidOrExpired:
-    "Kod hatalı ya da süresi dolmuş (kod 1 saat geçerlidir). Kodu kontrol edin veya yeni kod isteyin.",
+    "Kod hatalı ya da süresi dolmuş (kod 1 saat geçerlidir). Kodu kontrol et veya yeni kod iste.",
   verifyRateLimited:
-    "Deneme sınırına ulaşıldı. Birkaç dakika sonra tekrar deneyin.",
+    "Deneme sınırına ulaşıldı. Birkaç dakika sonra tekrar dene.",
   // Validity mirrors the shared Supabase "Email OTP Expiration" (3600 s).
-  codeSent: "Kod e-posta adresinize gönderildi, 1 saat geçerlidir.",
+  codeSent: "Kod e-posta adresine gönderildi, 1 saat geçerlidir.",
 } as const;
 
 type AuthErrorLike = { code?: string | null; status?: number | null } | null;

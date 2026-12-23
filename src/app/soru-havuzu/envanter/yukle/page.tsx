@@ -47,8 +47,8 @@ async function InventoryQuestionImportContent({
         <BackLink href={returnPath}>Soru havuzuna dön</BackLink>
         <h1>Envanter Sorusu Yükleme</h1>
         <p className="max-w-[65ch] text-sm text-[var(--text-secondary)]">
-          Envanter sorularını şablondaki sütunlarla bir CSV ya da Excel dosyasına yazın. Dosya kontrol edilir,
-          eklenmeden önce önizlemesini görürsünüz.
+          Envanter sorularını şablondaki sütunlarla bir CSV ya da Excel dosyasına yaz. Dosya kontrol edilir,
+          eklenmeden önce önizlemesini görürsün.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ async function InventoryQuestionImportContent({
             <EmptyState
               icon={<ListChecksIcon />}
               title="Dönem seçilmedi"
-              description="Soruların ekleneceği dönemi seçin."
+              description="Soruların ekleneceği dönemi seç."
             />
           ) : result.data.isLocked ? (
             <StatusMessage variant="warning" className="font-medium">

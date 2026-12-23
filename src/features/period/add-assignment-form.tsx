@@ -102,7 +102,7 @@ export function AddAssignmentForm({
                   required
                   disabled={isPending}
                 >
-                  <option value="">Kişi seçin</option>
+                  <option value="">Kişi seç</option>
                   {raterOptions.map((person) => (
                     <option key={person.id} value={person.id}>
                       {person.name}
@@ -123,7 +123,7 @@ export function AddAssignmentForm({
                   required
                   disabled={isPending}
                 >
-                  <option value="">Kişi seçin</option>
+                  <option value="">Kişi seç</option>
                   {rateeOptions.map((person) => (
                     <option key={person.id} value={person.id}>
                       {person.name}

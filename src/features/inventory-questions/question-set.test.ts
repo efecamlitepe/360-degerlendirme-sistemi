@@ -8,7 +8,7 @@ import {
   type SaveQuestionSetDeps,
 } from "./question-set";
 
-const FORBIDDEN = "Bu işlem için yetkiniz yok.";
+const FORBIDDEN = "Bu işlem için yetkin yok.";
 const denied = async () => ({ ok: false as const, message: FORBIDDEN });
 
 const iterations = [

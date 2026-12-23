@@ -32,7 +32,7 @@ describe("InventoryPeriodView", () => {
     const html = render();
     expect(html).toContain('href="/donemler?donem=7"');
     expect(html).toContain("Değerlendirme dönemleri");
-    expect(html).toMatch(/<h1[^>]*>.*Program geneli • Başlangıç Envanteri.*<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>.*Program geneli • Başlangıç envanteri.*<\/h1>/);
     expect(html).toContain("Program başı envanteri");
     expect(html).toContain('data-slot="inventory-status-pill"');
     expect(html).toContain("Kapandı");
@@ -61,7 +61,7 @@ describe("InventoryPeriodView", () => {
 
   it("names the end inventory", () => {
     const html = render({}, { source: "end_inventory" });
-    expect(html).toContain("Program geneli • Bitiş Envanteri");
+    expect(html).toContain("Program geneli • Bitiş envanteri");
     expect(html).toContain("Program sonu envanteri");
   });
 

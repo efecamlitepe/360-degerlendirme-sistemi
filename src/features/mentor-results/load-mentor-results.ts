@@ -13,7 +13,7 @@ import type { MentorJourney } from "./mentor-journey";
 import { periodScope, type PeriodScope } from "./period-scope";
 
 export const MENTOR_RESULTS_MESSAGES = {
-  loadFailed: "Sonuçlar yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Sonuçlar yüklenemedi. Lütfen sayfayı yenile.",
   periodNotFound: "Bu dönem için sonucun yok ya da henüz yayımlanmadı.",
 } as const;
 

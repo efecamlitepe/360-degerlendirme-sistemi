@@ -31,18 +31,18 @@ const UNIQUE_VIOLATION = "23505";
 const SAME_FILE_INDEX = "imports_same_file_once";
 
 export const SAVE_MESSAGES = {
-  bankForbidden: "Soru havuzuna kaydetme yetkiniz yok. Havuz seçeneğini kapatıp yeniden deneyin.",
+  bankForbidden: "Soru havuzuna kaydetme yetkin yok. Havuz seçeneğini kapatıp yeniden dene.",
   periodNotDraft:
     "Seçilen dönem bulunamadı ya da başlamış. Sorular yalnızca taslak döneme eklenebilir.",
-  fileNotFound: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükleyin.",
-  fileUnreadable: "Dosya okunamadı. Dosyayı düzeltip yeniden yükleyin.",
-  nothingToAdd: "Eklenebilecek soru yok. Dosyadaki sorunları düzeltip yeniden yükleyin.",
+  fileNotFound: "Yüklenen dosya bulunamadı. Dosyayı yeniden yükle.",
+  fileUnreadable: "Dosya okunamadı. Dosyayı düzeltip yeniden yükle.",
+  nothingToAdd: "Eklenebilecek soru yok. Dosyadaki sorunları düzeltip yeniden yükle.",
   alreadySaved: "Bu dosyadaki sorular zaten kaydedildi.",
   sameFile:
-    "Bu dosya bu dönem için daha önce aktarıldı. Değişiklik yaptıysanız güncel dosyayı yükleyin.",
+    "Bu dosya bu dönem için daha önce aktarıldı. Değişiklik yaptıysan güncel dosyayı yükle.",
   partlySaved:
-    "Sorular kaydedilirken bir hata oldu; bir kısmı kaydedilmiş olabilir. Soru listesini kontrol edin, sorun sürerse teknik ekibe bildirin.",
-  unexpected: "Sorular kaydedilemedi. Biraz sonra yeniden deneyin.",
+    "Sorular kaydedilirken bir hata oldu; bir kısmı kaydedilmiş olabilir. Soru listesini kontrol et, sorun sürerse teknik ekibe bildir.",
+  unexpected: "Sorular kaydedilemedi. Biraz sonra yeniden dene.",
 } as const;
 
 /** The preview request plus the "Soru havuzuna da kaydet" choice. */

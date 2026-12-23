@@ -80,7 +80,7 @@ export function CompetencyForm({ competency }: { competency: CompetencyFormValue
       }
       if (!hasFieldError) setFormError(result.message);
     } catch {
-      setFormError("Yetkinlik kaydedilemedi. Lütfen tekrar deneyin.");
+      setFormError("Yetkinlik kaydedilemedi. Lütfen tekrar dene.");
     }
   }
 
@@ -114,7 +114,7 @@ export function CompetencyForm({ competency }: { competency: CompetencyFormValue
                 aria-describedby={errors.type ? "type-error" : undefined}
                 {...register("type")}
               >
-                <option value="">Seçin</option>
+                <option value="">Seç</option>
                 {COMPETENCY_TYPES.map((type) => (
                   <option key={type} value={type}>
                     {COMPETENCY_TYPE_LABELS[type]}

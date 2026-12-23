@@ -73,10 +73,10 @@ describe("deleteBankQuestionAction", () => {
   });
 
   it("does not touch the database without the permission", async () => {
-    mocks.requirePermission.mockResolvedValue({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    mocks.requirePermission.mockResolvedValue({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(await deleteBankQuestionAction({ id: QUESTION_ID })).toEqual({
       ok: false,
-      message: "Bu işlem için yetkiniz yok.",
+      message: "Bu işlem için yetkin yok.",
     });
     expect(mocks.calls).toEqual([]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();

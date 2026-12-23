@@ -69,7 +69,7 @@ export function QuestionOrderEditor({ periodId, questions }: QuestionOrderEditor
       {open && (
         <div id={`order-${periodId}`} className="flex flex-col gap-3 rounded-lg border p-3">
           <p className="text-sm text-muted-foreground">
-            Soruları sürükleyip bırakın ya da oklarla taşıyın. Yönlendirmesi geriye düşen kurallar kırmızı
+            Soruları sürükleyip bırakın ya da oklarla taşı. Yönlendirmesi geriye düşen kurallar kırmızı
             işaretlenir; düzeltilmeden dönem başlatılamaz.
           </p>
           <ol className="flex flex-col gap-2">

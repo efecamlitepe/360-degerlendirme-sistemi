@@ -33,7 +33,7 @@ function requiredDateTime(message: string) {
   return requiredText(message).refine(
     // An empty value already has the "required" message; don't add a second one.
     (value) => value === "" || parseIstanbulDateTime(value) !== null,
-    { error: "Geçerli bir tarih ve saat girin." }
+    { error: "Geçerli bir tarih ve saat gir." }
   );
 }
 
@@ -73,8 +73,8 @@ export function isInventorySource(source: string): source is InventorySource {
 
 export const PERIOD_TITLE_MAX_LENGTH = 120;
 
-const sprintIdField = requiredId("Sprint seçimi zorunludur.", "Geçerli bir sprint seçin.");
-const teamIdField = requiredId("Ekip seçimi zorunludur.", "Geçerli bir ekip seçin.");
+const sprintIdField = requiredId("Sprint seçimi zorunludur.", "Geçerli bir sprint seç.");
+const teamIdField = requiredId("Ekip seçimi zorunludur.", "Geçerli bir ekip seç.");
 const titleField = requiredText("Dönem adı zorunludur.").max(PERIOD_TITLE_MAX_LENGTH, {
   error: `Dönem adı en fazla ${PERIOD_TITLE_MAX_LENGTH} karakter olabilir.`,
 });
@@ -214,7 +214,7 @@ export function createPeriodFormSchema(now: () => Date = () => new Date()) {
   return z
     .object({
       // Left out (older callers, edit form): a system period.
-      source: z.enum(PERIOD_FORM_SOURCES, { error: "Dönem kaynağını seçin." }).default("system"),
+      source: z.enum(PERIOD_FORM_SOURCES, { error: "Dönem kaynağını seç." }).default("system"),
       // System and inventory periods need sprint and team; a peer import period needs a title instead.
       sprintId: z.string().trim().default(""),
       teamId: z.string().trim().default(""),
@@ -245,7 +245,7 @@ export function createPeriodFormSchema(now: () => Date = () => new Date()) {
           ctx.addIssue({
             code: "custom",
             path: ["relationGroups"],
-            message: "En az bir değerlendirme ilişkisi seçin.",
+            message: "En az bir değerlendirme ilişkisi seç.",
           });
         }
         if (values.relationGroups.includes("peer")) {
@@ -340,9 +340,9 @@ export type PeriodAssignmentConfig = z.output<typeof periodAssignmentConfigSchem
 
 // Manual assignment addition form & server validation (US 1.3.3 AC1–AC3).
 export const addManualAssignmentSchema = z.object({
-  raterId: z.uuid({ error: "Geçerli bir değerlendiren seçin." }),
-  rateeId: z.uuid({ error: "Geçerli bir değerlendirilen seçin." }),
-  raterType: z.enum(RATER_TYPES, { error: "Geçerli bir ilişki seçin." }),
+  raterId: z.uuid({ error: "Geçerli bir değerlendiren seç." }),
+  rateeId: z.uuid({ error: "Geçerli bir değerlendirilen seç." }),
+  raterType: z.enum(RATER_TYPES, { error: "Geçerli bir ilişki seç." }),
 });
 
 export type AddManualAssignmentValues = z.infer<typeof addManualAssignmentSchema>;

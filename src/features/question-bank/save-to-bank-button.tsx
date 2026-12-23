@@ -27,7 +27,7 @@ export function SaveToBankButton({ periodQuestionId }: { periodQuestionId: strin
             : { type: "error", message: result.message },
         );
       } catch {
-        setFeedback({ type: "error", message: "Soru havuza kaydedilemedi. Lütfen tekrar deneyin." });
+        setFeedback({ type: "error", message: "Soru havuza kaydedilemedi. Lütfen tekrar dene." });
       }
     });
   }

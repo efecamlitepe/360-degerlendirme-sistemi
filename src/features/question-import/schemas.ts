@@ -200,7 +200,7 @@ export function parseOptions(value: string): ImportOption[] | string {
       return `"${part}" seçeneğinin adı boş. Biçim: Seçenek=Puan.`;
     }
     if (normalize(label) === CANNOT_EVALUATE) {
-      return '"Değerlendiremiyorum" seçeneği otomatik eklenir, dosyaya yazmayın.';
+      return '"Değerlendiremiyorum" seçeneği otomatik eklenir, dosyaya yazma.';
     }
     if (!/^[1-5]$/.test(scoreText)) {
       return `"${label}" seçeneğinin puanı 1 ile 5 arasında bir tam sayı olmalıdır. Biçim: Seçenek=Puan.`;

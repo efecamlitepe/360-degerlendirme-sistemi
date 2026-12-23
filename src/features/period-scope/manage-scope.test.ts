@@ -54,9 +54,9 @@ describe("addPeriodParticipant", () => {
   });
 
   it("checks permission before it reads anything else", async () => {
-    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." })) });
+    const deps = makeDeps({ authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." })) });
     const result = await addPeriodParticipant({ periodId: "bad" }, deps);
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(deps.getPeriod).not.toHaveBeenCalled();
     expect(deps.add).not.toHaveBeenCalled();
   });
@@ -128,9 +128,9 @@ describe("removePeriodParticipant", () => {
   });
 
   it("checks permission first", async () => {
-    const deps = makeDeps({ row, authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkiniz yok." })) });
+    const deps = makeDeps({ row, authorize: vi.fn(async () => ({ ok: false as const, message: "Bu işlem için yetkin yok." })) });
     const result = await removePeriodParticipant(INPUT, deps);
-    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkiniz yok." });
+    expect(result).toEqual({ ok: false, message: "Bu işlem için yetkin yok." });
     expect(deps.remove).not.toHaveBeenCalled();
   });
 

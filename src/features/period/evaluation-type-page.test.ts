@@ -30,7 +30,7 @@ function score(participantId: string, raterType: string, questionId: string, val
 const questions: TypeQuestion[] = [
   { id: "q2", body: "İkinci", position: 2, questionType: "scale", raterTypes: ["progress_survey"] },
   { id: "q1", body: "Birinci", position: 1, questionType: "scale", raterTypes: ["progress_survey", "member_to_lead"] },
-  { id: "q3", body: "Öneriniz", position: 3, questionType: "open_ended", raterTypes: ["progress_survey"] },
+  { id: "q3", body: "Önerin", position: 3, questionType: "open_ended", raterTypes: ["progress_survey"] },
 ];
 
 describe("parseTypeDirection / typeDirectionHref", () => {

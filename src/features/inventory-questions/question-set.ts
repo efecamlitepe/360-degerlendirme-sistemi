@@ -13,10 +13,10 @@ import {
 } from "./schemas";
 
 export const QUESTION_SET_MESSAGES = {
-  iterationNotFound: "İterasyon bulunamadı. Sayfayı yenileyip yeniden seçin.",
-  invalidForm: "Formdaki hataları düzeltin.",
-  loadFailed: "Envanter soruları yüklenemedi. Lütfen sayfayı yenileyin.",
-  saveFailed: "Envanter soruları kaydedilemedi. Lütfen tekrar deneyin.",
+  iterationNotFound: "İterasyon bulunamadı. Sayfayı yenileyip yeniden seç.",
+  invalidForm: "Formdaki hataları düzelt.",
+  loadFailed: "Envanter soruları yüklenemedi. Lütfen sayfayı yenile.",
+  saveFailed: "Envanter soruları kaydedilemedi. Lütfen tekrar dene.",
   locked:
     "Bu iterasyonda envanter cevabı aktarılmış ya da bir envanter dönemi başlamış. Var olan sorular değiştirilemez; “Yeni soru” ile yenisi eklenebilir.",
 } as const;
@@ -25,7 +25,7 @@ export const QUESTION_SET_PATH = "/envanter-sorulari";
 
 /** Messages of the single "Yeni soru" flow. */
 export const ADD_QUESTION_MESSAGES = {
-  noIteration: "Sorunun ekleneceği dönemi seçin.",
+  noIteration: "Sorunun ekleneceği dönemi seç.",
   added: "Soru eklendi.",
 } as const;
 

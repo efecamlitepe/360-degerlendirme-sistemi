@@ -15,7 +15,7 @@ export type QuestionImportOptions = {
   exampleCompetency: string | null;
 };
 
-export const LOAD_FAILED_MESSAGE = "Sayfa yüklenemedi. Biraz sonra yeniden deneyin.";
+export const LOAD_FAILED_MESSAGE = "Sayfa yüklenemedi. Biraz sonra yeniden dene.";
 
 export async function getQuestionImportOptions(): Promise<ActionResult<QuestionImportOptions>> {
   // Depends on the signed-in person, so wait for a real request (cacheComponents).

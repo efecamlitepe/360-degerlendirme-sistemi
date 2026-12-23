@@ -9,16 +9,16 @@ export type LevelRuleResult = { ok: true } | { ok: false; message: string };
 export const LEVEL_SETTINGS_LOCKED_MESSAGE = "Sonuçlar onaylandığı için seviyeler değiştirilemez.";
 
 export const LEVEL_SETTINGS_MESSAGES = {
-  notSignedIn: "Bu işlem için giriş yapmalısınız.",
-  forbidden: "Bu işlem için yetkiniz yok.",
+  notSignedIn: "Bu işlem için giriş yapmalısın.",
+  forbidden: "Bu işlem için yetkin yok.",
   periodNotFound: "Dönem bulunamadı.",
-  invalidForm: "Formdaki hataları düzeltin.",
-  staleList: "Seviye listesi başka bir oturumda değişmiş. Sayfayı yenileyip tekrar deneyin.",
-  loadFailed: "Seviyeler yüklenemedi. Lütfen sayfayı yenileyin.",
-  saveFailed: "Seviyeler kaydedilemedi. Lütfen tekrar deneyin.",
+  invalidForm: "Formdaki hataları düzelt.",
+  staleList: "Seviye listesi başka bir oturumda değişmiş. Sayfayı yenileyip tekrar dene.",
+  loadFailed: "Seviyeler yüklenemedi. Lütfen sayfayı yenile.",
+  saveFailed: "Seviyeler kaydedilemedi. Lütfen tekrar dene.",
   levelUsedByProgram:
-    "Bu seviye program seviyesi olarak seçilmiş. Önce Program seviyesi sayfasından değiştirin.",
-  recomputeHint: "Değişikliğin sonuçlara yansıması için Sonuçlar sayfasından 'Sonuçları yeniden hesapla'yı çalıştırın.",
+    "Bu seviye program seviyesi olarak seçilmiş. Önce Program seviyesi sayfasından değiştir.",
+  recomputeHint: "Değişikliğin sonuçlara yansıması için Sonuçlar sayfasından 'Sonuçları yeniden hesapla'yı çalıştır.",
 } as const;
 
 function dbErrorCode(error: unknown): string | undefined {

@@ -559,7 +559,7 @@ export async function loadBaselineComparison(
     deps.logError?.(error);
     return {
       ok: false,
-      message: "Karşılaştırma verileri yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Karşılaştırma verileri yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

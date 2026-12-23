@@ -23,7 +23,7 @@ export type StartPeriodInfo = {
 };
 
 export const START_INFO_MESSAGES = {
-  loadFailed: "Dönem başlatma bilgisi yüklenemedi. Lütfen sayfayı yenileyin.",
+  loadFailed: "Dönem başlatma bilgisi yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 export async function getStartPeriodInfo(

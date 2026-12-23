@@ -32,11 +32,11 @@ describe("serverFieldErrors", () => {
       serverFieldErrors({
         endsAt: ["Bitiş tarihi geçmişte olamaz."],
         other: ["x"],
-        sprintId: ["Sprint seçimi zorunludur.", "Tekrar seçin."],
+        sprintId: ["Sprint seçimi zorunludur.", "Tekrar seç."],
         teamId: [],
       }),
     ).toEqual([
-      { field: "sprintId", message: "Sprint seçimi zorunludur. Tekrar seçin." },
+      { field: "sprintId", message: "Sprint seçimi zorunludur. Tekrar seç." },
       { field: "endsAt", message: "Bitiş tarihi geçmişte olamaz." },
     ]);
   });

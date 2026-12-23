@@ -280,7 +280,7 @@ export function SprintWizardScreen({
       // Periods were made: the half finished draft is done (best effort).
       if (result.created.length > 0) void drafts.complete().catch(() => {});
     } catch {
-      setSaveError("Kaydedilemedi. Lütfen tekrar deneyin.");
+      setSaveError("Kaydedilemedi. Lütfen tekrar dene.");
     } finally {
       setSaving(null);
     }

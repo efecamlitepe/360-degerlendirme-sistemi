@@ -9,12 +9,12 @@ import { checkWeightsEditable } from "./rules";
 import { type EvaluationType, evaluationWeightsSchema } from "./schemas";
 
 export const WEIGHT_MESSAGES = {
-  notSignedIn: "Bu işlem için giriş yapmalısınız.",
-  forbidden: "Bu işlem için yetkiniz yok.",
+  notSignedIn: "Bu işlem için giriş yapmalısın.",
+  forbidden: "Bu işlem için yetkin yok.",
   periodNotFound: "Dönem bulunamadı.",
-  invalidForm: "Formdaki hataları düzeltin.",
-  saveFailed: "Ağırlıklar kaydedilemedi. Lütfen tekrar deneyin.",
-  loadFailed: "Ağırlıklar yüklenemedi. Lütfen sayfayı yenileyin.",
+  invalidForm: "Formdaki hataları düzelt.",
+  saveFailed: "Ağırlıklar kaydedilemedi. Lütfen tekrar dene.",
+  loadFailed: "Ağırlıklar yüklenemedi. Lütfen sayfayı yenile.",
 } as const;
 
 /** deg360.period_type_weights satırı. */

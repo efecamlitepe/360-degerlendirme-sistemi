@@ -464,7 +464,7 @@ export async function loadStandaloneCompletion(
     console.error("Failed to load standalone completion", error);
     return {
       ok: false,
-      message: "Sprintten bağımsız değerlendirmeler yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Sprintten bağımsız değerlendirmeler yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

@@ -153,7 +153,7 @@ export function commonStatus(statuses: readonly PeriodListStatus[]): PeriodListS
 
 /** "4 squad · 46 kişi"; without loaded participation only the squad count. */
 export function sprintScopeText(squadCount: number, participantCount: number | null): string {
-  return participantCount === null ? `${squadCount} squad` : `${squadCount} squad · ${participantCount} kişi`;
+  return participantCount === null ? `${squadCount} ekip` : `${squadCount} ekip · ${participantCount} kişi`;
 }
 
 /** "12 katılımcı"; "Katılımcı yok" for none; "—" without loaded participation. */

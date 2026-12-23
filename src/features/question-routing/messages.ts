@@ -3,14 +3,14 @@
 import type { RouteProblem } from "./routing-rules";
 
 export const ROUTING_MESSAGES = {
-  notSignedIn: "Bu işlem için giriş yapmalısınız.",
-  forbidden: "Bu işlem için yetkiniz yok.",
+  notSignedIn: "Bu işlem için giriş yapmalısın.",
+  forbidden: "Bu işlem için yetkin yok.",
   periodNotFound: "Dönem bulunamadı.",
   periodNotDraft: "Yönlendirmeler yalnızca taslak dönemde düzenlenebilir.",
   questionNotFound: "Soru bulunamadı.",
-  optionNotFound: "Seçenek bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+  optionNotFound: "Seçenek bulunamadı. Sayfayı yenileyip tekrar dene.",
   invalidForm: "Yönlendirme bilgileri geçersiz.",
-  saveFailed: "Yönlendirme kaydedilemedi. Lütfen tekrar deneyin.",
+  saveFailed: "Yönlendirme kaydedilemedi. Lütfen tekrar dene.",
 } as const;
 
 /** Why a rule cannot be saved or is no longer valid (AC2, AC5). */

@@ -16,7 +16,7 @@ export const REMINDER_MESSAGES = {
   onlyActiveAllowed: "Hatırlatma yalnızca açık dönemlerde gönderilebilir.",
   noPendingParticipantTasks: "Bu kişinin bekleyen değerlendirmesi yok.",
   noOneToRemind: "Hatırlatma gönderilecek bekleyen katılımcı yok.",
-  sendFailed: "Hatırlatma gönderilemedi. Lütfen tekrar deneyin.",
+  sendFailed: "Hatırlatma gönderilemedi. Lütfen tekrar dene.",
   sent: "Hatırlatma gönderildi.",
 } as const;
 

@@ -382,7 +382,7 @@ export function LevelSettingsForm({
               {pendingDelete?.label
                 ? `"${pendingDelete.label}" seviyesi listeden kaldırılacak.`
                 : "Seçili seviye satırı listeden kaldırılacak."}{" "}
-              Kaydettiğinizde bu seviyeye bağlı hesaplanmış sonuçların seviye alanı yeniden hesaplanana kadar boş kalır.
+              Kaydettiğinde bu seviyeye bağlı hesaplanmış sonuçların seviye alanı yeniden hesaplanana kadar boş kalır.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

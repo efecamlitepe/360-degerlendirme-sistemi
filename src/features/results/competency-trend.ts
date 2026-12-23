@@ -420,7 +420,7 @@ export async function loadCompetencyTrend(
     deps.logError?.(error);
     return {
       ok: false,
-      message: "Yetkinlik gelişimi verileri yüklenemedi. Lütfen tekrar deneyin.",
+      message: "Yetkinlik gelişimi verileri yüklenemedi. Lütfen tekrar dene.",
     };
   }
 }

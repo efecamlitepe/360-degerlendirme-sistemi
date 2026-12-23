@@ -269,10 +269,10 @@ describe("form preview (Efe, 21 Ara)", () => {
     const denied = vi.fn();
     expect(
       await loadSprintWizardFormPreview({ typeKey: "mentor", questionIds: [ID] }, {
-        authorize: async () => ({ ok: false, message: "Yetkiniz yok." }),
+        authorize: async () => ({ ok: false, message: "Yetkin yok." }),
         readQuestions: denied,
       }),
-    ).toEqual({ ok: false, message: "Yetkiniz yok." });
+    ).toEqual({ ok: false, message: "Yetkin yok." });
     expect(denied).not.toHaveBeenCalled();
 
     // Bad input (unknown type, id not a uuid, no ids): a message, nothing read.

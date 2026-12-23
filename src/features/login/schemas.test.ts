@@ -29,7 +29,7 @@ describe("emailStepSchema", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0]?.message).toBe(
-        "Geçerli bir e-posta adresi girin.",
+        "Geçerli bir e-posta adresi gir.",
       );
     }
   });
@@ -64,7 +64,7 @@ describe("codeStepSchema", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0]?.message).toBe(
-        "Kod 8 haneli bir sayı olmalı. E-postanızdaki kodu girin.",
+        "Kod 8 haneli bir sayı olmalı. E-postandaki kodu gir.",
       );
     }
   });

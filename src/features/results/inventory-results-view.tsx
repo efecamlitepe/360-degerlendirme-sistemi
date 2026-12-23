@@ -54,7 +54,7 @@ export function InventoryResultsView({
         {!focused && data.canApprove && (
           <ApproveResultsButton
             periodId={data.period.id}
-            description="Dönemin envanter sonuçları onaylanacak. Onaydan sonra yayımlayabilirsiniz."
+            description="Dönemin envanter sonuçları onaylanacak. Onaydan sonra yayımlayabilirsin."
           />
         )}
         {/* Yayından sonra da yerinde kalır: bildirim sonucu mesajı kaybolmasın (results-view.tsx ile aynı). */}

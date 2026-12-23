@@ -302,7 +302,7 @@ describe("true/false and open ended rows (062)", () => {
     expect(row).toMatch(/<span[^>]*>3<\/span><span[^>]*>Ekibe ne önerirsin\?<\/span><span[^>]*>Açık uçlu<\/span>/);
     expect(row).toMatch(/<textarea[^>]*rows="3"/);
     expect(row).toContain('aria-label="3. soru: Ekibe ne önerirsin?"');
-    expect(row).toContain('placeholder="Yanıtınızı yazın"');
+    expect(row).toContain('placeholder="Yanıtını yaz"');
     expect(row).toMatch(/<textarea[^>]*><\/textarea>/);
     expect(row).not.toMatch(/#[0-9a-f]{6}/i);
   });

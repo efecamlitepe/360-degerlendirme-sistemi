@@ -64,7 +64,7 @@ export function copyFailedText(reason: string): string {
 
 /** K-2: the undo failed too; the draft without (all) questions is still there. */
 export function copyFailedNotDeletedText(reason: string): string {
-  return `sorular kopyalanamadı (${reason}); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından silin.`;
+  return `sorular kopyalanamadı (${reason}); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından sil.`;
 }
 
 /** The weights could not be written; the new draft was deleted again. */
@@ -74,7 +74,7 @@ export function weightsFailedText(reason: string): string {
 
 /** The weights failed and the undo failed too. */
 export function weightsFailedNotDeletedText(reason: string): string {
-  return `puan ağırlıkları kaydedilemedi (${reason}); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından silin.`;
+  return `puan ağırlıkları kaydedilemedi (${reason}); taslak dönem silinemedi, Değerlendirme dönemleri sayfasından sil.`;
 }
 
 /** The bank copy takes at most 50 questions per call (question-bank/add-to-period.ts). */
@@ -223,6 +223,6 @@ export function saveOutcomeSummary(outcome: SaveOutcome, mode: SaveMode): string
         : "Hiçbir dönem başlatılmadı, formlar gönderilmedi.",
     );
   }
-  if (outcome.conflicts.length > 0) parts.push(`${outcome.conflicts.length} squad'ın dönemi zaten açık, atlandı.`);
+  if (outcome.conflicts.length > 0) parts.push(`${outcome.conflicts.length} ekibin dönemi zaten açık, atlandı.`);
   return parts.join(" ");
 }

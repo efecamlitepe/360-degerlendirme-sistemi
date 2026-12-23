@@ -36,7 +36,7 @@ export function QuestionSetSection({
         <EmptyState
           icon={<ListChecksIcon />}
           title="Dönem seçilmedi"
-          description="Soruları görmek ya da tanımlamak için dönemi seçin."
+          description="Soruları görmek ya da tanımlamak için dönemi seç."
         />
       </>
     );
