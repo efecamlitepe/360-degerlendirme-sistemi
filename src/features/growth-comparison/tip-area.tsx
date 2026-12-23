@@ -26,7 +26,7 @@ export function TipArea({ children, className }: { children: ReactNode; classNam
       {shown ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-50 max-w-64 -translate-x-1/2 -translate-y-full rounded-[var(--radius-card)] bg-[var(--bg-inverse)] px-3 py-2 text-[13px] leading-normal text-[var(--text-on-inverse)] tabular-nums shadow-[var(--shadow-pop)]"
+          className="pointer-events-none fixed z-50 max-w-64 -translate-x-1/2 -translate-y-full rounded-[var(--radius-card)] bg-[var(--bg-inverse)] px-3 py-2 text-xs leading-normal text-[var(--text-on-inverse)] tabular-nums shadow-[var(--shadow-pop)]"
           style={{ left: `clamp(8.5rem, ${shown.x}px, calc(100vw - 8.5rem))`, top: Math.max(96, shown.y - 12) }}
         >
           {shown.lines.map((line, index) => (

@@ -221,7 +221,7 @@ function PeriodTasks({ period, periods }: { period: TaskPeriod; periods: readonl
               >
                 <h3
                   id={headingId}
-                  className="flex items-center gap-2 px-1 pt-0.5 font-sans text-xs font-bold tracking-wide text-[var(--text-secondary)]"
+                  className="flex items-center gap-2 px-1 pt-0.5 font-sans text-xs font-semibold tracking-wide text-[var(--text-secondary)]"
                 >
                   {column.title.toLocaleUpperCase("tr")}
                   <span className="rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[var(--text-primary)] tabular-nums">

@@ -36,9 +36,9 @@ export type QuestionBankStats = {
 export const COMPETENCY_COLORS = SERIES_COLORS;
 
 export const TYPE_COLORS: Record<BankQuestionType, string> = {
-  scale: "var(--accent-default)",
-  multiple_choice: "var(--status-info-fg)",
-  open_ended: "var(--status-success-fg)",
+  scale: "var(--type-lead)",
+  multiple_choice: "var(--type-progress)",
+  open_ended: "var(--type-peer)",
   true_false: "var(--chart-lead)",
 };
 

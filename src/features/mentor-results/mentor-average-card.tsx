@@ -1,6 +1,7 @@
 // "Genel ortalama" of the chosen iteration and team (Efe, 23 Ara): gauge, best and weakest competency, how many
 // evaluations it rests on. Server Component.
 import { Card, CardTitle } from "@/components/ui/card";
+import { DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 import { Gauge } from "@/components/ui-kit/gauge";
 import { formatScore } from "@/features/results/calculate-results";
 
@@ -22,13 +23,13 @@ export function MentorAverageCard({ journey }: { journey: MentorJourney }) {
         <>
           <div className="text-center">
             <Gauge rise value={average} label="Genel ortalama" valueText={formatScore(average)} />
-            <p className="-mt-3 font-heading text-[2.5rem] leading-none font-semibold tabular-nums">{formatScore(average)}</p>
+            <p className="-mt-3 font-heading text-display leading-none font-semibold tabular-nums">{formatScore(average)}</p>
             <p className="mt-1.5 text-sm text-[var(--text-secondary)]">5 üzerinden</p>
           </div>
           {highest && (
             <dl className="grid grid-cols-2 gap-3">
-              <Extreme label="En yüksek" item={highest} color="var(--status-success-fg)" />
-              {lowest && <Extreme label="En düşük" item={lowest} color="var(--accent-default)" />}
+              <Extreme label="En yüksek" item={highest} color={DELTA_FILLS.up} />
+              {lowest && <Extreme label="En düşük" item={lowest} color="var(--chart-single)" />}
             </dl>
           )}
           <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-[var(--border-default)] pt-3.5 text-sm tabular-nums">

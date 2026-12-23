@@ -98,7 +98,7 @@ export function MyFeedbackView({
               ) : (
                 <>
                   <Gauge value={data.overallScore} label="Genel puan" valueText={formatScore(data.overallScore)} />
-                  <p className="-mt-3 font-heading text-[2.5rem] leading-none font-semibold tabular-nums">
+                  <p className="-mt-3 font-heading text-display leading-none font-semibold tabular-nums">
                     {formatScore(data.overallScore)}
                     <span className="text-base font-semibold text-[var(--text-secondary)]"> / 5</span>
                   </p>
@@ -110,7 +110,7 @@ export function MyFeedbackView({
                   {[0, 1, 2, 3, 4].map((index) => (
                     <span
                       key={index}
-                      className="-ml-2 grid size-7 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--bg-muted)] text-xs font-bold text-[var(--text-secondary)] first:ml-0"
+                      className="-ml-2 grid size-7 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--bg-muted)] text-xs font-semibold text-[var(--text-secondary)] first:ml-0"
                     >
                       ?
                     </span>
@@ -149,7 +149,7 @@ function WordCloudCard({ comments }: { comments: readonly string[] }) {
             className="font-heading text-[var(--text-primary)]"
             style={{
               fontSize: `${13 + (word.count / max) * 20}px`,
-              fontWeight: word.count / max >= 0.5 ? 700 : 500,
+              fontWeight: word.count / max >= 0.5 ? 600 : 500,
             }}
           >
             {word.word}

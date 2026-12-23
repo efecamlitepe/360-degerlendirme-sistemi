@@ -155,13 +155,13 @@ export function QuestionBankTable({
           <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] bg-[var(--bg-surface)]">
             {/* Efe (23 Ara): fixed columns; only the question column takes the free space, so a long text
                 cannot squeeze the badges and buttons. */}
-            <Table className="min-w-[58rem] table-fixed [&_td]:px-3 [&_th]:px-3! [&_tbody_tr:not(:hover)]:[--table-row-bg:var(--bg-surface)]">
+            <Table className="min-w-[60rem] table-fixed [&_td]:px-3 [&_th]:px-3! [&_tbody_tr:not(:hover)]:[--table-row-bg:var(--bg-surface)]">
               <TableHeader>
                 <TableRow className="bg-[var(--bg-card)] hover:bg-[var(--bg-card)]">
                   <TableHead className="max-sm:w-52">Soru</TableHead>
-                  <TableHead className="w-38">Yetkinlik</TableHead>
+                  <TableHead className="w-44">Yetkinlik</TableHead>
                   <TableHead className="w-44">Tür</TableHead>
-                  <TableHead className="w-40">İlişkiler</TableHead>
+                  <TableHead className="w-44">İlişkiler</TableHead>
                   <TableHead className="w-28 text-right">Kullanım</TableHead>
                   <TableHead className="w-36">
                     <span className="sr-only">İşlem</span>
@@ -185,11 +185,11 @@ export function QuestionBankTable({
                       className="group cursor-pointer transition-colors hover:bg-[var(--accent-subtle)]"
                     >
                       <TableCell className="whitespace-normal">
-                        <LongText text={question.body} className="font-medium text-[var(--text-primary)]" />
+                        <LongText text={question.body} className="text-sm font-medium text-[var(--text-primary)]" />
                       </TableCell>
                       <TableCell>
                         <span
-                          className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]"
+                          className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-sm font-semibold text-[var(--text-primary)]"
                           style={{
                             backgroundColor: `color-mix(in srgb, ${compColor} 18%, transparent)`,
                           }}
@@ -206,7 +206,7 @@ export function QuestionBankTable({
                       </TableCell>
                       <TableCell>
                         <span
-                          className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)]"
+                          className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-sm font-semibold whitespace-nowrap text-[var(--text-primary)]"
                           style={{
                             backgroundColor: `color-mix(in srgb, ${typeColor} 16%, transparent)`,
                           }}
@@ -221,20 +221,20 @@ export function QuestionBankTable({
                           {question.questionTypeLabel}
                         </span>
                         {question.commentKindLabel ? (
-                          <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
+                          <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
                             {question.commentKindLabel}
                           </span>
                         ) : null}
                       </TableCell>
                       <TableCell>
                         {question.relationLabels.length > 0 ? (
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className="flex flex-wrap gap-1">
                             {shownRelations.map((label) => {
                               const rc = relationColor(label);
                               return (
                                 <span
                                   key={label}
-                                  className="inline-flex items-center gap-1 rounded-[var(--radius-button)] px-2 py-0.5 text-xs font-medium text-[var(--text-primary)]"
+                                  className="inline-flex items-center gap-1 rounded-[var(--radius-button)] px-1.5 py-0.5 text-sm font-medium text-[var(--text-primary)]"
                                   style={{
                                     backgroundColor: `color-mix(in srgb, ${rc} 14%, transparent)`,
                                   }}
@@ -246,7 +246,7 @@ export function QuestionBankTable({
                             {extraRelations > 0 && (
                               <span
                                 title={question.relationLabels.slice(3).join(", ")}
-                                className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]"
+                                className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2 py-0.5 text-sm font-semibold text-[var(--text-secondary)]"
                               >
                                 +{extraRelations}
                               </span>
@@ -335,7 +335,7 @@ export function QuestionBankTable({
           <div className="flex flex-1 flex-col gap-5">
             <div className="flex items-center gap-2">
               <span
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-2.5 py-1 text-sm font-semibold text-[var(--text-primary)]"
                 style={{
                   backgroundColor: `color-mix(in srgb, ${competencyColors[selected.competencyName] ?? "var(--accent-default)"} 18%, transparent)`,
                 }}
@@ -444,7 +444,7 @@ export function QuestionBankTable({
                     return (
                       <span
                         key={label}
-                        className="inline-flex rounded-[var(--radius-button)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
+                        className="inline-flex rounded-[var(--radius-button)] px-2.5 py-1 text-sm font-medium text-[var(--text-primary)]"
                         style={{
                           backgroundColor: `color-mix(in srgb, ${rc} 14%, transparent)`,
                         }}

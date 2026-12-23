@@ -139,7 +139,7 @@ export function EvaluationScalePicker({
               ariaInvalid && !selected && !readOnly && "border-destructive",
             )}
           >
-            <span className="w-6 shrink-0 text-center text-[1.4em] leading-none font-semibold tabular-nums sm:w-auto sm:text-[1.6em]">
+            <span className="w-6 shrink-0 text-center text-[1.5em] leading-none font-semibold tabular-nums sm:w-auto sm:text-[1.5em]">
               {option.score}
             </span>
             <span className="text-sm leading-tight font-medium sm:text-[0.75em] sm:hyphens-auto">

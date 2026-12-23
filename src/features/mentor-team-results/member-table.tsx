@@ -57,7 +57,7 @@ function GapCell({ row }: { row: MentorMemberRow }) {
         ? "text-[var(--status-success-fg)]"
         : "text-[var(--text-secondary)]";
   return (
-    <span className={`text-sm font-bold ${tone}`}>
+    <span className={`text-sm font-semibold ${tone}`}>
       {label ? SELF_GAP_LABELS[label] : "Uyumlu"} · {formatSelfGap(gap)}
     </span>
   );
@@ -111,7 +111,7 @@ export function MemberTable({
                   <span className="flex items-center gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="hidden size-[26px] shrink-0 sm:grid place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-katilimci)] text-[10.5px] font-bold text-[var(--avatar-text)]"
+                      className="hidden size-[26px] shrink-0 sm:grid place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-katilimci)] text-[11px] font-semibold text-[var(--avatar-text)]"
                     >
                       {memberInitials(row.name)}
                     </span>
@@ -200,7 +200,7 @@ export function MemberDetail({
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-katilimci)] text-lg font-bold text-[var(--avatar-text)]"
+          className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-katilimci)] text-lg font-semibold text-[var(--avatar-text)]"
         >
           {memberInitials(row.name)}
         </span>

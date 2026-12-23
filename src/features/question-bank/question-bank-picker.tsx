@@ -226,7 +226,7 @@ export function QuestionPickerPanel({
                     onChange={(event) => setSelected(toggleSelection(selected, question.id, event.target.checked))}
                   />
                   <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
-                    <LongText htmlFor={inputId} text={question.body} className="text-base text-[var(--text-primary)]" />
+                    <LongText htmlFor={inputId} text={question.body} className="text-[var(--text-primary)]" />
                     <label htmlFor={inputId} className="flex flex-wrap items-center gap-2 text-muted-foreground">
                       <Badge>{question.questionTypeLabel}</Badge>
                       <span>{question.competencyName}</span>

@@ -189,7 +189,7 @@ function ChoosePerson({ people }: { people: PickerPerson[] }) {
               <span className="flex w-full items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="grid size-[34px] shrink-0 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-program_ekibi)] text-xs font-bold text-[var(--avatar-text)]"
+                  className="grid size-[34px] shrink-0 place-items-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-program_ekibi)] text-xs font-semibold text-[var(--avatar-text)]"
                 >
                   {personInitials(person.name)}
                 </span>
@@ -359,7 +359,7 @@ function SummaryNumber({
       <span className="text-xs sm:text-sm">{label}</span>
       <span className="font-heading text-h2 font-semibold text-[var(--text-primary)] tabular-nums sm:text-display">
         {value}
-        {total !== undefined && <span className="text-base text-[var(--text-secondary)] sm:text-xl"> / {total}</span>}
+        {total !== undefined && <span className="text-base text-[var(--text-secondary)]"> / {total}</span>}
       </span>
       {children}
     </div>
@@ -417,7 +417,7 @@ function InventoryScores({ result }: { result: InventoryResultView }) {
                 series={[
                   {
                     name: result.sourceLabel,
-                    color: "var(--accent-default)",
+                    color: "var(--chart-single)",
                     values: scored.map((section) => section.score),
                   },
                 ]}
@@ -567,7 +567,7 @@ function SectionBars({ sections }: { sections: SectionView[] }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-h3">Envanter bölümleri</h3>
         {/* Legend above the chart (design-rules §7). */}
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold sm:text-[13px]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold sm:text-sm">
           <span aria-hidden="true" className="size-3 rounded-[var(--radius-button)] bg-[var(--chart-single)]" />
           Bölüm puanı (0–5)
         </span>

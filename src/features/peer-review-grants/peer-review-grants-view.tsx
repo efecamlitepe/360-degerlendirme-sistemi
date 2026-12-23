@@ -142,7 +142,7 @@ export function PeerReviewGrantsView({ data, onGrant, onRevoke }: PeerReviewGran
             <div>
               <p className="text-xs font-medium text-[var(--text-secondary)]">Yetkili kişiler</p>
               <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
-                <span className="font-heading text-4xl font-semibold text-[var(--text-primary)]">
+                <span className="font-heading text-display font-semibold text-[var(--text-primary)]">
                   {grantedMembers.length}
                 </span>
                 <span className="text-base text-[var(--text-secondary)]">/ {totalCount}</span>
@@ -279,7 +279,7 @@ export function PeerReviewGrantsView({ data, onGrant, onRevoke }: PeerReviewGran
                       <TableCell>
                         {member.activeGrant ? (
                           <span className="inline-flex items-center gap-2 text-sm">
-                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-card)] text-[10px] font-semibold text-[var(--text-primary)]">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-card)] text-[11px] font-semibold text-[var(--text-primary)]">
                               {getInitials(member.activeGrant.grantedByName)}
                             </span>
                             <span>{member.activeGrant.grantedByName}</span>

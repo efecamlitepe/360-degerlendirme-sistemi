@@ -34,7 +34,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ANONYMOUS_RATER_TYPES, ANONYMITY_NOTICES } from "@/features/period/anonymity-notice";
-import { formatIstanbulDateTime } from "@/features/period/date-time";
+import { formatIstanbulEdge } from "@/features/period/date-time";
 import { MeterBar } from "@/components/ui-kit/meter-bar";
 import { RATER_TYPE_LABELS, RATER_TYPES, type RaterType } from "@/lib/rater-types";
 import { ASSIGNMENT_STATUS_META } from "@/lib/status-labels";
@@ -218,8 +218,8 @@ function EvaluationsTab({ detail, daysLeft }: { detail: TeamDetail; daysLeft: nu
             <InfoRow label="Dönem" value={period.title} />
             <InfoRow label="Durum" value={period.statusLabel} />
             <InfoRow label="Ekip" value={team.teamName} />
-            <InfoRow label="Başlangıç" value={formatIstanbulDateTime(period.startsAt)} />
-            {period.endsAt && <InfoRow label="Bitiş" value={formatIstanbulDateTime(period.endsAt)} />}
+            <InfoRow label="Başlangıç" value={formatIstanbulEdge(period.startsAt, "start")} />
+            {period.endsAt && <InfoRow label="Bitiş" value={formatIstanbulEdge(period.endsAt, "end")} />}
             {lengthDays !== null && <InfoRow label="Süre" value={`${lengthDays} gün`} />}
             {daysLeft !== null && <InfoRow label="Kalan süre" value={daysLeft === 0 ? "Bugün bitiyor" : `${daysLeft} gün`} />}
             <InfoRow label="Katılımcı" value={`${participantCount} kişi`} />
@@ -403,7 +403,7 @@ function AssignmentsTab({
                                 aria-expanded={isOpen}
                                 aria-controls={panelId}
                                 onClick={() => setOpenId(isOpen ? null : row.userId)}
-                                className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-[var(--text-primary)] hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                               >
                                 <ChevronDown
                                   aria-hidden="true"

@@ -181,7 +181,7 @@ function FormsCard({ forms }: { forms: ActionResult<FormsSummary | null> }) {
                 label="Gönderdiğin formların oranı"
                 className="overview-meter-rise min-w-0 flex-1"
               />
-              <span className="font-heading text-3xl leading-none font-semibold tabular-nums">
+              <span className="font-heading text-display leading-none font-semibold tabular-nums">
                 %{summary.percent}
               </span>
             </div>
@@ -243,11 +243,11 @@ function InventoryCard({
         </CardTitle>
         {data ? (
           <>
-            <p className="font-heading text-3xl font-semibold tabular-nums">
+            <p className="font-heading text-display font-semibold tabular-nums">
               {data.teamAverageGap === null ? (
                 "—"
               ) : (
-                <Delta value={data.teamAverageGap} className="text-3xl" />
+                <Delta value={data.teamAverageGap} className="text-[length:var(--font-size-display)]" />
               )}
             </p>
             <CardDescription className="tabular-nums">

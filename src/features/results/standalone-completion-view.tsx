@@ -4,6 +4,7 @@ import { CircleCheck, ClipboardList, Clock, ListChecks, SearchX, Users } from "l
 import Link from "next/link";
 import { useState } from "react";
 import { BackLink } from "@/components/ui-kit/back-link";
+import { DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -27,7 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatIstanbulDateTime } from "@/features/period/date-time";
+import { formatIstanbulDateRange } from "@/features/period/date-time";
 import { KpiCard } from "@/components/ui-kit/kpi-card";
 import { MeterBar } from "@/components/ui-kit/meter-bar";
 import { PageHeader } from "@/components/ui-kit/page-header";
@@ -159,7 +160,7 @@ function StandaloneListSection({
                     <div className="space-y-1">
                       <Link
                         href={href}
-                        className="font-semibold text-[var(--text-primary)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]"
+                        className="font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]"
                       >
                         {period.title}
                       </Link>
@@ -205,15 +206,14 @@ function StandaloneListSection({
                         <MeterBar
                           size="sm"
                           percent={percent}
-                          color={belowFull ? undefined : "var(--status-success-fg)"}
+                          color={belowFull ? undefined : DELTA_FILLS.up}
                         />
                       </div>
                     )}
                   </TableCell>
                   <TableCell className="whitespace-normal">
                     <p className="text-sm tabular-nums">
-                      {formatIstanbulDateTime(period.startsAt)} →{" "}
-                      {formatIstanbulDateTime(period.endsAt)}
+                      {formatIstanbulDateRange(period.startsAt, period.endsAt)}
                     </p>
                     <p className="text-xs text-muted-foreground tabular-nums">
                       {formatStandaloneRemainingLabel(period)}
@@ -306,7 +306,7 @@ function StandaloneDetailSection({
           <div className="min-w-[260px] flex-1 space-y-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <CardTitle as="h2" className="text-xl">
+                <CardTitle as="h2">
                   {period.title}
                 </CardTitle>
                 <Badge variant={period.status === "active" ? "info" : "neutral"}>
@@ -317,8 +317,7 @@ function StandaloneDetailSection({
                 )}
               </div>
               <CardDescription className="tabular-nums">
-                {formatIstanbulDateTime(period.startsAt)} →{" "}
-                {formatIstanbulDateTime(period.endsAt)} ·{" "}
+                {formatIstanbulDateRange(period.startsAt, period.endsAt)} ·{" "}
                 {formatStandaloneRemainingLabel(period)}
               </CardDescription>
               <p className="text-sm text-muted-foreground">
@@ -337,7 +336,7 @@ function StandaloneDetailSection({
               )}
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9.75rem,1fr))]">
               <KpiCard
                 variant="inset"
                 label="Atanan"

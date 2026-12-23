@@ -111,7 +111,7 @@ export function BankQuestionPicker({ periodId, picker }: { periodId: string; pic
                       onChange={(event) => toggle(question.id, event.target.checked)}
                     />
                     <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
-                      <LongText htmlFor={id} text={question.body} className="text-base" />
+                      <LongText htmlFor={id} text={question.body} />
                       <label htmlFor={id} className="flex flex-col gap-1">
                       <span className="flex flex-wrap items-center gap-2 text-muted-foreground">
                         <Badge>{question.questionTypeLabel}</Badge>

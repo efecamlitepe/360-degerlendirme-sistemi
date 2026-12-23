@@ -344,7 +344,7 @@ function InventoryCard({ inventory }: { inventory: SprintInventory }) {
               <li key={period.id}>
                 <Link
                   href={periodDetailPath(period.id)}
-                  className={cn("flex min-h-11 items-center text-sm hover:underline", FOCUS_CLASS)}
+                  className={cn("flex min-h-11 items-center text-sm transition-colors hover:text-[var(--accent-text)]", FOCUS_CLASS)}
                 >
                   {period.name}
                 </Link>

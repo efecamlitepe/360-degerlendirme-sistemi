@@ -11,9 +11,9 @@ export const SEGMENTED_RAIL_CLASS =
 /** One button in the rail. */
 export function segmentedButtonClass(selected: boolean, className?: string): string {
   return cn(
-    "inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-button)] px-3.5 py-[7px] text-left text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
+    "inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-button)] px-3.5 py-[7px] text-left text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
     selected
-      ? "bg-[var(--accent-default)] font-bold text-[var(--text-on-accent)] shadow-[var(--shadow-rest)]"
+      ? "bg-[var(--accent-default)] font-semibold text-[var(--text-on-accent)] shadow-[var(--shadow-rest)]"
       : "text-[var(--text-secondary)] hover:bg-[color-mix(in_srgb,var(--accent-default)_18%,transparent)] hover:text-[var(--text-primary)]",
     className,
   );
@@ -22,7 +22,7 @@ export function segmentedButtonClass(selected: boolean, className?: string): str
 /** Prototype `.pill`: bordered light filter pill; the selected one is dark (amber in dark mode). */
 export function pillClass(selected: boolean, className?: string): string {
   return cn(
-    "inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-button)] border px-3.5 py-[7px] text-[13px] font-medium whitespace-nowrap shadow-[var(--shadow-rest)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
+    "inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-button)] border px-3.5 py-[7px] text-sm font-medium whitespace-nowrap shadow-[var(--shadow-rest)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
     selected
       ? "border-[var(--bg-inverse)] bg-[var(--bg-inverse)] text-[var(--text-on-inverse)] dark:border-[var(--accent-default)] dark:bg-[var(--accent-default)] dark:text-[var(--text-on-accent)]"
       : "border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--text-primary)]",

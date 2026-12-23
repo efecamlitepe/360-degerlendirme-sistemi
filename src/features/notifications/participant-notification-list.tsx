@@ -88,13 +88,13 @@ function Row({
             onClick={onOpen}
             className={cn(
               titleClass,
-              "underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
+              "transition-colors hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
             )}
           >
             {sprintChoiceLabel(head.title)}
           </Link>
         ) : unread ? (
-          <button type="button" onClick={onOpen} className={cn(titleClass, "cursor-pointer underline-offset-4 hover:underline")}>
+          <button type="button" onClick={onOpen} className={cn(titleClass, "cursor-pointer transition-colors hover:text-[var(--accent-text)]")}>
             {sprintChoiceLabel(head.title)}
           </button>
         ) : (

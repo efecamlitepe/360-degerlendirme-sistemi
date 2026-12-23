@@ -11,7 +11,6 @@ import { SectionCard } from "@/components/ui-kit/section-card";
 import { formatScore } from "@/features/results/calculate-results";
 import { scorePercent } from "@/features/results/result-visuals-math";
 import { cn } from "@/lib/utils";
-import { SERIES_COLORS } from "@/lib/ui-kit/chart-colors";
 
 import type { TeamResultsPageData } from "./load-team-results";
 import { type SprintComparisonRow, teamExtremes } from "./team-results-extras";
@@ -81,11 +80,11 @@ export function ProgramCard({
     >
       <div className="flex flex-col gap-3 text-center">
         {average === null ? (
-          <p className="font-heading text-[2.4em] font-semibold text-[var(--text-secondary)]">—</p>
+          <p className="font-heading text-display font-semibold text-[var(--text-secondary)]">—</p>
         ) : (
           <>
             <Gauge value={average} label="Program genel puanı (1–5)" valueText={formatScore(average)} rise className="max-w-[240px]" />
-            <p className="-mt-3 font-heading text-[2.4em] leading-none font-semibold tabular-nums">
+            <p className="-mt-3 font-heading text-display leading-none font-semibold tabular-nums">
               {formatScore(average)}
               <span className="text-base font-semibold text-[var(--text-secondary)]"> / 5</span>
             </p>
@@ -183,7 +182,7 @@ export function SprintComparison({ data }: { data: TeamResultsPageData }) {
             ...(average === null
               ? []
               : [{ name: "Program ortalaması", color: "var(--border-strong)", dashed: true, dots: false, values: scored.map(() => average) }]),
-            { name: "Sprint puanı", color: "var(--accent-default)", values: scored.map((row) => row.average) },
+            { name: "Sprint puanı", color: "var(--chart-single)", values: scored.map((row) => row.average) },
           ]}
         />
       )}
@@ -194,7 +193,7 @@ export function SprintComparison({ data }: { data: TeamResultsPageData }) {
             row={row}
             previousAverage={rows.slice(0, index).findLast((item) => item.average !== null)?.average ?? null}
             programAverage={average}
-            color={SERIES_COLORS[index % SERIES_COLORS.length]}
+            color="var(--chart-single)"
           />
         ))}
       </ul>

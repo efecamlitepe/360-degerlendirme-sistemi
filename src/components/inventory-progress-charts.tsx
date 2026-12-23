@@ -20,7 +20,7 @@ import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } fro
 import { formatScore } from "@/features/results/calculate-results";
 
 import { formatGap, gapDirection } from "@/features/mentor-inventory-progress/inventory-progress";
-import { COMPARE_COLORS, DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
+import { COMPARE_COLORS, DELTA_COLORS, DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 
 const BAR_SIZE = 12;
 const BAR_GAP = 3;
@@ -389,7 +389,7 @@ function GapBar({ nameAbove, ...props }: BarShapeProps & { nameAbove: number | n
     <g>
       {nameAbove !== null ? <NameAbove name={payload?.name ?? ""} y={y} chartWidth={nameAbove} /> : null}
       {width > 0 && (
-        <Rectangle x={x} y={y} width={width} height={height} radius={radius} fill={DELTA_COLORS[direction]} />
+        <Rectangle x={x} y={y} width={width} height={height} radius={radius} fill={DELTA_FILLS[direction]} />
       )}
       <text
         x={isNegative ? x - 6 : x + width + 6}

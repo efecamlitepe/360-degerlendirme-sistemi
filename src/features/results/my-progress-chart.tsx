@@ -6,8 +6,8 @@
 // section 7: horizontal bars, legend on top, value next to every bar, 0–5 axis,
 // no tooltip (a hidden score must not appear anywhere).
 // Renk kararı bekliyor: design rules section 7 fixes self/peer/lead colours to
-// relations, so periods use one token (--chart-single) and are told apart by
-// fill opacity, with a same-colour edge; periods 4 and 5 also get a dashed edge.
+// relations, so periods use steps of one hue (the heat scale), lighter = older;
+// periods 4 and 5 also get a dashed edge.
 
 import { Bar, BarChart, CartesianGrid, Rectangle, XAxis, YAxis } from "recharts";
 import type { BarShapeProps } from "recharts";
@@ -47,17 +47,20 @@ const TICK_FONT_SIZE = 12;
 const TICK_LINE_HEIGHT = 14;
 const TICK_MAX_CHARS = 22;
 const PERIOD_COLOR = "var(--chart-single)";
-/** Fill opacity per period, oldest first. */
-const PERIOD_FILL_OPACITY = [1, 0.75, 0.55, 0.4, 0.25] as const;
+/** Heat steps of the periods, oldest first, for 1–5 shown periods. */
+const PERIOD_STEPS = [[4], [3, 6], [2, 4, 6], [2, 3, 5, 6], [2, 3, 4, 5, 6]] as const;
+const periodColor = (index: number, count: number) => {
+  const steps = PERIOD_STEPS[Math.min(count, PERIOD_STEPS.length) - 1] ?? PERIOD_STEPS[0];
+  return `var(--heat-${steps[Math.min(index, steps.length - 1)]})`;
+};
 /** From this period on, the edge is dashed. */
 const DASHED_FROM = 3;
 
 const keyOf = (index: number) => `p${index}`;
 
-function periodStyle(index: number) {
+function periodStyle(index: number, count: number) {
   return {
-    fill: PERIOD_COLOR,
-    fillOpacity: PERIOD_FILL_OPACITY[index] ?? PERIOD_FILL_OPACITY.at(-1),
+    fill: periodColor(index, count),
     stroke: PERIOD_COLOR,
     strokeWidth: 1.5,
     strokeDasharray: index >= DASHED_FROM ? "3 2" : undefined,
@@ -65,10 +68,10 @@ function periodStyle(index: number) {
 }
 
 /** Legend mark: the same fill and edge as the period's bars. */
-function PeriodLegendIcon({ index }: { index: number }) {
+function PeriodLegendIcon({ index, count }: { index: number; count: number }) {
   return (
     <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 shrink-0">
-      <rect x="0.75" y="0.75" width="10.5" height="10.5" rx="2" {...periodStyle(index)} />
+      <rect x="0.75" y="0.75" width="10.5" height="10.5" rx="2" {...periodStyle(index, count)} />
     </svg>
   );
 }
@@ -89,7 +92,7 @@ export function MyProgressChart({
   const config: ChartConfig = Object.fromEntries(
     periodTitles.map((title, index) => [
       keyOf(index),
-      { label: title, color: PERIOD_COLOR, icon: () => <PeriodLegendIcon index={index} /> },
+      { label: title, color: PERIOD_COLOR, icon: () => <PeriodLegendIcon index={index} count={periodTitles.length} /> },
     ]),
   );
 
@@ -218,7 +221,7 @@ function WrappedTick({ x, y, lines }: TickProps & { lines: readonly string[] }) 
 function PeriodBar({ periodIndex, ...props }: BarShapeProps & { periodIndex: number }) {
   const row = (props.payload as { row?: ProgressChartRow } | undefined)?.row;
   const cell = row?.cells[periodIndex];
-  if (!cell) return null;
+  if (!row || !cell) return null;
 
   const x = Number(props.x ?? 0);
   const y = Number(props.y ?? 0);
@@ -243,7 +246,7 @@ function PeriodBar({ periodIndex, ...props }: BarShapeProps & { periodIndex: num
         width={width}
         height={height}
         radius={BAR_RADIUS}
-        {...periodStyle(periodIndex)}
+        {...periodStyle(periodIndex, row.cells.length)}
       />
       <text
         x={x + width + 6}

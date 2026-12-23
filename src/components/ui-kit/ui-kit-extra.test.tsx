@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { ChangeBars, formatSignedOne } from "./change-bars";
-import { changeSolid, changeTint, Heatmap, scoreTint } from "./heatmap";
+import { changeSolid, Heatmap, scoreTint } from "./heatmap";
 import { ScoreBar } from "./score-bar";
 
 describe("formatSignedOne", () => {
@@ -15,13 +15,11 @@ describe("formatSignedOne", () => {
 
 describe("tints", () => {
   it("boş değeri nötr, artışı yeşil, düşüşü kırmızı boyar", () => {
-    expect(changeTint(null)).toBe("var(--bg-card)");
-    expect(changeTint(0.3)).toContain("--status-success-fg");
-    expect(changeTint(-0.3)).toContain("--status-error-fg");
-    expect(changeSolid(-0.3)).toEqual({ background: "var(--status-error-fg)", color: "var(--text-on-inverse)" });
+    expect(changeSolid(0.3).background).toContain("--status-success-fg");
+    expect(changeSolid(-0.3)).toEqual({ background: expect.stringContaining("--status-error-fg"), color: "var(--text-primary)" });
     expect(changeSolid(0)).toEqual({ background: "var(--bg-card)" });
-    expect(scoreTint(null)).toBe("var(--bg-card)");
-    expect(scoreTint(4)).toContain("--accent-default");
+    expect(scoreTint(null)).toEqual({ background: "var(--bg-card)" });
+    expect(scoreTint(4)).toEqual({ background: "var(--heat-6)", color: "var(--heat-6-text)" });
   });
 });
 

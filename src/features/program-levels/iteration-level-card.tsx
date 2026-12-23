@@ -56,7 +56,7 @@ export function IterationLevelCard({
         <p className="truncate text-xs text-[var(--text-secondary)]">{sprintName} · sprint genel puanına göre</p>
       </div>
 
-      <p className="font-heading text-3xl font-extrabold">{headline}</p>
+      <p className="font-heading text-h2 font-semibold">{headline}</p>
       {pick.status === "ok" && (
         <p aria-label={`${total} seviyeden ${pick.index + 1}.`} className="text-xl tracking-[4px] text-[var(--accent-text)]">
           {levelStars(pick.index + 1, total)}

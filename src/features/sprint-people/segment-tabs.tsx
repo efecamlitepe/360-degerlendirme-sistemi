@@ -30,7 +30,7 @@ export function SegmentTabs({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-[var(--radius-button)] font-bold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
+                  "inline-flex min-h-11 items-center rounded-[var(--radius-button)] font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)]",
                   size === "md" ? "px-5 text-base" : "px-4 text-sm",
                   active
                     ? // Efe (23 Ara): the selected segment is amber everywhere (segmented.ts).

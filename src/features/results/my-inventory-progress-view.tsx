@@ -28,7 +28,6 @@ import type {
   MemberSectionCell,
 } from "@/features/mentor-inventory-progress/inventory-progress";
 import { formatGap, gapDirection } from "@/features/mentor-inventory-progress/inventory-progress";
-import { changeTint } from "@/components/ui-kit/heatmap";
 import { selectClassName } from "@/features/period/form-styles";
 import { SoftGetForm } from "@/components/ui-kit/soft-get-form";
 
@@ -229,7 +228,7 @@ function SectionTable({ sections }: { sections: readonly MemberSectionCell[] }) 
               <TableCell className="text-right tabular-nums">
                 {cell.end === null ? EMPTY_CELL : formatScore(cell.end)}
               </TableCell>
-              <TableCell className="text-right" style={{ background: changeTint(cell.gap) }}>
+              <TableCell className="text-right">
                 <GapText gap={cell.gap} />
               </TableCell>
             </TableRow>

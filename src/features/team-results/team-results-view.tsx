@@ -10,6 +10,7 @@ import { scoreScale } from "@/features/growth-comparison/side-style";
 import { formatScore } from "@/features/results/calculate-results";
 import { rankStrengths } from "@/features/results/result-visuals-math";
 import { zoomedHeatStyle } from "@/components/ui-kit/heat-cell";
+import { DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 import { InfoTip } from "@/components/ui-kit/info-tip";
 import { PageHeader } from "@/components/ui-kit/page-header";
 import { ROW_LINK_ROW, RowLink } from "@/components/ui-kit/row-link";
@@ -94,13 +95,13 @@ function StrengthCards({ data }: { data: TeamResultsPageData }) {
         title={<span className="inline-flex items-center gap-2"><Star aria-hidden="true" className="size-4" />Güçlü yönler</span>}
         description={strengths.length > 0 ? description : undefined}
       >
-        {list(strengths, "var(--status-success-fg)")}
+        {list(strengths, DELTA_FILLS.up)}
       </SectionCard>
       <SectionCard
         title={<span className="inline-flex items-center gap-2"><Sprout aria-hidden="true" className="size-4" />Gelişim alanları</span>}
         description={growth.length > 0 ? description : undefined}
       >
-        {list(growth, "var(--accent-default)")}
+        {list(growth, "var(--chart-single)")}
       </SectionCard>
     </>
   );
@@ -181,7 +182,7 @@ function CompetencyTeamHeatmap({ data }: { data: TeamResultsPageData }) {
                 </tr>
               ))}
               <tr>
-                <th scope="row" className="pr-2 text-left font-bold">
+                <th scope="row" className="pr-2 text-left font-semibold">
                   Program
                 </th>
                 {competencies.map((c) => (

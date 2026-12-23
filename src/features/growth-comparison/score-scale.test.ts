@@ -31,8 +31,8 @@ describe("scoreScale (Efe 23 Ara: the axis zooms in to the data)", () => {
     const lefts = pairLefts(scale, 3.49, 3.5);
     expect(lefts.low).toMatch(/^min\([\d.]+%, calc\([\d.]+% - 12px\)\)$/);
     expect(lefts.high).toMatch(/^max\([\d.]+%, calc\([\d.]+% \+ 12px\)\)$/);
-    expect(changeLineColor(3.44, 3.5, true)).toBe("var(--status-success-fg)");
-    expect(changeLineColor(3.5, 3.44, true)).toBe("var(--status-error-fg)");
+    expect(changeLineColor(3.44, 3.5, true)).toContain("--status-success-fg");
+    expect(changeLineColor(3.5, 3.44, true)).toContain("--status-error-fg");
     expect(changeLineColor(3.44, 3.5, false)).toBe("var(--text-secondary)");
   });
 });

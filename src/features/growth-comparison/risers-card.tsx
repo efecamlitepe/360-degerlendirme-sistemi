@@ -62,8 +62,8 @@ export function RisersCard({ iterationName, ...lists }: RisersCardProps) {
                   <RankBadge rank={person.rank} />
                   <Avatar name={person.name} />
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block text-[15px] font-semibold">{person.name}</span>
-                    <span className="block text-[13px] text-[var(--text-secondary)]">{person.teamName}</span>
+                    <span className="block text-sm font-semibold">{person.name}</span>
+                    <span className="block text-xs text-[var(--text-secondary)]">{person.teamName}</span>
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-x-3 sm:flex-row xl:flex-col">
                     <ScoreChange from={person.from} to={person.to} />

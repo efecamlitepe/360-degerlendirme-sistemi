@@ -1,8 +1,8 @@
 // "Yorumlar" tab: the comments of the selected period and the words used most in them.
 import { MessageSquare } from "lucide-react";
-import Link from "next/link";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LinkButton } from "@/components/ui-kit/link-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusMessage } from "@/components/ui/status-message";
 
@@ -41,12 +41,11 @@ export function MyCommentsView({ data, competencyId }: { data: MyPeriodResultVie
           {competency && (
             <p className="text-sm">
               Yalnız <b>{competency.name}</b> yorumları gösteriliyor.{" "}
-              <Link
+              <LinkButton
                 href={myResultsHref({ view: "yorumlar", periodId: data.period.id })}
-                className="font-semibold text-[var(--accent-text)] underline underline-offset-4"
               >
                 Filtreyi kaldır
-              </Link>
+              </LinkButton>
             </p>
           )}
         </CardHeader>

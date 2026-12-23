@@ -1,4 +1,4 @@
-import { COMPARE_COLORS, DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
+import { COMPARE_COLORS, DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 
 /** Colours of the two sides: "first" and "second" choice, not an evaluator type. Every mark also has a label or a legend. */
 export const SIDE_COLORS = COMPARE_COLORS;
@@ -84,8 +84,8 @@ export function pairLefts(scale: ScoreScale, low: number, high: number): { low: 
 
 /** Colour of the line between the dots when the change is progress (same subject): up green, down red. */
 export function changeLineColor(first: number | null, second: number | null, judged: boolean): string {
-  if (!judged || first === null || second === null || first === second) return DELTA_COLORS.same;
-  return second > first ? DELTA_COLORS.up : DELTA_COLORS.down;
+  if (!judged || first === null || second === null || first === second) return DELTA_FILLS.same;
+  return second > first ? DELTA_FILLS.up : DELTA_FILLS.down;
 }
 
 /** Both sides at the same score: one dot, half and half, instead of one hiding the other. */

@@ -60,7 +60,7 @@ export function ProgressRing({
             cy={center}
             r={radius}
             fill="none"
-            stroke="var(--accent-default)"
+            stroke="var(--chart-single)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}

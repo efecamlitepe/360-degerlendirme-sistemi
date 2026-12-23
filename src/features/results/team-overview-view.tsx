@@ -169,7 +169,7 @@ export function TeamOverviewView({
             <CardHeader>
               <CardTitle as="h2">Tamamlanan görevler</CardTitle>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-heading text-3xl font-semibold tabular-nums">{completion.completed}</span>
+                <span className="font-heading text-display font-semibold tabular-nums">{completion.completed}</span>
                 {points.length > 0 && <Badge variant="success">bugün +{points.at(-1)?.added ?? 0}</Badge>}
               </div>
               <CardDescription>Toplam, son 7 günün sonunda</CardDescription>
@@ -187,7 +187,7 @@ export function TeamOverviewView({
             <CardHeader>
               <CardTitle as="h2">Ekiplerin görevleri</CardTitle>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-heading text-3xl font-semibold tabular-nums">{percentText(completion)}</span>
+                <span className="font-heading text-display font-semibold tabular-nums">{percentText(completion)}</span>
                 <span className="text-sm text-[var(--text-secondary)] tabular-nums">
                   program geneli · {completion.completed}/{completion.assigned} görev
                 </span>
@@ -358,7 +358,7 @@ function CompletedCard({ completion, points }: { completion: CompletionRate; poi
           </CardTitle>
           {completion.percent !== null && <Badge variant="success">{percentText(completion)}</Badge>}
         </div>
-        <p className="font-heading text-3xl font-semibold tabular-nums">{completion.completed}</p>
+        <p className="font-heading text-display font-semibold tabular-nums">{completion.completed}</p>
         <CardDescription className="tabular-nums">Toplam {completion.assigned} görev</CardDescription>
       </CardHeader>
       <CardContent>
@@ -376,14 +376,14 @@ function RemainingCard({ completion }: { completion: CompletionRate }) {
         <CardTitle as="h2" className="text-base">
           Kalan görev
         </CardTitle>
-        <p className="font-heading text-3xl font-semibold tabular-nums">{completion.remaining}</p>
+        <p className="font-heading text-display font-semibold tabular-nums">{completion.remaining}</p>
         <CardDescription className="tabular-nums">
           {completion.assigned > 0 ? `Görevlerin %${share} kadarı` : "Atanan görev yok"}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {/* Efe (23 Ara): fills from 0 on first load (globals.css overview-meter-rise). */}
-        <MeterBar percent={share} color="var(--text-secondary)" className="overview-meter-rise" />
+        <MeterBar percent={share} className="overview-meter-rise" />
       </CardContent>
     </Card>
   );
@@ -405,7 +405,7 @@ function ClosingCard({
         <CardTitle as="h2" className="text-base">
           Kapanışa kalan
         </CardTitle>
-        <p className="font-heading text-3xl font-semibold tabular-nums">
+        <p className="font-heading text-display font-semibold tabular-nums">
           {daysLeft === null ? "Açık değil" : `${daysLeft} gün`}
         </p>
         {end && <CardDescription className="tabular-nums">{end}</CardDescription>}
@@ -494,7 +494,7 @@ function TeamNameLink({ team, href, participants }: { team: TeamCompletionSummar
       href={href}
       aria-label={`${team.teamName} ekip detayı, ${percentText(team.completion)} tamamlandı`}
       // Stretched link (Efe, 23 Ara): ::after covers the row or block, so any spot opens the detail; still one real <a>.
-      className="group inline-flex min-h-11 items-center gap-1.5 font-semibold outline-none after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[var(--accent-default)]"
+      className="group inline-flex min-h-11 items-center gap-1.5 font-semibold outline-none after:absolute after:inset-0 after:content-[''] transition-colors hover:text-[var(--accent-text)] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[var(--accent-default)]"
     >
       <span className="min-w-0">
         <span className="block">{team.teamName}</span>

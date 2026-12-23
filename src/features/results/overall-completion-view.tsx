@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
+import { DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
 import {
   Card,
   CardContent,
@@ -23,7 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatIstanbulDateTime } from "@/features/period/date-time";
+import { formatIstanbulDateRange, formatIstanbulEdge } from "@/features/period/date-time";
 import { Donut } from "@/components/ui-kit/donut";
 import { KpiCard } from "@/components/ui-kit/kpi-card";
 import { MeterBar } from "@/components/ui-kit/meter-bar";
@@ -190,7 +191,7 @@ export function OverallCompletionView({
             <div className="min-w-[260px] flex-1 space-y-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <CardTitle as="h2" className="text-xl">
+                  <CardTitle as="h2">
                     {selectedPeriod.title}
                     {selectedSprint ? ` · ${selectedSprint.title}` : ""}
                   </CardTitle>
@@ -199,8 +200,7 @@ export function OverallCompletionView({
                   </Badge>
                 </div>
                 <CardDescription>
-                  {formatIstanbulDateTime(shown.startsAt)}
-                  {shown.endsAt ? ` → ${formatIstanbulDateTime(shown.endsAt)}` : ""}
+                  {formatIstanbulDateRange(shown.startsAt, shown.endsAt)}
                 </CardDescription>
                 {completion.percent === null && (
                   <p className="mt-2 text-sm font-medium text-muted-foreground">
@@ -209,7 +209,7 @@ export function OverallCompletionView({
                 )}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9.75rem,1fr))]">
                 <KpiCard variant="inset" label="Atanan görev" value={completion.assigned} icon={<ListChecks />} tone="accent" />
                 <KpiCard
                   variant="inset"
@@ -270,7 +270,7 @@ export function OverallCompletionView({
                     }))}
                   >
                     <div>
-                      <p className="font-heading text-xl font-semibold tabular-nums">{doneByRelation}</p>
+                      <p className="font-heading text-h2 font-semibold tabular-nums">{doneByRelation}</p>
                       <p className="text-xs text-muted-foreground">tamam</p>
                     </div>
                   </Donut>
@@ -333,12 +333,12 @@ function PeriodClockCard({
           ? isActive ? "Değerlendirmenin bitmesine" : "Değerlendirme tamamlandı"
           : isActive ? "Dönemin bitmesine" : "Dönem tamamlandı"}
       </p>
-      <p className="my-1.5 font-heading text-[2.9rem] leading-none font-semibold tabular-nums">
+      <p className="my-1.5 font-heading text-display leading-none font-semibold tabular-nums">
         {isActive ? (daysLeft === null ? "—" : `${daysLeft} gün`) : "✓"}
       </p>
       <p className="mb-5 text-sm text-[var(--text-secondary)]">
         {isActive
-          ? `${endsAt ? formatIstanbulDateTime(endsAt) : "—"} · ${remaining} görev bekliyor`
+          ? `${endsAt ? formatIstanbulEdge(endsAt, "end") : "—"} · ${remaining} görev bekliyor`
           : isSprint ? "Sprintin görevleri kapandı" : "Dönemin görevleri kapandı"}
       </p>
       <p className="mb-2 text-sm text-[var(--text-secondary)]">Son 7 gün · tamamlanan</p>
@@ -359,12 +359,12 @@ function PeriodClockCard({
                   className={cn(
                     "block rounded-[var(--radius-button)]",
                     isToday
-                      ? "bg-[var(--accent-default)]"
-                      : "bg-[color-mix(in_srgb,var(--accent-default)_35%,transparent)]",
+                      ? "bg-[var(--chart-single)]"
+                      : "bg-[color-mix(in_srgb,var(--chart-single)_45%,transparent)]",
                   )}
                   style={{ height: `${8 + (day.count / max) * 48}px` }}
                 />
-                <span aria-hidden="true" className="mt-1 block text-[10px] text-[var(--text-secondary)]">
+                <span aria-hidden="true" className="mt-1 block text-[11px] text-[var(--text-secondary)]">
                   {weekday}
                 </span>
               </li>
@@ -478,7 +478,7 @@ function TeamCompletionSection({
                       >
                         <span
                           aria-hidden="true"
-                          className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--bg-card)] text-[10.5px] font-semibold"
+                          className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--bg-card)] text-[11px] font-semibold"
                         >
                           {initialsOf(team.teamName)}
                         </span>
@@ -492,7 +492,7 @@ function TeamCompletionSection({
                         <MeterBar
                           size="lg"
                           percent={percent}
-                          color={belowFull ? undefined : "var(--status-success-fg)"}
+                          color={belowFull ? undefined : DELTA_FILLS.up}
                         />
                       )}
                     </TableCell>

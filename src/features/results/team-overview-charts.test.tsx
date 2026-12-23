@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { RING_COLOR_SCOPE, RING_COLORS, TeamTasksChart, teamRings } from "./team-overview-charts";
+import { RING_COLORS, TeamTasksChart, teamRings } from "./team-overview-charts";
 import type { TeamBar } from "./team-overview-data";
 
 const bar = (teamId: number, name: string, completed: number, assigned: number): TeamBar => ({
@@ -31,7 +31,7 @@ describe("Ekiplerin görevleri: iç içe halkalar (Efe 23 Ara)", () => {
     }
     // The colour is the team's own (by id), not its place: another order gives the same colours.
     const colorOf = (list: typeof rings) => Object.fromEntries(list.map((ring) => [ring.name, ring.color]));
-    expect(colorOf(rings)["Divizyon Günlüğü"]).toBe("var(--accent-default)");
+    expect(colorOf(rings)["Divizyon Günlüğü"]).toBe("var(--type-progress)");
     expect(new Set(rings.map((ring) => ring.color)).size).toBe(4);
     expect(colorOf(teamRings([bar(1, "Divizyon Günlüğü", 630, 630), ...BARS.slice(1)]))).toEqual(colorOf(rings));
     expect(new Set(RING_COLORS).size).toBe(RING_COLORS.length);
@@ -51,21 +51,21 @@ describe("Ekiplerin görevleri: iç içe halkalar (Efe 23 Ara)", () => {
 
   it("draws the rate on the track, the label at the ring start, names and counts in the legend", () => {
     const html = renderToStaticMarkup(<TeamTasksChart bars={BARS} />);
-    expect(html).toMatch(/stroke-dasharray="92 100"[^>]*class="dark overview-ring"[^>]*style="animation-delay:calc\(var\(--chart-enter-duration\) \* 0\)"/);
+    expect(html).toMatch(/stroke-dasharray="92 100"[^>]*class="overview-ring"[^>]*style="animation-delay:calc\(var\(--chart-enter-duration\) \* 0\)"/);
     expect(html).toContain("%63</text>");
     expect(html).toContain("animation-delay:calc(var(--chart-enter-duration) * 1.3)");
     expect(html).toContain("<title>Divizyon Günlüğü: 396/630 görev</title>");
     expect(html).toContain("aria-label=\"Ekiplerin tamamlanma oranı: 360° Değerlendirme %92, 414/450;");
     expect(html).toContain(">396/630</span>");
     // Legend swatch in the ring's colour; the track stays neutral.
-    expect(html).toContain('style="background:var(--status-error-fg)"');
+    expect(html).toContain('style="background:var(--type-self)"');
     expect(html).toContain('stroke="var(--bg-muted)"');
     // Only theme tokens.
     expect(html).not.toMatch(/#[0-9a-f]{3,6}/i);
     expect(renderToStaticMarkup(<TeamTasksChart bars={[]} />)).toContain("Bu seçimde ekip yok.");
   });
 
-  it("has eight distinct ring colours, each visible on the cream and the dark card (dark theme values)", () => {
+  it("has eight distinct ring colours, each visible on the cream and the dark card (each theme's own values)", () => {
     const css = readFileSync(resolve(process.cwd(), "src/app/globals.css"), "utf8");
     const block = (selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf("\n}", css.indexOf(`${selector} {`)));
     const dark = block(".dark");
@@ -80,33 +80,25 @@ describe("Ekiplerin görevleri: iç içe halkalar (Efe 23 Ara)", () => {
     const ratio = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
     const cream = hexOf(root, "--bg-surface")!;
     const darkCard = hexOf(dark, "--bg-surface")!;
+    const lightValues = RING_COLORS.map((color) => hexOf(root, color.slice(4, -1)));
     const values = RING_COLORS.map((color) => darkHex(color.slice(4, -1)));
+    expect(lightValues.every(Boolean)).toBe(true);
     expect(values).toHaveLength(8);
     expect(values.every(Boolean)).toBe(true);
     expect(new Set(values.map((v) => v!.toLowerCase())).size).toBe(8);
-    // The first four are the colours Efe approved (the amber accent is the lightest, 1.7:1 on cream);
-    // the four added for teams 5-8 are clearly visible on cream (>= 2.2:1).
+    // The amber is the lightest (1.9:1 on the light card); values are always written next to the shape.
     values.forEach((value, index) => {
-      expect(ratio(value!, cream)).toBeGreaterThanOrEqual(index < 4 ? 1.7 : 2.2);
+      expect(ratio(lightValues[index]!, cream)).toBeGreaterThanOrEqual(1.9);
       expect(ratio(value!, darkCard)).toBeGreaterThanOrEqual(3);
     });
     expect(RING_COLORS).not.toContain("var(--chart-peer)");
     expect(RING_COLORS).not.toContain("var(--status-warning-fg)");
   });
 
-  it("colours the arcs and legend squares with the dark theme's tokens in both themes; track and texts keep the page theme", () => {
+  it("uses the page theme's own tones for arcs and legend squares (no dark scope)", () => {
     const html = renderToStaticMarkup(<TeamTasksChart bars={BARS} />);
-    expect(RING_COLOR_SCOPE).toBe("dark");
-    const arcs = html.match(/<path[^>]*data-ring=""[^>]*>/g) ?? [];
-    expect(arcs.length).toBeGreaterThan(0);
-    for (const arc of arcs) expect(arc).toMatch(/class="dark overview-ring"/);
-    // The track has no dark scope (light theme's own --bg-muted).
-    const tracks = (html.match(/<path[^>]*>/g) ?? []).filter((p) => p.includes('stroke="var(--bg-muted)"'));
-    expect(tracks.length).toBeGreaterThan(0);
-    for (const track of tracks) expect(track).not.toContain("dark");
-    expect(html).not.toMatch(/<text[^>]*class="[^"]*\bdark\b/);
-    expect(html.match(/<span class="dark size-3 shrink-0 rounded-sm"/g)).toHaveLength(BARS.length);
-    expect(html).not.toMatch(/<li[^>]*class="[^"]*\bdark\b/);
+    expect(html).toContain('class="overview-ring"');
+    expect(html).not.toMatch(/class="[^"]*\bdark\b/);
   });
 
   it("shares one entry time (--chart-enter-duration) and has no animation with prefers-reduced-motion", () => {

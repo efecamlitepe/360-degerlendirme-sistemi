@@ -45,9 +45,9 @@ function PersonRow({ person, href, showTeam = false }: { person: PersonChange; h
     "flex min-h-11 items-center gap-3 border-t border-[var(--border-default)] px-2 py-2 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent-default)]";
   const body = (
     <>
-      <span className="min-w-0 flex-1 text-[15px] leading-tight font-semibold wrap-anywhere">
+      <span className="min-w-0 flex-1 text-sm leading-tight font-semibold wrap-anywhere">
         {person.name}
-        {showTeam ? <span className="block text-[13px] font-normal text-[var(--text-secondary)]">{person.teamName}</span> : null}
+        {showTeam ? <span className="block text-xs font-normal text-[var(--text-secondary)]">{person.teamName}</span> : null}
       </span>
       {/* Fixed score columns: a long name wraps in its own column and never runs into them. */}
       <span className="flex w-22 shrink-0 justify-end">
@@ -101,7 +101,7 @@ function SwarmChart({ people, firstLabel, secondLabel, hrefs }: PeopleCardProps)
         {layout.ticks.map((tick) => (
           <g key={tick}>
             <line x1={toX(tick)} x2={toX(tick)} y1={0} y2={2 * middle} stroke={tick === 0 ? "var(--text-secondary)" : "var(--border-default)"} />
-            <text x={toX(tick)} y={height - 5} textAnchor="middle" fontSize={13} fill="var(--text-secondary)">
+            <text x={toX(tick)} y={height - 5} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
               {tick === 0 ? "0" : `${tick > 0 ? "+" : "−"}${Math.abs(tick).toFixed(1).replace(".", ",")}`}
             </text>
           </g>
@@ -148,7 +148,7 @@ function DistributionChart({ people, firstLabel, secondLabel }: Omit<PeopleCardP
           {SCORE_TICKS.map((tick) => (
             <g key={tick}>
               <line x1={toX(tick)} x2={toX(tick)} y1={0} y2={160} stroke="var(--border-default)" />
-              <text x={toX(tick)} y={179} textAnchor="middle" fontSize={13} fill="var(--text-secondary)">
+              <text x={toX(tick)} y={179} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
                 {tick}
               </text>
             </g>

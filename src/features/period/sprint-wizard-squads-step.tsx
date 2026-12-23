@@ -30,7 +30,7 @@ export function SprintWizardSquadsStep({
           return (
             <fieldset key={sprint.id} aria-labelledby={headingId} className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 id={headingId} className="font-bold text-[var(--text-primary)]">
+                <h3 id={headingId} className="font-semibold text-[var(--text-primary)]">
                   {sprint.name}
                 </h3>
                 {options.length > 1 && (
@@ -61,7 +61,7 @@ export function SprintWizardSquadsStep({
                         onToggle={() => onChange(toggleSquad(excludedKeys, key))}
                       >
                         <span className="flex flex-col gap-1">
-                          <span className="font-bold text-[var(--text-primary)]">{squad.teamName}</span>
+                          <span className="font-semibold text-[var(--text-primary)]">{squad.teamName}</span>
                           <span className="text-sm text-[var(--text-secondary)]">{squad.participantCount} katılımcı</span>
                         </span>
                       </SelectableCard>

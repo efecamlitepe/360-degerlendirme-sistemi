@@ -89,7 +89,7 @@ export function Avatar({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--avatar-katilimci)] text-[13px] font-semibold text-[var(--avatar-text)]"
+      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--avatar-katilimci)] text-sm font-semibold text-[var(--avatar-text)]"
     >
       {initialsOf(name)}
     </span>

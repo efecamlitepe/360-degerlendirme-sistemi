@@ -48,7 +48,7 @@ function Track({ score, max, color, reference, rise }: TrackProps) {
     <div className="relative min-w-0 flex-1" aria-hidden="true">
       <div className={cn("h-3 overflow-hidden rounded-full bg-[var(--bg-muted)]", rise && "overview-meter-rise")}>
         {score === null ? null : (
-          <div className="h-full rounded-full" style={{ width: left(score), background: color ?? "var(--accent-default)" }} />
+          <div className="h-full rounded-full" style={{ width: left(score), background: color ?? "var(--chart-single)" }} />
         )}
       </div>
       {innerTicks(max).map((tick) => (
@@ -76,7 +76,7 @@ export function ScoreBar({ label, score, max = 5, color, reference, layout = "in
       </span>
     ) : null;
   const value = (
-    <span className={cn(VALUE_WIDTH, "text-right text-base font-bold tabular-nums")}>
+    <span className={cn(VALUE_WIDTH, "text-right text-base font-semibold tabular-nums")}>
       {score === null ? <span className="text-[var(--text-secondary)]">—</span> : formatOne(score)}
     </span>
   );

@@ -30,7 +30,7 @@ const PAGE_TITLE_IN_BAND = [
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:z-[21]",
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:block",
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:h-16",
-  "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:text-3xl",
+  "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:text-h1",
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:leading-[4rem]",
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:truncate",
   "group-has-[[data-app-nav=sidebar]]/shell:sm:[&_h1]:whitespace-nowrap",
@@ -41,14 +41,14 @@ const PAGE_TITLE_IN_BAND = [
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700", "800"],
+  weight: ["600", "800"],
   display: "swap",
 });
 

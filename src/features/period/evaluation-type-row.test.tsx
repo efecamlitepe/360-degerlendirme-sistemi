@@ -55,7 +55,7 @@ describe("EvaluationTypeList", () => {
 
 describe("type colours (032 EK 2)", () => {
   const tokens = {
-    progress_survey: "--type-progress",
+    progress_survey: "--type-violet",
     self: "--chart-self",
     teammate: "--chart-peer",
     lead: "--type-lead",

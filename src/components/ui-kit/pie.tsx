@@ -27,7 +27,6 @@ export function Pie({
   segments,
   label,
   unit,
-  colorScope,
   className,
 }: {
   segments: readonly PieSegment[];
@@ -35,8 +34,6 @@ export function Pie({
   label: string;
   /** Unit in the tooltip, e.g. "soru". */
   unit: string;
-  /** Token scope of the slice colours only: "dark" uses the dark theme's softer tones in both themes. */
-  colorScope?: "dark";
   className?: string;
 }) {
   const [active, setActive] = useState<number | null>(null);
@@ -54,7 +51,7 @@ export function Pie({
         aria-label={`${label}: ${segments.map((segment) => `${segment.label} ${segment.value}`).join(", ")}`}
         viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
         className="size-full"
-        // Read here, outside the colour scope: the gap between slices is the card's own background.
+        // The gap between slices is the card's own background.
         style={{ "--slice-gap": "var(--bg-surface)" } as React.CSSProperties}
       >
         {slices.map((slice, index) => {
@@ -75,9 +72,7 @@ export function Pie({
                 className="overview-slice"
                 style={{ animationDelay: enterDelay((index / Math.max(1, slices.length - 1)) * LAST_SLICE_AT) }}
               >
-                <g className={colorScope}>
-                  <path d={slice.path} fill={segment.color} stroke="var(--slice-gap)" strokeWidth={1.5} strokeLinejoin="round" />
-                </g>
+                <path d={slice.path} fill={segment.color} stroke="var(--slice-gap)" strokeWidth={1.5} strokeLinejoin="round" />
                 {slice.lineFrom && (
                   <line
                     x1={slice.lineFrom.x}

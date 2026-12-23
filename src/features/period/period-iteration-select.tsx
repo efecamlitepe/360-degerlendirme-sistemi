@@ -72,7 +72,7 @@ export function PeriodIterationSelect({
         ))}
       </select>
       <noscript>
-        <button type="submit" className="ml-2 text-sm font-medium underline">
+        <button type="submit" className="ml-2 text-sm font-medium">
           Göster
         </button>
       </noscript>

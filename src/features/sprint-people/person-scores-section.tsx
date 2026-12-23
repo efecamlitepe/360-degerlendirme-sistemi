@@ -74,7 +74,7 @@ export function PersonScoresSection({
           </LinkButton>
         </div>
         <div className="flex flex-col items-end gap-0.5" data-slot="person-overall">
-          <span className="font-heading text-2xl font-extrabold tabular-nums">
+          <span className="font-heading text-2xl font-semibold tabular-nums">
             {scores.overall === null ? "—" : formatBound(roundScore(scores.overall))}
           </span>
           <span className="text-sm font-semibold text-[var(--accent-text)]">{levelText(scores.overall, levels)}</span>

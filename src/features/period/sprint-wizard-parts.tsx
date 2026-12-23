@@ -203,7 +203,7 @@ export function SprintsStepBody({
           >
             {/* User (20 Ara): the sprint name and its participant count only. */}
             <span className="flex flex-col gap-1">
-              <span className="font-bold text-[var(--text-primary)]">{sprint.name}</span>
+              <span className="font-semibold text-[var(--text-primary)]">{sprint.name}</span>
               <span className="text-sm text-[var(--text-secondary)]">
                 {sprintOwnParticipantCount(sprint)} katılımcı
               </span>
@@ -249,7 +249,7 @@ export function TypesStepBody({
                 <Icon />
               </span>
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-bold text-[var(--text-primary)]">{type.label}</span>
+                <span className="font-semibold text-[var(--text-primary)]">{type.label}</span>
                 <span className="text-sm text-[var(--text-secondary)]">{type.description}</span>
               </span>
             </SelectableCard>

@@ -131,7 +131,7 @@ function CriterionRow({
         onChange={(event) => onToggle(criterion.id, event.target.checked)}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
-        <LongText htmlFor={id} text={criterion.body} className="text-base" />
+        <LongText htmlFor={id} text={criterion.body} />
         <span className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <Badge>{criterion.questionTypeLabel}</Badge>
           {criterion.relationLabels.length > 0 && <span>{criterion.relationLabels.join(", ")}</span>}

@@ -20,8 +20,8 @@ export function GapBar({ gap, text }: { gap: number | null; text: string }) {
           className="absolute inset-y-0 rounded-full"
           style={
             positive
-              ? { left: "50%", width: `${half}%`, background: "var(--accent-default)" }
-              : { right: "50%", width: `${half}%`, background: "var(--status-info-fg)" }
+              ? { left: "50%", width: `${half}%`, background: "var(--chart-single)" }
+              : { right: "50%", width: `${half}%`, background: "var(--type-progress)" }
           }
         />
       </div>

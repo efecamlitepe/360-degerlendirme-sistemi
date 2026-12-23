@@ -331,7 +331,7 @@ function OverviewSummaryCard({ text }: { text: string }) {
             {index > 0 && <span className="h-5 w-px bg-[var(--border-card)]" />}
             {match ? (
               <span>
-                <span className="text-lg font-bold text-[var(--text-primary)] tabular-nums">
+                <span className="text-lg font-semibold text-[var(--text-primary)] tabular-nums">
                   {match[1]}
                 </span>{" "}
                 {match[2]}

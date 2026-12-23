@@ -102,12 +102,11 @@ export function QuestionBankList({
                   segments={competencyDist.map((c) => ({ label: c.name, value: c.count, color: c.colorVar }))}
                   label="Yetkinlik dağılımı"
                   unit="soru"
-                  colorScope="dark"
                   className="max-w-60 shrink-0"
                 />
                 <div className="flex w-full max-w-60 min-w-0 flex-col gap-3">
                   <p className="flex items-baseline gap-2">
-                    <span className="font-heading text-4xl leading-none font-semibold text-[var(--text-primary)] tabular-nums">
+                    <span className="font-heading text-display leading-none font-semibold text-[var(--text-primary)] tabular-nums">
                       {questions.length}
                     </span>
                     <span className="text-sm text-[var(--text-secondary)]">soru</span>
@@ -117,7 +116,7 @@ export function QuestionBankList({
                       <li key={item.name} className="flex items-start gap-2 text-xs">
                         <span
                           aria-hidden="true"
-                          className="dark mt-0.5 size-2.5 shrink-0 rounded-[2px]"
+                          className="mt-0.5 size-2.5 shrink-0 rounded-[2px]"
                           style={{ backgroundColor: item.colorVar }}
                         />
                         <span className="min-w-0 flex-1 break-words text-[var(--text-primary)]">{item.name}</span>

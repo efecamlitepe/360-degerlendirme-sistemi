@@ -76,7 +76,7 @@ export function MySummaryView({
         {journey.length > 1 ? (
           <JourneyCard
             periods={journey}
-            marks={{ [view.period.id]: "var(--accent-default)" }}
+            marks={{ [view.period.id]: "var(--chart-single)" }}
             description="Büyük nokta seçili sprint · puan 0–5"
           >
             {previous ? (

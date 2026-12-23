@@ -79,12 +79,12 @@ export function EvaluationFormHeader({
       <div className="flex items-center gap-3.5 rounded-[var(--radius-card)] bg-[var(--bg-card)] p-4">
         <span
           aria-hidden="true"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-program_ekibi)] text-sm font-bold text-[var(--avatar-text)]"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--bg-surface)] bg-[var(--avatar-program_ekibi)] text-sm font-semibold text-[var(--avatar-text)]"
         >
           {headerInitials(rateeName, raterType)}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-xl break-words">{isSelf ? "Kendin" : rateeName}</h1>
+          <h1 className="break-words">{isSelf ? "Kendin" : rateeName}</h1>
         </div>
         <div className="text-right">
           <p className="text-sm text-[var(--text-secondary)]">Yanıtlanan</p>

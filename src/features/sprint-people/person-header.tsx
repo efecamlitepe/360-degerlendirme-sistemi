@@ -59,7 +59,7 @@ export function PersonHeader({
         </div>
         <p className="flex flex-wrap items-baseline gap-x-2 text-sm" data-slot="person-summary">
           <span className="text-[var(--text-secondary)]">Sprint genel puanı</span>
-          <b className="font-heading text-2xl font-extrabold tabular-nums">
+          <b className="font-heading text-2xl font-semibold tabular-nums">
             {sprintAverage === null ? "—" : formatBound(roundScore(sprintAverage))}
           </b>
           {pick?.status === "ok" ? (

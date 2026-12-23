@@ -10,7 +10,7 @@ import { Delta, formatSignedOne } from "@/components/ui-kit/change-bars";
 import { FilterSelect } from "@/components/ui-kit/filter-select";
 import { formatScaleTick, scoreScale } from "@/features/growth-comparison/side-style";
 import { formatScore } from "@/features/results/calculate-results";
-import { DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
+import { AREA_OPACITY, DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
 import { enterDelay } from "@/lib/ui-kit/chart-enter";
 
 import { type MentorJourney, metricValues, OVERALL_METRIC, shortSprintLabels, shownDifference, totalChange } from "./mentor-journey";
@@ -127,7 +127,7 @@ function JourneyChart({
       {/* The axis values stay in place while the chart scrolls. */}
       <svg aria-hidden="true" width={AXIS_WIDTH} height={height} className="shrink-0">
         {scale.ticks.map((tick) => (
-          <text key={tick} x={AXIS_WIDTH - 8} y={y(tick) + 4} textAnchor="end" fontSize={13} fill="var(--text-secondary)">
+          <text key={tick} x={AXIS_WIDTH - 8} y={y(tick) + 4} textAnchor="end" fontSize={12} fill="var(--text-secondary)">
             {formatScaleTick(tick)}
           </text>
         ))}
@@ -136,8 +136,8 @@ function JourneyChart({
       <svg width={width} height={height} role="img" aria-label={`Dönemlere göre puanın: ${spoken}`} className="block">
         <defs>
           <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={TOP} y2={bottom}>
-            <stop offset="0" stopColor="var(--accent-default)" stopOpacity={0.45} />
-            <stop offset="1" stopColor="var(--accent-default)" stopOpacity={0.04} />
+            <stop offset="0" stopColor="var(--chart-single)" stopOpacity={AREA_OPACITY} />
+            <stop offset="1" stopColor="var(--chart-single)" stopOpacity={AREA_OPACITY} />
           </linearGradient>
         </defs>
         {scale.ticks.map((tick) => (
@@ -149,7 +149,7 @@ function JourneyChart({
             return (
               <g key={run[0]!.index}>
                 <path d={`${line}V${bottom}H${run[0]!.x}Z`} fill={`url(#${gradientId})`} />
-                <path d={line} fill="none" stroke="var(--accent-default)" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={line} fill="none" stroke="var(--chart-single)" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
               </g>
             );
           })}
@@ -172,15 +172,15 @@ function JourneyChart({
           const isLast = dot === last;
           return (
             <g key={dot.index}>
-              <circle cx={dot.x} cy={dot.y} r={isLast ? 10 : 6} fill={isLast ? "var(--accent-default)" : "var(--bg-surface)"} stroke="var(--accent-default)" strokeWidth={isLast ? 0 : 3.5} />
-              <text x={dot.x} y={dot.y - (isLast ? 18 : 15)} textAnchor="middle" fontSize={isLast ? 20 : 15} fontWeight={700} fill="var(--text-primary)">
+              <circle cx={dot.x} cy={dot.y} r={isLast ? 10 : 6} fill={isLast ? "var(--chart-single)" : "var(--bg-surface)"} stroke="var(--chart-single)" strokeWidth={isLast ? 0 : 3.5} />
+              <text x={dot.x} y={dot.y - (isLast ? 18 : 15)} textAnchor="middle" fontSize={isLast ? 16 : 14} fontWeight={600} fill="var(--text-primary)">
                 {formatScore(dot.value)}
               </text>
             </g>
           );
         })}
         {axis.map((label, index) => (
-          <text key={index} x={x(index)} y={height - 8} textAnchor="middle" fontSize={13} fontWeight={index === last.index ? 700 : 400} fill={index === last.index ? "var(--text-primary)" : "var(--text-secondary)"}>
+          <text key={index} x={x(index)} y={height - 8} textAnchor="middle" fontSize={12} fontWeight={index === last.index ? 600 : 400} fill={index === last.index ? "var(--text-primary)" : "var(--text-secondary)"}>
             <title>{labels[index]}</title>
             {label}
           </text>

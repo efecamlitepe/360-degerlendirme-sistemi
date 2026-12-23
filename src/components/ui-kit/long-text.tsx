@@ -38,7 +38,7 @@ export function LongText({
 
   const textProps = {
     title: cut && !open ? text : undefined,
-    className: cn("max-w-full whitespace-pre-line wrap-anywhere", open ? "block" : CLAMP[lines], className),
+    className: cn("max-w-full text-sm whitespace-pre-line wrap-anywhere", open ? "block" : CLAMP[lines], className),
     children: text,
   };
   return (

@@ -78,7 +78,7 @@ function SideScore({ side, summary }: { side: "first" | "second"; summary: SideS
           </p>
         </div>
       </div>
-      <p className="font-heading text-[3rem] leading-none font-semibold">{formatScoreValue(summary.score)}</p>
+      <p className="font-heading text-display leading-none font-semibold">{formatScoreValue(summary.score)}</p>
     </div>
   );
 }
@@ -97,7 +97,7 @@ function Headline({ comparison }: { comparison: GrowthComparison }) {
               <Delta value={delta} judged={sameSubject} className="text-[length:inherit]" />
             </p>
             <ScoreRail first={first.score} second={second.score} judged={sameSubject} />
-            <p className="text-[15px]">{describeComparison(comparison)}</p>
+            <p className="text-sm">{describeComparison(comparison)}</p>
           </div>
           <SideScore side="second" summary={second} />
         </div>
@@ -169,7 +169,7 @@ function TypesCard({ types, labels }: { types: readonly TypeComparison[]; labels
                     <span
                       className={cn(
                         "text-right text-sm leading-none tabular-nums",
-                        value.score === null ? "text-[13px] text-[var(--text-secondary)]" : "w-9 font-semibold",
+                        value.score === null ? "text-sm text-[var(--text-secondary)]" : "w-9 font-semibold",
                       )}
                     >
                       {sideValueText(value)}

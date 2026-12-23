@@ -71,7 +71,7 @@ export function FeedbackComments({ comments }: { comments: readonly FeedbackComm
                   <span
                     data-slot="comment-count"
                     title={`${comment.count} kez yazıldı`}
-                    className="shrink-0 rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-bold tabular-nums"
+                    className="shrink-0 rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-semibold tabular-nums"
                   >
                     <span aria-hidden="true">×{comment.count}</span>
                     <span className="sr-only">{comment.count} kez yazıldı</span>

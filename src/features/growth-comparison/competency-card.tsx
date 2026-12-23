@@ -69,14 +69,14 @@ function Dumbbell({
         />
       ))}
       <span
-        className="absolute top-1/2 -translate-y-1/2 pr-3 text-[13px] font-semibold tabular-nums"
+        className="absolute top-1/2 -translate-y-1/2 pr-3 text-sm font-semibold tabular-nums"
         style={{ right: `calc(100% - ${lefts.low})` }}
       >
         {formatScoreValue(low)}
       </span>
       {pair ? (
         <span
-          className="absolute top-1/2 -translate-y-1/2 pl-3 text-[13px] font-semibold tabular-nums"
+          className="absolute top-1/2 -translate-y-1/2 pl-3 text-sm font-semibold tabular-nums"
           style={{ left: lefts.high }}
         >
           {formatScoreValue(high)}

@@ -62,7 +62,7 @@ export function InventoryPeriodView({
       <BackLink href={inventoryBackHref(period.iteration?.id ?? null)}>{INVENTORY_BACK_LABEL}</BackLink>
 
       <PageHeader
-        title={<span className="font-extrabold">{title}</span>}
+        title={<span className="font-semibold">{title}</span>}
         description={inventoryPeriodSubtitle(period.source)}
         actions={
           <>
@@ -159,7 +159,7 @@ function StatCard({ label, value, caption }: { label: string; value: string; cap
     <div className="flex flex-col gap-1 rounded-[var(--radius-card)] border border-[var(--border-card)] bg-[var(--bg-surface)] p-5">
       <dt className="text-xs font-semibold text-[var(--text-secondary)]">{label}</dt>
       <dd className="flex flex-col gap-0.5">
-        <span className="text-2xl font-extrabold tabular-nums text-[var(--accent-text)]">{value}</span>
+        <span className="text-2xl font-semibold tabular-nums text-[var(--accent-text)]">{value}</span>
         <span className="text-sm text-[var(--text-secondary)]">{caption}</span>
       </dd>
     </div>

@@ -128,7 +128,7 @@ export function TrendDetailCards({ points, pair = points }: { points: Points; pa
                 label: series.label,
                 cells: points.map((point) => ({
                   text: formatOne(point[series.key].score),
-                  background: scoreTint(point[series.key].score),
+                  ...scoreTint(point[series.key].score),
                   title: `${series.label} · ${point.periodTitle}: ${formatOne(point[series.key].score)}`,
                 })),
               }))}

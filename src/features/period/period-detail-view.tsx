@@ -77,7 +77,7 @@ export function PeriodDetailView({
     <>
       <BackLink href={back.href}>{back.label}</BackLink>
       <PageHeader
-        title={<span className="font-extrabold">{periodDetailHeading(period)}</span>}
+        title={<span className="font-semibold">{periodDetailHeading(period)}</span>}
         description={
           <span className="inline-flex flex-wrap items-center gap-2.5">
             {subtitle && <span className="tabular-nums">{subtitle}</span>}
@@ -302,7 +302,7 @@ function AssignmentsTab({
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
           <p className="flex items-baseline gap-2">
-            <span className="font-heading text-4xl font-semibold tabular-nums">{totals.assigned}</span>
+            <span className="font-heading text-display font-semibold tabular-nums">{totals.assigned}</span>
             <span className="text-[var(--text-secondary)]">etkin atama</span>
           </p>
           <p className="text-sm text-[var(--text-secondary)] tabular-nums">

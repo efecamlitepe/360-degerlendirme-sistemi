@@ -12,10 +12,10 @@ export function QuestionSetView({ questions }: { questions: QuestionInput[] }) {
           <Card>
             <CardContent className="flex flex-col gap-2.5 p-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2.5 py-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                <span className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-muted)] px-2.5 py-0.5 text-sm font-semibold text-[var(--text-primary)]">
                   {question.section}
                 </span>
-                <span className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-card)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                <span className="inline-flex rounded-[var(--radius-button)] bg-[var(--bg-card)] px-2.5 py-0.5 text-sm font-medium text-[var(--text-secondary)]">
                   {ANSWER_KIND_LABELS[question.kind]}
                 </span>
               </div>

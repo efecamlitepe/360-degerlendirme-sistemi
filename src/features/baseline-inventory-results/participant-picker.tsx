@@ -78,7 +78,7 @@ export function ParticipantPicker({
                     >
                       <span
                         aria-hidden="true"
-                        className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--bg-card)] text-[10.5px] font-semibold"
+                        className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--bg-card)] text-[11px] font-semibold"
                       >
                         {personInitials(person.name)}
                       </span>

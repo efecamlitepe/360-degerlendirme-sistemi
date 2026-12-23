@@ -104,7 +104,7 @@ export function MyResultsListView({
         {/* US 9.2.1: inventory results are separate from periods, so always linked. */}
         <Link
           href="/sonuclarim/envanter-gelisimi"
-          className="w-fit text-sm font-semibold text-[var(--accent-text)] underline-offset-4 hover:underline"
+          className="w-fit text-sm font-semibold text-[var(--accent-text)] transition-colors hover:text-[var(--text-primary)]"
         >
           Envanter gelişimi
         </Link>
@@ -199,7 +199,7 @@ function PeriodRow({
           strokeWidth={7}
           label={`${period.title} genel puanı`}
         >
-          <span className="text-sm font-bold tabular-nums">
+          <span className="text-sm font-semibold tabular-nums">
             {formatScore(scored)}
           </span>
         </ProgressRing>

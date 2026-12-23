@@ -114,7 +114,7 @@ export function PersonCombobox({ label, people, value, onSelect }: PersonCombobo
                   onPointerMove={() => setActive(index)}
                   onClick={() => select(person.id)}
                   className={cn(
-                    "flex min-h-11 cursor-pointer items-center rounded-[var(--radius-button)] px-3 text-[15px]",
+                    "flex min-h-11 cursor-pointer items-center rounded-[var(--radius-button)] px-3 text-sm",
                     index === active && "bg-[var(--bg-muted)]",
                     person.id === value && "font-semibold",
                   )}

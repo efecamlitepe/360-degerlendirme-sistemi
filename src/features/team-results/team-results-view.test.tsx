@@ -191,9 +191,9 @@ describe("TeamResultsView", () => {
     const growth = html.slice(html.indexOf("Gelişim alanları"));
     expect(strengths).toContain("yetkinlik ortalaması (3,4)");
     expect(strengths).toContain("+0,4");
-    expect(strengths).toContain("background:var(--status-success-fg)");
+    expect(strengths).toContain("background:color-mix(in srgb, var(--status-success-fg)");
     expect(growth).toContain("−0,4");
-    expect(growth).toContain("background:var(--accent-default)");
+    expect(growth).toContain("background:var(--chart-single)");
     // Tek puanlı yetkinlikte ortalama ve fark yazılmaz.
     expect(withScores([competency("a", "A", 3.8)])).not.toContain("yetkinlik ortalaması");
   });

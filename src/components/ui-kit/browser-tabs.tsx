@@ -77,7 +77,7 @@ export function BrowserTabs({
                     "relative inline-flex min-h-11 items-center gap-2 px-4 text-sm whitespace-nowrap transition-colors",
                     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent-default)]",
                     active
-                      ? "z-10 rounded-t-[11px] border border-b-0 border-[var(--border-card)] bg-[var(--bg-surface)] font-bold text-[var(--text-primary)]"
+                      ? "z-10 rounded-t-[11px] border border-b-0 border-[var(--border-card)] bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)]"
                       : "mb-1 min-h-10 rounded-[8px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]",
                   )}
                 >

@@ -147,7 +147,7 @@ function AverageBars({ items }: { items: readonly QuestionAverage[] }) {
           </div>
           <div aria-hidden="true" className="h-3 rounded-[4px] bg-[var(--bg-muted)]">
             <div
-              className="h-full rounded-[4px] bg-[var(--text-primary)]"
+              className="h-full rounded-[4px] bg-[var(--chart-single)]"
               style={{ width: `${averagePercent(item.average)}%` }}
             />
           </div>

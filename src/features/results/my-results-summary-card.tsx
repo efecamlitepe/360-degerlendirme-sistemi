@@ -47,7 +47,7 @@ export function MyResultsSummaryCard({
           ) : (
             <>
               <p className="flex items-baseline gap-2">
-                <span className="font-heading text-[length:calc(var(--font-size-display)*2)] leading-none font-semibold tabular-nums">
+                <span className="font-heading text-display leading-none font-semibold tabular-nums">
                   {formatScore(summary.latest)}
                 </span>
                 <span className="text-[var(--text-on-dark-card)]/70">/ 5</span>

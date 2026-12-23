@@ -51,8 +51,8 @@ describe("PeriodDetailView", () => {
     expect(html).toMatch(/data-slot="period-status-pill"[^>]*rounded-full[^>]*bg-\[var\(--bg-inverse\)\][^>]*text-\[var\(--text-on-inverse\)\]/);
     expect(html).toContain("lucide-lock-open");
     expect(html).toContain("Dolduruluyor");
-    expect(html).toMatch(/<h1[^>]*><span class="font-extrabold">Mobil<\/span><\/h1>/);
-    expect(html).toMatch(/aria-current="page"[^>]*font-bold/);
+    expect(html).toMatch(/<h1[^>]*><span class="font-semibold">Mobil<\/span><\/h1>/);
+    expect(html).toMatch(/aria-current="page"[^>]*font-semibold/);
     expect(html.match(/aria-current="page"[^>]*>Değerlendirmeler</)).not.toBeNull();
     expect(html).toContain('href="/donemler/p1?sekme=tamamlanma"');
     expect(html).toContain("Bu sprintin değerlendirmeleri");

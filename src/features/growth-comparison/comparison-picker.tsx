@@ -119,7 +119,7 @@ export function ComparisonPicker({ selection, options }: PickerProps) {
       style={{ borderLeftColor: SIDE_COLORS[key] }}
     >
       <legend className="sr-only">{title} taraf</legend>
-      <p aria-hidden="true" className="mb-2.5 flex items-center gap-2 text-[13px] font-semibold text-[var(--text-secondary)]">
+      <p aria-hidden="true" className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)]">
         <SideDot side={key} />
         {title}
       </p>

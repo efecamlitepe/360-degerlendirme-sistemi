@@ -59,7 +59,7 @@ function SelfGapText({ cells }: { cells: { self: MentorTeamCell; teammate: Mento
         ? "text-[var(--status-success-fg)]"
         : "text-[var(--text-secondary)]";
   return (
-    <span className={`text-sm font-bold ${tone}`}>
+    <span className={`text-sm font-semibold ${tone}`}>
       {label} · {formatSelfGap(gap.gap)}
     </span>
   );

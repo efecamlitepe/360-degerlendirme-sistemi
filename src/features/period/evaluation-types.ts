@@ -68,7 +68,7 @@ export const EVALUATION_TYPES = [
     label: "İlerleme anketi",
     description: "Katılımcı → sprint süreci",
     icon: LoaderCircle,
-    iconClass: "bg-[color-mix(in_srgb,var(--type-progress)_16%,transparent)] text-[var(--type-progress)]",
+    iconClass: "bg-[color-mix(in_srgb,var(--type-violet)_16%,transparent)] text-[var(--type-violet)]",
     raterTypes: ["progress_survey"],
   },
   {

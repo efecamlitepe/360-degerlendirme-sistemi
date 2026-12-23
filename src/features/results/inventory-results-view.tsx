@@ -41,7 +41,7 @@ export function InventoryResultsView({
     <>
       <div className="flex flex-col gap-3">
         {focused && <ParticipantFocusBar periodId={data.period.id} name={focused.name} returnPath={returnPath} />}
-        <h1 className="text-xl font-semibold">{data.period.title ?? "Envanter dönemi"} · Sonuçlar</h1>
+        <h1>{data.period.title ?? "Envanter dönemi"} · Sonuçlar</h1>
         <p className="max-w-[65ch] text-sm text-[var(--text-secondary)]">
           Puanlar envanter formunun bölümlerine göre, cevaplardan hesaplanır. Fark, yalnızca iki envanterde de puanlanan
           sorulardan bulunur. Envanterler genel puana girmez.

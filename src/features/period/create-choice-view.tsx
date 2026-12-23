@@ -64,7 +64,7 @@ export function CreateChoiceView({ iteration }: CreateChoiceViewProps) {
                   <Icon />
                 </span>
                 <span className="flex flex-col gap-1.5">
-                  <span className="text-lg font-bold text-[var(--text-primary)]">{card.title}</span>
+                  <span className="text-lg font-semibold text-[var(--text-primary)]">{card.title}</span>
                   <span className="text-sm text-[var(--text-secondary)]">{card.description}</span>
                 </span>
               </Link>

@@ -254,7 +254,7 @@ function SectionComparisonPanel({
               href={teamProgressHref(groupKey, { sectionView: true, section: name })}
               aria-current={name === section ? "page" : undefined}
               className={cn(
-                "inline-flex h-[34px] items-center rounded-[var(--radius-button)] border px-3 text-[13px] font-medium transition-colors",
+                "inline-flex h-[34px] items-center rounded-[var(--radius-button)] border px-3 text-sm font-medium transition-colors",
                 name === section
                   ? "border-[var(--bg-inverse)] bg-[var(--bg-inverse)] font-semibold text-[var(--text-on-inverse)]"
                   : "border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] shadow-[var(--shadow-rest)] hover:border-[color-mix(in_srgb,var(--accent-default)_55%,var(--border-card))] hover:bg-[var(--accent-subtle)] hover:text-[var(--text-primary)]",

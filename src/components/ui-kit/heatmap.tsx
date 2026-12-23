@@ -1,26 +1,17 @@
 import type * as React from "react";
 import { cn } from "cn";
-import { DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
+import { DELTA_FILLS } from "@/lib/ui-kit/chart-colors";
+import { heatBand, heatBandStyle } from "@/lib/ui-kit/heat-band";
 
-/** Background for a signed change cell: green up, red down, neutral for none/zero. `full` saturates. */
-export function changeTint(value: number | null, full = 0.6): string {
-  if (value === null || value === 0) return "var(--bg-card)";
-  const share = Math.round(Math.min(Math.abs(value) / full, 1) * 40) + 12;
-  const tone = value > 0 ? DELTA_COLORS.up : DELTA_COLORS.down;
-  return `color-mix(in srgb, ${tone} ${share}%, var(--bg-surface))`;
-}
-
-/** Full-tone change cell (Efe, 23 Ara: no pastel): the size of the change is the number, the colour its direction. */
+/** Change cell in the shared soft tone (Efe, 23 Ara): the size of the change is the number, the colour its direction. */
 export function changeSolid(value: number | null): { background: string; color?: string } {
   if (value === null || value === 0) return { background: "var(--bg-card)" };
-  return { background: value > 0 ? DELTA_COLORS.up : DELTA_COLORS.down, color: "var(--text-on-inverse)" };
+  return { background: value > 0 ? DELTA_FILLS.up : DELTA_FILLS.down, color: "var(--text-primary)" };
 }
 
-/** Background for a 1–5 score cell: accent, stronger for higher scores. */
-export function scoreTint(value: number | null, min = 2.5, max = 4.5): string {
-  if (value === null) return "var(--bg-card)";
-  const share = Math.round(Math.min(Math.max((value - min) / (max - min), 0), 1) * 60) + 15;
-  return `color-mix(in srgb, var(--accent-default) ${share}%, var(--bg-surface))`;
+/** Background and text colour of a 1–5 score cell: the shared heat scale. */
+export function scoreTint(value: number | null): { background: string; color?: string } {
+  return value === null ? { background: "var(--bg-card)" } : heatBandStyle(heatBand(value));
 }
 
 export type HeatmapRow = {
@@ -66,7 +57,7 @@ export function Heatmap({
                 <td
                   key={index}
                   title={cell.title}
-                  className="rounded-lg p-2.5 text-center font-bold tabular-nums"
+                  className="rounded-lg p-2.5 text-center font-semibold tabular-nums"
                   style={{ background: cell.background, color: cell.color }}
                 >
                   {cell.text}

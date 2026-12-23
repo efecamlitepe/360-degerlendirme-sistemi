@@ -48,7 +48,7 @@ export function Gauge({ value, min = 1, max = 5, label, valueText, rise = false,
         <path
           d={arcPath}
           fill="none"
-          stroke="var(--accent-default)"
+          stroke="var(--chart-single)"
           strokeWidth={STROKE}
           strokeLinecap="round"
           strokeDasharray={arcLength}
@@ -64,7 +64,7 @@ export function Gauge({ value, min = 1, max = 5, label, valueText, rise = false,
             x={point.x}
             y={point.y + 4}
             textAnchor="middle"
-            fontSize={13}
+            fontSize={12}
             fontWeight={500}
             fill="var(--text-secondary)"
           >
@@ -85,7 +85,7 @@ export function Gauge({ value, min = 1, max = 5, label, valueText, rise = false,
         />
       </g>
       <circle cx={CX} cy={CY} r={9} fill="var(--text-primary)" />
-      <circle cx={CX} cy={CY} r={3.5} fill="var(--accent-default)" />
+      <circle cx={CX} cy={CY} r={3.5} fill="var(--chart-single)" />
     </svg>
   );
 }

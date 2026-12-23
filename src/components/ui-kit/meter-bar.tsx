@@ -34,7 +34,7 @@ export function MeterBar({ percent, label, color, size = "md", className }: Mete
     >
       <div
         className="h-full rounded-full transition-[width] duration-700 ease-out"
-        style={{ width: `${value}%`, background: color ?? "var(--accent-default)" }}
+        style={{ width: `${value}%`, background: color ?? "var(--chart-single)" }}
       />
     </div>
   );

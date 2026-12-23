@@ -97,18 +97,18 @@ export function JourneyCard({ journey, competencies, firstSprintId, secondSprint
               {SCORE_TICKS.map((tick) => (
                 <g key={tick}>
                   <line x1={40} x2={width - 10} y1={toY(tick)} y2={toY(tick)} stroke="var(--border-default)" />
-                  <text x={28} y={toY(tick) + 4} textAnchor="end" fontSize={13} fill="var(--text-secondary)">
+                  <text x={28} y={toY(tick) + 4} textAnchor="end" fontSize={12} fill="var(--text-secondary)">
                     {tick}
                   </text>
                 </g>
               ))}
               {sprints.map((sprint, i) => (
-                <text key={sprint.id} x={xs[i]} y={TOP + PLOT_HEIGHT + 22} textAnchor="middle" fontSize={13} fill="var(--text-secondary)">
+                <text key={sprint.id} x={xs[i]} y={TOP + PLOT_HEIGHT + 22} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
                   {sprint.name}
                 </text>
               ))}
               {terms.map((term) => (
-                <text key={term.name} x={term.x} y={height - 6} textAnchor="middle" fontSize={13} fontWeight={600} fill="var(--text-primary)">
+                <text key={term.name} x={term.x} y={height - 6} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--text-primary)">
                   {term.name}
                 </text>
               ))}
@@ -142,7 +142,7 @@ export function JourneyCard({ journey, competencies, firstSprintId, secondSprint
                     x={xs[point.i]}
                     y={toY(point.score) + (point.below ? 26 : -15)}
                     textAnchor="middle"
-                    fontSize={15}
+                    fontSize={14}
                     fontWeight={600}
                     fill="var(--text-primary)"
                   >

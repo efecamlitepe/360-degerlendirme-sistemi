@@ -36,7 +36,7 @@ export function ScoreRail({ first, second, judged }: { first: number | null; sec
           );
         })}
       </div>
-      <div className="relative mt-3 h-5 text-[13px] text-[var(--text-secondary)] tabular-nums">
+      <div className="relative mt-3 h-5 text-xs text-[var(--text-secondary)] tabular-nums">
         {scale.ticks.map((tick) => (
           <span key={tick} className="absolute -translate-x-1/2" style={{ left: `${scale.percent(tick)}%` }}>
             {formatScaleTick(tick)}
@@ -99,12 +99,12 @@ export function ScoreDumbbell({
         />
       ))}
       {values ? (
-        <span className="absolute top-1/2 -translate-y-1/2 pr-3 text-[13px] font-semibold tabular-nums" style={{ right: `calc(100% - ${lefts.low})` }}>
+        <span className="absolute top-1/2 -translate-y-1/2 pr-3 text-sm font-semibold tabular-nums" style={{ right: `calc(100% - ${lefts.low})` }}>
           {format(low)}
         </span>
       ) : null}
       {values && pair ? (
-        <span className="absolute top-1/2 -translate-y-1/2 pl-3 text-[13px] font-semibold tabular-nums" style={{ left: lefts.high }}>
+        <span className="absolute top-1/2 -translate-y-1/2 pl-3 text-sm font-semibold tabular-nums" style={{ left: lefts.high }}>
           {format(high)}
         </span>
       ) : null}

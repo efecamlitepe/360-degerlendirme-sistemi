@@ -185,7 +185,7 @@ export function RelationBars({ sides }: { sides: readonly { title: string; color
           <dt className="text-sm font-semibold">{RELATION_SHORT_LABELS[relation]}</dt>
           {sides.map((side) => (
             <dd key={side.title}>
-              <ScoreLine score={side.scores[relation]} color={side.color ?? "var(--accent-default)"} label={side.title} />
+              <ScoreLine score={side.scores[relation]} color={side.color ?? "var(--chart-single)"} label={side.title} />
             </dd>
           ))}
         </div>

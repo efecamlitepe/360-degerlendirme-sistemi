@@ -48,7 +48,7 @@ export function PeriodOverviewFilters({
         <input key={name} type="hidden" name={name} value={value} />
       ))}
       <noscript>
-        <button type="submit" className="text-sm font-medium underline">
+        <button type="submit" className="text-sm font-medium">
           Uygula
         </button>
       </noscript>

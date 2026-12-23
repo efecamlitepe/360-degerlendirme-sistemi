@@ -80,7 +80,7 @@ describe("program period select (049 EK 1)", () => {
     expect(html).not.toContain('role="group" aria-label="Sprint"');
     expect(html).toMatch(/<a href="\/ilerleme\?donem=8&amp;sprint=10" aria-current="page"[^>]*>Sprint 1 · Geçmiş<\/a>/);
     expect(html).toContain('href="/ilerleme?donem=8&amp;sprint=11"');
-    expect(html).toContain("10.11.2026 12:00 → 28.11.2026 21:00");
+    expect(html).toContain("10 Kas – 28 Kas 2026, 21:00");
     expect(html).toContain("Değerlendirme tamamlandı");
 
     const detail = findTeamDetail(data, "1");

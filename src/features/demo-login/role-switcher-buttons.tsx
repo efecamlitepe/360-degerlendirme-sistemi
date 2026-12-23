@@ -26,7 +26,7 @@ function segmentClass(selected: boolean): string {
   return cn(
     "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] px-4 text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-default)] disabled:cursor-not-allowed disabled:opacity-60",
     selected
-      ? "bg-[var(--accent-default)] font-bold text-[var(--text-on-accent)] shadow-[var(--shadow-rest)]"
+      ? "bg-[var(--accent-default)] font-semibold text-[var(--text-on-accent)] shadow-[var(--shadow-rest)]"
       : "bg-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
   );
 }

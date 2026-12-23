@@ -47,13 +47,13 @@ export function LineChart({
       {ticks.map((tick) => (
         <g key={tick}>
           <line x1={PAD.left} x2={width - PAD.right} y1={y(tick)} y2={y(tick)} stroke="var(--border-default)" />
-          <text x={PAD.left - 8} y={y(tick) + 4} textAnchor="end" fontSize={10} fill="var(--text-secondary)">
+          <text x={PAD.left - 8} y={y(tick) + 4} textAnchor="end" fontSize={12} fill="var(--text-secondary)">
             {tick}
           </text>
         </g>
       ))}
       {labels.map((text, index) => (
-        <text key={text + index} x={x(index)} y={height - 8} textAnchor="middle" fontSize={10} fill="var(--text-secondary)">
+        <text key={text + index} x={x(index)} y={height - 8} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">
           {text}
         </text>
       ))}

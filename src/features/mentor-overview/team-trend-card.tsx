@@ -10,7 +10,7 @@ import { Delta, formatSignedOne } from "@/components/ui-kit/change-bars";
 import { LinkButton } from "@/components/ui-kit/link-button";
 import { scoreScale } from "@/features/growth-comparison/side-style";
 import { formatScore } from "@/features/results/calculate-results";
-import { DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
+import { AREA_OPACITY, DELTA_COLORS } from "@/lib/ui-kit/chart-colors";
 import { cn } from "@/lib/utils";
 
 import type { TeamTrend } from "./mentor-overview";
@@ -215,11 +215,11 @@ function TrendChart({ trend }: { trend: TeamTrend }) {
                 preserveAspectRatio="none"
                 className="absolute inset-0 size-full overflow-visible"
               >
-                <path d={area} fill="var(--accent-subtle)" />
+                <path d={area} fill="var(--chart-single)" fillOpacity={AREA_OPACITY} />
                 <path
                   d={line}
                   fill="none"
-                  stroke="var(--accent-default)"
+                  stroke="var(--chart-single)"
                   strokeWidth={2.5}
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
@@ -231,9 +231,9 @@ function TrendChart({ trend }: { trend: TeamTrend }) {
                   <span key={point.periodId}>
                     <span
                       className={cn(
-                        "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[var(--accent-default)]",
+                        "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[var(--chart-single)]",
                         isLast
-                          ? "size-5 border-0 bg-[var(--accent-default)]"
+                          ? "size-5 border-0 bg-[var(--chart-single)]"
                           : "size-3.5 border-2 bg-[var(--bg-surface)]",
                       )}
                       style={{ left: `${xs[index]}%`, top: `${ys[index]}%` }}
@@ -241,7 +241,7 @@ function TrendChart({ trend }: { trend: TeamTrend }) {
                     <span
                       className={cn(
                         "absolute -translate-x-1/2 -translate-y-[calc(100%+0.75rem)] font-semibold tabular-nums",
-                        isLast ? "text-xl" : "text-sm",
+                        isLast ? "text-base" : "text-sm",
                       )}
                       style={{ left: `${xs[index]}%`, top: `${ys[index]}%` }}
                     >
