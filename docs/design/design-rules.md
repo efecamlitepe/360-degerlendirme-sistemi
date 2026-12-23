@@ -27,7 +27,7 @@ PO kararları (14 Aralık) ve Tech Lead kararları (15 Aralık) işlendi.
 | Bileşen kalıbı | buton **dolu** · orta boy · çip **köşeli** · rozet **köşeli** · alan **dolgulu** · tablo **satır çizgili** (bileşen stili: özel ayar) |
 | Köşeler | kart 4px · alan 4px · buton 4px (köşeli) |
 | Yoğunluk | normal (boşluk 20px, buton yüksekliği 46px) |
-| Grafik renkleri | Temadan: öz #83653a · ekip `--type-peer` · mentor #175cd3 · yürütücü #888f9c |
+| Grafik renkleri | Temadan: öz `--type-self` · ekip `--type-peer` · mentor `--type-progress` · yürütücü #888f9c |
 | Kaynak | Tema stüdyosu → Kod sekmesi ve PO özeti (CSS bloğu 9. bölümde). Canlı önizleme: https://claude.ai/artifact/BfBbgaXZFxSWPfhC54eHsZ |
 
 > Bu dosyadaki değerler stüdyoda seçilenlerdir. Stüdyo çıktısında olmayan ve henüz onaylanmamış yerler **[öneri]** diye işaretlendi. PO onayı gerekir, 10. bölümde toplandı.
@@ -145,16 +145,17 @@ Metin için en az **4,5:1**, kenar ve ikon gibi metin dışı öğeler için en 
 
 | Rol | Boyut | Token | Ağırlık | Satır yüksekliği | Font |
 |---|---|---|---|---|---|
-| Sayfa başlığı (h1) | 2,2rem ≈ 35px | `--font-size-h1` | 600 | 1,1 | Manrope |
-| Büyük sayı (puan, KPI) | 2,4rem ≈ 38px | `--font-size-display` | 600 | 1 | Manrope |
-| Bölüm başlığı (h2) | 1,6rem ≈ 26px | `--font-size-h2` | 600 | 1,2 | Manrope |
-| Kart başlığı (h3) | 1,15rem ≈ 18px | `--font-size-h3` | 600 | 1,3 | Manrope |
+| Sayfa başlığı (h1) | 1,75rem = 28px | `--font-size-h1` | 600 | 1,1 | Manrope |
+| Büyük sayı (puan, KPI) | 2,25rem = 36px | `--font-size-display` | 600 | 1 | Manrope |
+| Bölüm başlığı (h2) | 1,5rem = 24px | `--font-size-h2` | 600 | 1,2 | Manrope |
+| Kart başlığı (h3) | 1,125rem = 18px | `--font-size-h3` | 600 | 1,3 | Manrope |
 | Gövde | 1rem = 16px | `--font-size-base` | 400 | 1,5 | Inter |
 | Yardımcı metin | 0,875rem = 14px | — | 400 | 1,45 | Inter |
 | Etiket, rozet, çip | 0,75 – 0,8rem ≈ 12–13px | — | 600 | 1,3 | Inter |
 | Üst başlık etiketi (overline) | 0,75rem ≈ 12px, büyük harf, `letter-spacing: .02em` | — | 600 | 1,3 | Inter, renk `--accent-text` |
 
 **Kurallar**
+- **Ölçek (Efe, 23 Ara):** yalnız 11 (sayaç ve avatar harfi), 12, 14, 16, 18, 24, 28 ve 36px; ağırlık yalnız 400, 500, 600 (800 yalnız logo yazısı). Ara boyut (13px, 15px…) ve `font-bold` yazılmaz.
 - Gövde metni 16px'in altına inmez. 12–14px sadece yardımcı metin, etiket ve rozet içindir.
 - Satır uzunluğu 45–75 karakter arasında kalır (`max-width: 65ch`).
 - Türkçe karakterler (ı, İ, ş, ğ) iki fontta da tam desteklidir. Büyük harfe çevirirken `text-transform: uppercase` kullan, JS ile `toUpperCase()` yapma (İ/I sorunu).
@@ -443,18 +444,19 @@ Değerlendirme formunun üstünde, ilişki türüne (`rater_type`) göre aşağ�
 
 | Kaynak | Token | Hex |
 |---|---|---|
-| Öz değerlendirme | `--chart-self` | #83653a |
-| Ekip arkadaşları | `--chart-peer` | `var(--type-peer)`: açık #00b894, koyu #00a888 (Efe, 23 Ara: chart-peer = type-peer) |
-| Mentor | `--chart-mentor` | #175cd3 (`var(--status-info-fg)`) |
+| Öz değerlendirme | `--chart-self` | `var(--type-self)`: açık #e58a5c, koyu #d98257 |
+| Ekip arkadaşları | `--chart-peer` | `var(--type-peer)`: açık #4bb39a, koyu #3aa58c (Efe, 23 Ara: chart-peer = type-peer) |
+| Mentor | `--chart-mentor` | `var(--type-progress)`: açık #5b8fd6, koyu #6595d8 |
 | Program yürütücüleri | `--chart-lead` | #888f9c (kenar + saydam dolgu) |
-| Tek seri | `--chart-single` | #212121 |
+| Tek seri (puan, ilerleme, eğilim) | `--chart-single` | `var(--type-lead)`: açık #e3a942, koyu #c39440 |
 
 - **Tek kaynak `src/lib/ui-kit/chart-colors.ts`** (Efe, 23 Ara). Grafik rengi bileşende yazılmaz, buradan alınır: değerlendirme türü `RATER_COLORS` (tür ikonları ve ilerleme çubukları dahil); ekip, yetkinlik, sprint gibi sabit rengi olmayan kategoriler `SERIES_COLORS`; iki dönem/sprint/kişi karşılaştırması `COMPARE_COLORS`; artış ve düşüş `DELTA_COLORS`.
+- **Tek ton ailesi** (Efe, 23 Ara): grafikler yumuşak tonda, hepsi aynı paletten; grafik başına ayrı karışım ve koyu temanın tonunu açık temada kullanma yok; her tema kendi `--type-*` değerini kullanır. Artış/düşüş dolguları `DELTA_FILLS`, yazıları `DELTA_COLORS`. Çizgi altı dolgu `AREA_OPACITY`, puan ısı rengi her yerde `heat-band.ts` (`--heat-1…7`).
 - **Değişim işareti** (Efe, 23 Ara): puan değişimi her yerde ↑ / ↓ (ortak `Delta`, ya da lucide `ArrowUp` / `ArrowDown`) ve `DELTA_COLORS`; ▲ / ▼ yalnız sıralamada kazanılan ya da kaybedilen sıradır.
 - **Yazı rengi:** seri ve tür renkleri yalnız şekillerde kullanılır; değer etiketleri `--text-primary` yazılır. Turuncu yazı rengi olmaz: uyarı rozetinde (`Badge` `warning`) yazı `--text-primary`, uyarı rengi nokta ve zemindedir (`globals.css`).
 - **Izgara çizgisi** ince (1px) `--border-default` olur; `--border-card` açık temada yazı siyahıdır, grafikte kullanılmaz.
-- Renkler türe göre **sabittir**, bir ekranda öz değerlendirme kahve, ekip yeşil-turkuaz ise her ekranda öyledir.
-- **Mentor rengi:** Mentor ve program yürütücüsü farklı renkte gösterilir, mentor tüm grafiklerde mavidir (PO kararı, 14 Aralık). Yeni hex eklenmedi; tasarımdaki mevcut mavi `--status-info-fg` (#175cd3) kullanıldı (Tech Lead kararı, 15 Aralık). Kontrast sayfa üstünde 6,0:1, kart üstünde 5,9:1. Bu renk bilgi mesajlarıyla aynıdır; grafikte legend ve sayısal değer, mesajda ⓘ ikonu ve metin ayrımı sağlar. Mentor rengini değiştirmek gerekirse yalnızca `--chart-mentor` değiştirilir, `--status-info-fg` değişmez.
+- Renkler türe göre **sabittir**, bir ekranda öz değerlendirme turuncu, ekip yeşil-turkuaz ise her ekranda öyledir.
+- **Mentor rengi:** Mentor ve program yürütücüsü farklı renkte gösterilir, mentor tüm grafiklerde mavidir (PO kararı, 14 Aralık). Mavi, diğer türlerle aynı ton ailesinden `--type-progress` değeridir (Efe, 23 Ara; önce `--status-info-fg`).
 - Yürütücü sütunu çizgili kenar gösterir ki yan yana duran sütunlar renksiz de ayırt edilsin (renk tek ayrım değil).
 - Her grafikte legend (renk açıklaması) görünür, grafiğin üstünde yer alır.
 - Her sütunun yanında sayısal değer yazılır, renk kontrastı yetmediği için değer okunur kalmalı.
@@ -510,11 +512,11 @@ Değerlendirme formunun üstünde, ilişki türüne (`rater_type`) göre aşağ�
   --status-warning-fg: #b54708;
   --status-error-fg: #b42318;
   --status-info-fg: #175cd3;
-  --chart-self: #83653a;
+  --chart-self: var(--type-self);
   --chart-peer: var(--type-peer);
-  --chart-mentor: var(--status-info-fg);
+  --chart-mentor: var(--type-progress);
   --chart-lead: #888f9c;
-  --chart-single: #212121;
+  --chart-single: var(--type-lead);
   --radius-card: 4px;
   --radius-field: 4px;
   --radius-button: 4px;
@@ -523,10 +525,10 @@ Değerlendirme formunun üstünde, ilişki türüne (`rater_type`) göre aşağ�
   --font-heading-weight: 600;
   --font-heading-tracking: 0em;
   --font-size-base: 16px;
-  --font-size-h1: 2.2rem;
-  --font-size-h2: 1.6rem;
-  --font-size-h3: 1.15rem;
-  --font-size-display: 2.4rem; /* büyük sayı: puan, KPI */
+  --font-size-h1: 1.75rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.125rem;
+  --font-size-display: 2.25rem; /* büyük sayı: puan, KPI */
   --button-height: 46px;
   --button-weight: 600;
 }
