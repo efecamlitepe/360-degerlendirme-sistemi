@@ -41,6 +41,9 @@ function subtitleClasses(variant: Exclude<Wordmark360Variant, "compact">, subtit
  *
  * REV15: the letters are filled like a lava lamp: soft amber blobs keep drifting
  * inside the glyphs (`wordmark-lava`, background-clip: text, globals.css).
+ *
+ * The breve, the i dot and the degree ring sit where the font draws them, measured from the line top.
+ * So these spans fix their own line height: a `text-[..]` in `className` drops the one above.
  */
 export function Wordmark360({ className, variant = "topbar", subtitle = "lg" }: Wordmark360Props) {
   return (
@@ -55,7 +58,7 @@ export function Wordmark360({ className, variant = "topbar", subtitle = "lg" }: 
         className,
       )}
     >
-      <span aria-hidden="true" className="inline-flex items-baseline">
+      <span aria-hidden="true" className="inline-flex items-baseline leading-[1.35]">
         <span>36</span>
         <span className="relative inline-block">
           0
@@ -71,7 +74,7 @@ export function Wordmark360({ className, variant = "topbar", subtitle = "lg" }: 
           fill="none"
           data-wordmark-accent="degree"
           className="wordmark-accent-pulse ml-[0.04em] inline-block h-[0.42em] w-[0.42em] self-start text-[var(--accent-default)]"
-          style={{ animationDelay: "0.4s", marginTop: "0.02em" }}
+          style={{ animationDelay: "0.4s", marginTop: "0.255em" }}
         >
           <circle cx="6" cy="6" r="4" stroke="currentColor" strokeWidth="2.4" />
         </svg>
@@ -84,13 +87,13 @@ export function Wordmark360({ className, variant = "topbar", subtitle = "lg" }: 
           className={cn("ml-[0.34em]", subtitleClasses(variant, subtitle))}
         >
           <span>De</span>
-          <span className="relative inline-block">
+          <span className="relative inline-block leading-[1.35]">
             g
             <svg
               viewBox="0 0 16 9"
               fill="none"
               data-wordmark-accent="g-breve"
-              className="wordmark-accent-pulse pointer-events-none absolute -top-[0.03em] left-1/2 h-[0.23em] w-[0.44em] -translate-x-1/2 text-[var(--accent-default)]"
+              className="wordmark-accent-pulse pointer-events-none absolute top-[0.262em] left-1/2 h-[0.2em] w-[0.36em] -translate-x-1/2 text-[var(--accent-default)]"
               style={{ animationDelay: "1.2s" }}
             >
               <path
@@ -113,11 +116,11 @@ export function Wordmark360({ className, variant = "topbar", subtitle = "lg" }: 
             </span>
           </span>
           <span>d</span>
-          <span className="relative inline-block">
+          <span className="relative inline-block leading-[1.35]">
             ı
             <span
               data-wordmark-accent="i-dot"
-              className="wordmark-accent-pulse pointer-events-none absolute top-[0.01em] left-1/2 h-[0.19em] w-[0.19em] -translate-x-1/2 rounded-full bg-[var(--accent-default)]"
+              className="wordmark-accent-pulse pointer-events-none absolute top-[0.307em] left-1/2 h-[0.16em] w-[0.16em] -translate-x-1/2 rounded-full bg-[var(--accent-default)]"
               style={{ animationDelay: "2.8s" }}
             />
           </span>

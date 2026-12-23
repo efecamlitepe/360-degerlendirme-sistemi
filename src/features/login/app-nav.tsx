@@ -68,12 +68,15 @@ const SIDEBAR_LINK_ACTIVE =
 // Efe (23 Ara): hover and keyboard focus are clearly visible but weaker than the selected item:
 // amber tint background, amber accent text and a half-opacity amber line on the left (the selected
 // item has the full line, its own background and bold text). Colours change in 150ms (kept with
-// reduced motion; there is no movement).
+// reduced motion). Efe (23 Ara): the content also slides 5px to the right and the icon grows a little
+// (200ms; no movement with reduced motion).
 const SIDEBAR_LINK_IDLE = [
   "font-medium text-[var(--sidebar-foreground)]",
   "before:absolute before:inset-y-2.5 before:-left-3 before:w-[3px] before:rounded-r-[3px] before:bg-[var(--accent-on-inverse)] before:opacity-0 before:transition-opacity before:duration-150",
   "hover:bg-[var(--accent-subtle)] hover:text-[var(--accent-text)] hover:before:opacity-50",
   "focus-visible:bg-[var(--accent-subtle)] focus-visible:text-[var(--accent-text)] focus-visible:before:opacity-50",
+  "[&>span]:transition-transform [&>span]:duration-200 [&>span]:ease-out motion-safe:hover:[&>span]:translate-x-[5px] motion-safe:focus-visible:[&>span]:translate-x-[5px]",
+  "[&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-out motion-safe:hover:[&_svg]:scale-115 motion-safe:focus-visible:[&_svg]:scale-115",
 ].join(" ");
 
 export const DESKTOP_SIDEBAR_ID = "desktop-sidebar";
@@ -299,7 +302,7 @@ export function AppNav({
                     ) : null}
                     <p
                       className={cn(
-                        "w-[222px] shrink-0 -translate-x-1 pl-[14px] text-[11px] leading-4 font-bold tracking-[0.12em] whitespace-nowrap text-[var(--sidebar-muted)] uppercase opacity-0 transition-[opacity,transform] group-data-[expanded=true]/side:translate-x-0 group-data-[expanded=true]/side:opacity-100",
+                        "w-[222px] shrink-0 -translate-x-1 pl-[14px] text-[11px] leading-4 font-semibold tracking-[0.12em] whitespace-nowrap text-[var(--sidebar-muted)] uppercase opacity-0 transition-[opacity,transform] group-data-[expanded=true]/side:translate-x-0 group-data-[expanded=true]/side:opacity-100",
                         SIDEBAR_MOTION,
                       )}
                     >
@@ -721,15 +724,15 @@ function UserMenu({ role, userName }: { role: Role; userName: string | null }) {
         <span
           aria-hidden="true"
           style={{ background: `var(--avatar-${role})` }}
-          className="inline-flex size-[34px] items-center justify-center rounded-full border-2 border-[var(--bg-surface)] text-xs font-bold text-[var(--avatar-text)]"
+          className="inline-flex size-[34px] items-center justify-center rounded-full border-2 border-[var(--bg-surface)] text-xs font-semibold text-[var(--avatar-text)]"
         >
           {userInitials(userName, role)}
         </span>
         <span className="hidden leading-tight lg:block">
-          <b className="block text-[13px] font-semibold text-[var(--text-primary)]">
+          <b className="block text-sm font-semibold text-[var(--text-primary)]">
             {userName ?? ROLE_DISPLAY_LABELS[role]}
           </b>
-          <span className="block text-[11.5px] text-[var(--text-secondary)]">{ROLE_DISPLAY_LABELS[role]}</span>
+          <span className="block text-xs text-[var(--text-secondary)]">{ROLE_DISPLAY_LABELS[role]}</span>
         </span>
         <ChevronDown className="size-[15px]" aria-hidden="true" />
       </Popover.Trigger>
