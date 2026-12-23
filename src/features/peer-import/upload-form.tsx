@@ -30,6 +30,7 @@ import { Stepper } from "@/components/ui-kit/stepper";
 import type { ImportIssueListData } from "@/lib/import/issue-view";
 import { IMPORT_BUCKET, importUploadSchema } from "@/lib/import/schemas";
 import { createClient } from "@/lib/supabase/browser";
+import { formatIstanbulDateRange } from "@/features/period/date-time";
 
 import { preparePeerUploadAction, previewPeerImportAction, savePeerImportAction } from "./actions";
 import type { PeerPeriodOption, RecentPeerImport } from "./load-context";
@@ -62,7 +63,6 @@ const IMPORT_STATUS_BADGE: Record<
   uploaded: { label: "Yüklendi", variant: "neutral" },
 };
 
-const dateFormat = new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeZone: "Europe/Istanbul" });
 const shortDateFormat = new Intl.DateTimeFormat("tr-TR", {
   day: "2-digit",
   month: "short",
@@ -75,7 +75,7 @@ function periodStatusMeta(period: PeerPeriodOption) {
 }
 
 function periodRange(period: PeerPeriodOption): string {
-  return `${dateFormat.format(new Date(period.startsAt))} → ${dateFormat.format(new Date(period.endsAt))}`;
+  return formatIstanbulDateRange(period.startsAt, period.endsAt);
 }
 
 async function uploadFile(file: File): Promise<{ ok: true; path: string } | { ok: false; message: string }> {
@@ -601,7 +601,7 @@ function PreviewResult({ state }: { state: PeerPreviewState }) {
   const matched = summary.created + summary.updated;
   const segments = [
     { label: "Eşleşen", value: matched, color: "var(--status-success-fg)" },
-    { label: "Atlanan", value: summary.skipped, color: "var(--accent-default)" },
+    { label: "Atlanan", value: summary.skipped, color: "var(--chart-single)" },
     { label: "Hatalı", value: summary.failed, color: "var(--status-error-fg)" },
   ].filter((s) => s.value > 0);
 
@@ -613,10 +613,10 @@ function PreviewResult({ state }: { state: PeerPreviewState }) {
       <div className="flex flex-wrap items-center gap-5">
         <Donut segments={segments} size={116} strokeWidth={15} label="Satır kontrol özeti">
           <div>
-            <div className="font-heading text-xl leading-none font-semibold text-[var(--text-primary)] tabular-nums">
+            <div className="font-heading text-h2 leading-none font-semibold text-[var(--text-primary)] tabular-nums">
               {summary.totalRows}
             </div>
-            <div className="text-[11px] text-[var(--text-secondary)]">satır</div>
+            <div className="text-xs text-[var(--text-secondary)]">satır</div>
           </div>
         </Donut>
         <div className="min-w-0 flex-1">

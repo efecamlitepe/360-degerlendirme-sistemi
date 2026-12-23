@@ -66,6 +66,25 @@ export function formatIstanbulLongDateTime(value: Date | string): string {
   return `${formatIstanbulLongDate(date)}, ${toIstanbulDateTimeLocal(date).slice(11, 16)}`;
 }
 
+/** "28 Kas 2026, 21:00"; the time is left out at the day's edge (start 00:00, end 23:59), where it says nothing. */
+export function formatIstanbulEdge(value: Date | string, edge: "start" | "end"): string {
+  const text = formatIstanbulLongDateTime(value);
+  return text.replace(edge === "start" ? /, 00:00$/ : /, 23:59$/, "");
+}
+
+/**
+ * One readable period range (Efe, 23 Ara): "1 Ara 2026 – 10 Oca 2027", "10 Kas – 28 Kas 2026" in one year,
+ * "28 Kas 2026" for one day. Only an end inside the day shows its time: "10 Kas – 28 Kas 2026, 21:00".
+ */
+export function formatIstanbulDateRange(startsAt: Date | string, endsAt: Date | string | null | undefined): string {
+  const start = formatIstanbulLongDate(startsAt);
+  if (!endsAt) return start;
+  const end = formatIstanbulEdge(endsAt, "end");
+  if (start === formatIstanbulLongDate(endsAt)) return end;
+  const sameYear = start !== "—" && start.slice(-4) === formatIstanbulLongDate(endsAt).slice(-4);
+  return `${sameYear ? start.slice(0, -5) : start} – ${end}`;
+}
+
 /**
  * Adds `businessDays` weekdays (Monday–Friday) in Turkey time (Europe/Istanbul,
  * fixed UTC+3), skipping Saturdays and Sundays while keeping the exact time of

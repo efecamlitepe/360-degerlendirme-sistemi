@@ -4,7 +4,7 @@ import { CalendarClock } from "lucide-react";
 
 import { MeterBar } from "@/components/ui-kit/meter-bar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatIstanbulLongDate, formatIstanbulLongDateTime } from "@/features/period/date-time";
+import { formatIstanbulEdge, formatIstanbulLongDate } from "@/features/period/date-time";
 import { enterDelay } from "@/lib/ui-kit/chart-enter";
 import { cn } from "@/lib/utils";
 
@@ -57,12 +57,12 @@ export function PeriodTimeCard({ period, today }: { period: SelectablePeriod; to
           <dl className="flex justify-between gap-4 text-sm">
             <div>
               <dt className="text-[var(--text-secondary)]">Başlangıç</dt>
-              <dd className="font-semibold tabular-nums">{formatIstanbulLongDateTime(startsAt)}</dd>
+              <dd className="font-semibold tabular-nums">{formatIstanbulEdge(startsAt, "start")}</dd>
             </div>
             {endsAt && (
               <div className="text-right">
                 <dt className="text-[var(--text-secondary)]">Bitiş</dt>
-                <dd className="font-semibold tabular-nums">{formatIstanbulLongDateTime(endsAt)}</dd>
+                <dd className="font-semibold tabular-nums">{formatIstanbulEdge(endsAt, "end")}</dd>
               </div>
             )}
           </dl>

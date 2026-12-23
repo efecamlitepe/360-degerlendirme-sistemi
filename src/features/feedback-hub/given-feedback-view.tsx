@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/table";
 import { ROW_LINK_ROW, RowLink } from "@/components/ui-kit/row-link";
 import { SoftGetForm } from "@/components/ui-kit/soft-get-form";
-import { formatIstanbulDateTime } from "@/features/period/date-time";
+import { formatIstanbulEdge } from "@/features/period/date-time";
 import {
   ASSIGNMENT_STATUS_META,
   PERIOD_STATUS_META,
@@ -88,7 +88,7 @@ export function GivenFeedbackView({ data }: { data: GivenFeedbackData }) {
               {selectedPeriod.title}
             </p>
             <p className="text-sm text-[var(--text-secondary)] tabular-nums">
-              Son tarih: {formatIstanbulDateTime(selectedPeriod.endsAt)}
+              Son tarih: {formatIstanbulEdge(selectedPeriod.endsAt, "end")}
             </p>
           </div>
         </CardContent>

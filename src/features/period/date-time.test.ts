@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatIstanbulDateRange,
+  formatIstanbulEdge,
   addIstanbulBusinessDays,
   defaultPeriodEndsAt,
   formatIstanbulDateTime,
@@ -186,5 +188,21 @@ describe("formatIstanbulLongDate(Time)", () => {
     expect(formatIstanbulLongDate("2027-01-10T20:59:00Z")).toBe("10 Oca 2027");
     expect(formatIstanbulLongDateTime("x")).toBe("—");
     expect(formatIstanbulLongDate("x")).toBe("—");
+  });
+});
+
+describe("formatIstanbulDateRange (Efe, 23 Ara)", () => {
+  it.each([
+    ["2026-11-30T21:00:00Z", "2027-01-10T20:59:00Z", "1 Ara 2026 – 10 Oca 2027"],
+    ["2026-11-10T09:00:00Z", "2026-11-28T18:00:00Z", "10 Kas – 28 Kas 2026, 21:00"],
+    ["2026-11-28T06:00:00Z", "2026-11-28T20:59:00Z", "28 Kas 2026"],
+  ])("%s – %s → %s", (start, end, expected) => {
+    expect(formatIstanbulDateRange(start, end)).toBe(expected);
+  });
+
+  it("start only, and the time left out at the day's edge", () => {
+    expect(formatIstanbulDateRange("2026-11-30T21:00:00Z", null)).toBe("1 Ara 2026");
+    expect(formatIstanbulEdge("2026-11-30T21:00:00Z", "start")).toBe("1 Ara 2026");
+    expect(formatIstanbulEdge("2026-11-30T21:00:00Z", "end")).toBe("1 Ara 2026, 00:00");
   });
 });
